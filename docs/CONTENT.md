@@ -9,6 +9,10 @@ change it without breaking the honesty rules.
   digitallyinspiredmedia.com, as read on 21 Dec 2026 (stated at the top of `js/data.js`).
 - Film titles: the case-study videos on the DigitallyInspiredTV YouTube channel
   (`https://www.youtube.com/user/DigitallyInspiredTV`). Titles are as shown on YouTube.
+- Film stills: real frames from each film (YouTube's own mid-film frames, `maxresN.jpg`), not the thumbnails with their text. See the comment above `FILMS` in
+  `js/data.js`.
+- ShopOS line and sister studios: the ShopOS voice guide, as read on 21 Dec 2026 (comment
+  above `SHOPOS` in `js/data.js`).
 - Brand tiles: illustrations generated for this concept. The prompt for each tile is in
   `assets/brands/prompts.json` (54 entries, same order as `CLIENTS`). See also
   `docs/BRAND-TILES.md`.
@@ -22,25 +26,31 @@ into HTML at load time.
 |---|---|---|
 | Page title, meta description | `index.html` `<title>`, `<meta name="description">` | |
 | Loader tag "Unofficial concept redesign" | `index.html` `.loader__tag` | |
-| Loader buttons "Enter with sound" / "or without" | `index.html` `#enterAudio`, `#enterSilent` | |
-| Header wordmark "digitally *inspired*" and nav | `index.html` `.header` | |
+| Loader button "Enter" | `index.html` `#enter` | |
+| Loader status for screen readers "Loading" / "Loaded" | `index.html` `#loaderStatus` | "Loaded" set by `main.js` |
+| Header wordmark "digitally *inspired*", nav, "Dream" button | `index.html` `.header` | |
 | Chapter 1 note "150+ awards · Chennai · Bengaluru · Kochi" | `index.html` `.chapter__note` | |
-| Five chapter headlines | `index.html` `.chapter h1` / `h2` | Split into letter spans by `main.js` |
+| Five chapter headlines | `index.html` `.chapter h1` / `h2` | Split into letter spans by `main.js`; the full line goes on `aria-label` |
 | About paragraph | `index.html` `.what__para` | Split into word spans by `main.js` |
 | Services (5) | `js/data.js` `SERVICES` | `#services` |
-| Clock label "In existence for" | `index.html` `.what__clock` | Value from `FOUNDED` |
+| Clock label "In existence for … (India time)" | `index.html` `.what__clock` | Value from `FOUNDED` |
 | Work heading "Some of our *stories*" | `index.html` `#work h2` | |
-| Films (8) | `js/data.js` `FILMS` | `#cards` |
-| Awards heading "150+ *awards*" | `index.html` `#awards h2`; the number counts up to `150` in `main.js` | `#awardCount` |
-| Named awards (7) | `js/data.js` `WINS` | `#wins` |
-| Other shows (6) | `js/data.js` `SHOWS` | `#shows`, prefixed "Also" |
-| Clients heading "54 brands, *one story* each" | `index.html` `#clients h2` | |
-| Client tiles (54) | `js/data.js` `CLIENTS` | `#brands` |
-| Tile note "Illustrations made for this concept, not client campaigns." | `index.html` `.brands__note` | |
+| Carousel hint "Drag, or use the arrow keys. Click the middle film to bring it forward." | `index.html` `.carousel__hint` | |
+| Films (8) | `js/data.js` `FILMS` | `#films` carousel (title over the lens, "Watch the film" link) |
+| Carousel labels "Films", "Brands we work with", "Watch the film" | `js/main.js` `mountCarousels()` | `aria-label`s and the link text |
+| Awards heading "150+ awards, *and counting*" | `index.html` `#awards h2` (the number starts at 0) | `#awardCount` counts up to `AWARDS_TOTAL` |
+| Named awards (7) | `js/data.js` `WINS` | `#laurels`, one gold laurel each |
+| Other shows (6) | `js/data.js` `SHOWS` | `#shows`, prefixed "Also from" |
+| ShopOS heading "Digitally Inspired is a ShopOS studio." and "Meet ShopOS" | `index.html` `#studio` | |
+| ShopOS line, sister studios, link | `js/data.js` `SHOPOS` | `#shoposLine`, `#shoposSisters` ("Alongside … and …."), `#shoposLink` |
+| Clients heading "We work with the biggest brands *in the world*" | `index.html` `#clients h2` | |
+| Client tiles (54) | `js/data.js` `CLIENTS` | `#brands` carousel |
+| Brand note "54 brands. Each picture is an illustration made for this concept, not a client campaign." | `index.html` `.brands__note` | The number is `CLIENTS.length`, written into `#brandCount` |
 | Footer heading, "Start a project" mailto | `index.html` `.footer` | |
 | Emails, phones, address, socials | `index.html` `.footer__grid` | |
 | Footer bar (credits and disclaimer) | `index.html` `.footer__bar` | |
 | "Inspire me again" | `index.html` `.reveal` | |
+| Dream caption "Dream mode. Drift with the camera." and "Wake up" | `index.html` `#dream` | |
 
 ![About and services](screenshots/08-about-services.jpg)
 
@@ -60,12 +70,14 @@ content change.
 ## Data shapes in `js/data.js`
 
 ```js
-SERVICES = [[name, subline], ...]           // 5
-FILMS    = [[youtubeId, title], ...]        // 8
-WINS     = [[award, show, year], ...]       // 7
-SHOWS    = [show, ...]                      // 6
-CLIENTS  = [name, ...]                      // 54
-FOUNDED  = new Date('2012-05-08T00:00:00+05:30')
+SERVICES     = [[name, subline], ...]       // 5
+FILMS        = [[youtubeId, title], ...]    // 8
+WINS         = [[award, show, year], ...]   // 7
+SHOWS        = [show, ...]                  // 6
+AWARDS_TOTAL = 150                          // the count-up target
+SHOPOS       = { line, studios: [...], url } // 6 studios, https://shopos.ai
+CLIENTS      = [name, ...]                  // 54
+FOUNDED      = new Date('2012-05-08T00:00:00+05:30')
 ```
 
 Curly apostrophes (`’`) are used in names and titles (`Woodward’s`, `Parry’s`,
@@ -93,46 +105,52 @@ All 54 names currently resolve to an existing file and there are no unused files
    and the prompts in `assets/brands/prompts.json`). Keep it under 70 KB; the current tiles
    are 38 to 67 KB.
 2. Work out the slug with the function above and save as `assets/brands/<slug>.webp`.
-3. Add the name to `CLIENTS` in `js/data.js` where you want it in the grid.
+3. Add the name to `CLIENTS` in `js/data.js` where you want it in the carousel.
 4. Add a matching entry to `assets/brands/prompts.json` so the record stays complete.
-5. Update the count in the heading in `index.html` ("54 brands, ..."). It is hard-coded.
+5. The count in the note under the carousel follows `CLIENTS.length` by itself. Update the
+   `54` in `index.html` (`#brandCount`) too, since that is what shows before the script runs.
 6. Only add clients listed on the agency's own site.
 
 To remove a client, delete the name from `CLIENTS`, delete its `.webp` and its
-`prompts.json` entry, and update the heading count.
+`prompts.json` entry.
 
 ### A film
 
 1. Get the YouTube video ID from the DigitallyInspiredTV channel.
-2. Save a 1280 x 720 JPG still as `assets/films/<id>.jpg` (the current stills are
-   1280 x 720, 118 to 169 KB). The YouTube thumbnail at
-   `https://i.ytimg.com/vi/<id>/maxresdefault.jpg` is the usual source.
+2. Save a 1280 x 720 WebP still as `assets/films/<id>.webp` (the current stills are
+   1280 x 720, 29 to 144 KB). Use a real frame from the film, not the thumbnail:
+   YouTube's mid-film frames (`https://i.ytimg.com/vi/<id>/maxresN.jpg`) are the usual
+   source. Pick one without text burned in.
 3. Add `['<id>', 'Title as on YouTube']` to `FILMS`.
-4. Layout: the desktop grid has fixed positions for `.c1` to `.c8` only (`css/style.css`).
-   A ninth film gets class `c9`, which has no rule, so it will fall into the next free grid
-   cell. Add a `.c9` rule (and so on) when you add a film. Under 900 px all cards stack and
-   it does not matter.
+4. That is all: the carousel takes any number of films, and the counter ("01/08") follows
+   the list.
 
-To remove a film, delete its entry and its JPG. The remaining cards shift up one position
-each, so check the desktop layout.
+To remove a film, delete its entry and its WebP.
 
 ### An award
 
 1. Add `['Award title', 'Show', year]` to `WINS`. Use the exact title shown on the agency's
    awards wall. Years are numbers, not strings.
 2. If the show is listed only as a logo with no named title, add it to `SHOWS` instead.
-3. The headline number (150) is not computed from `WINS`. It appears three times: the
-   chapter note in `index.html`, the `150` in the count-up in `js/main.js`
-   (`Math.round(150 * ...)`), and the meta description in `index.html`. Change all three
-   if the agency's own figure changes.
+3. The headline number (150) is not computed from `WINS`. It appears three times:
+   `AWARDS_TOTAL` in `js/data.js` (the count-up), the chapter note "150+ awards" in
+   `index.html`, and the meta description in `index.html`. Change all three if the
+   agency's own figure changes.
+4. Each award gets its own laurel; the laurels wrap onto more rows, so any number works.
 
 ### A service
 
 1. Add `['Name', 'Comma-separated subline']` to `SERVICES`.
-2. Numbering is `0${i + 1}`, so it reads 01 to 09. A tenth service would show "010". Change
-   the template in `main.js` if you go past nine.
+2. Numbering is `String(i + 1).padStart(2, '0')`, so it reads 01 to 99.
 3. The about paragraph in `index.html` names the services in prose. Update it if the list
    changes meaningfully.
+
+### ShopOS
+
+Edit `SHOPOS` in `js/data.js`: `line` (one sentence), `studios` (the sister studios; the
+page writes "Alongside A, B and C."), and `url` (the "Meet ShopOS" link). The heading
+"Digitally Inspired is a ShopOS studio." is in `index.html`. Take lines only from ShopOS's
+own material.
 
 ### Contact details
 
@@ -145,14 +163,15 @@ display text.
 
 `FOUNDED = new Date('2012-05-08T00:00:00+05:30')`: 8 May 2012, midnight India time.
 
-`clock()` in `main.js` runs every second and writes `Xy MMm DDd HH:MM:SS` into `#clock`:
+`clock()` in `main.js` runs every second and writes `Xy MMm DDd HH:MM:SS` into `#clock`,
+followed by the label "(India time)":
 
-- Years, months and days are the calendar difference between today and the founding date,
-  borrowing days from the previous month when needed.
-- `HH:MM:SS` is the visitor's current local time of day. Because the founding moment was
-  midnight, this reads as elapsed hours only for visitors in India time.
-- The date parts use the visitor's local time zone. West of UTC+05:30 the founding date
-  falls on 7 May locally, so the day count is one higher than in India.
+- Everything is counted on India time (UTC+05:30), wherever the visitor is, so every
+  visitor sees the same reading.
+- Years, months and days are the calendar difference between today in India and the
+  founding date, borrowing days from the previous month when needed.
+- `HH:MM:SS` is the time of day in India. Because the founding moment was midnight IST, it
+  is also the hours, minutes and seconds elapsed.
 
 To change the date, edit `FOUNDED` only. Keep the `+05:30` offset.
 
@@ -162,8 +181,8 @@ This is an unofficial concept, built without the agency's sign-off. These rules 
 from misleading anyone.
 
 - **Brand tiles are illustrations.** They were made for this concept and are not client
-  work. The page says so twice: the note under the grid ("Illustrations made for this
-  concept, not client campaigns.") and the footer bar. Keep both. Never caption a tile as a
+  work. The page says so twice: the note under the brands carousel ("Each picture is an
+  illustration made for this concept, not a client campaign.") and the footer bar. Keep both. Never caption a tile as a
   campaign, never add a client logo to a tile, never describe a tile as work the agency did.
 - **Never invent results.** No campaign numbers, reach, ROI, percentages or "x% growth"
   unless the agency published them and you can cite where.
@@ -172,12 +191,15 @@ from misleading anyone.
   wall. Shows shown only as logos go in `SHOWS` with no title. Do not upgrade a logo into a
   named award.
 - **Film titles come from YouTube.** Do not rewrite them into marketing lines.
+- **Film stills are frames from the films.** The footer bar says so. Do not swap in
+  generated or stock pictures.
 - **Keep the disclaimers.** `<meta name="robots" content="noindex">` in `index.html`, the
   loader tag "Unofficial concept redesign", and the footer bar starting "Unofficial concept
   redesign. Content from digitallyinspiredmedia.com." stay until the agency itself adopts
   the site. Removing any of them is a decision for the agency, not the build team.
-- **Keep the sound credits** in the footer bar (CC BY 4.0 requires it; see `docs/AUDIO.md`).
+- **Keep the credits** in the footer bar: the sounds (CC BY 4.0 requires it; see
+  `docs/AUDIO.md`), the 21st.dev "Liquid Glass Carousel" and the ShopOS presence shader.
 - When the agency's site changes, re-read it and update `data.js`, then update the date
   in the comment at the top of the file.
 
-![Contact](screenshots/13-contact.jpg)
+![Contact](screenshots/14-contact.jpg)

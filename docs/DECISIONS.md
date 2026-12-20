@@ -8,6 +8,7 @@ The brief, in the client's words, across four rounds:
 2. "Remove a lot of the intro text, the unnecessary slop… Make this even bolder, crazier, better… simple, easy to understand, but so immersive."
 3. "The font… seems to be very faint. Make the font twice or even thrice the boldness."
 4. "The gradients in the button, the text is also not easy for me to read… Change the audio… Don't use Claude to generate sounds at all… The bottom portion, the grass… can become way more comprehensive… Generate newer images… for all of the brands… one sort of visual aesthetic."
+5. "Go to 21st Dev. Understand how a warped, beautiful carousel can be put together… Add a dream mode… none of the swoosh sounds… should exist… We work with the biggest brands in the world… their awards have not been showcased… this is a ShopOS studio… Always enter with sound."
 
 ---
 
@@ -25,7 +26,7 @@ The brief, in the client's words, across four rounds:
 
 **Why.** It is the emotion-agency pattern: one continuous world, not a stack of separate scenes. One renderer is cheaper than several, and one camera path keeps the motion continuous.
 
-**Revisit when** a section needs its own 3D, like the trophy, and you are tempted to add a second full renderer. The trophy has its own small canvas. Keep extra canvases that small.
+**Revisit when** a section needs its own 3D and you are tempted to add a second full renderer. The two carousels each have a small canvas that stops drawing when off screen, and the ShopOS shader runs in a frame that is paused off screen. Keep extra canvases that small and that lazy.
 
 ## 3. The sculpture is beads, not a mesh
 
@@ -71,7 +72,7 @@ The brief, in the client's words, across four rounds:
 
 **Decision.** Every sound is a recorded file in `assets/sfx/`. `js/audio.js` only decodes and plays buffers. There are no oscillators and no generated noise.
 
-**Why.** Round 4: "Don't use Claude to generate sounds at all." The earlier drafts made the ambience and several UI sounds in code, and they sounded thin. The files now come from the Wyzowl SFX kit (CC0) and the Oculus Audio Pack (CC BY 4.0).
+**Why.** Round 4: "Don't use Claude to generate sounds at all." The earlier drafts made the ambience and several UI sounds in code, and they sounded thin. The files now come from the Wyzowl SFX kit (CC0) and the Oculus Audio Pack (CC BY 4.0). Round 5 removed the whooshes and shimmers too ("none of the swoosh sounds… should exist"), so chapter changes are silent.
 
 **Revisit** only with recorded replacements. Never put WebAudio synthesis back. If a sound needs variety, use rate and gain drift on a recording; `play()` already does this.
 
@@ -106,3 +107,52 @@ The brief, in the client's words, across four rounds:
 **Why.** A public repo hands the file to anyone who clones it, which a commercial font EULA doesn't allow. GLF Amara is OFL, so it ships with its licence.
 
 **Revisit when** the team buys a web licence that allows self-hosting. Then drop the file in `fonts/`. Even then, keep it out of a public repo.
+
+## 13. Always enter with sound
+
+**Decision.** The loader has one "Enter" button, and it always starts the sound. The header toggle still mutes.
+
+**Why.** Round 5: "Always enter with sound… you don't need to actually give it an option." Browsers only allow audio after a click, so the click on Enter is what unlocks it.
+
+**Revisit when** analytics show many people muting straight away. Then remember the mute in `localStorage` (B15 in the roadmap).
+
+## 14. One carousel for films and brands
+
+**Decision.** Films and brands both use `js/carousel.js`, a plain-JS port of the 21st.dev "Liquid Glass Carousel". It has a dark ring for films and a light one for brands. Without WebGL, both turn into plain sideways scrollers.
+
+**Why.** Round 5 asked for "a warped, beautiful carousel" for the work and the 54 brands. One component means one set of controls to learn, and one thing to fix. The original React component was ported, not imported. React is not needed for the rest of the page, and the port could fix what the page needed: vertical scrolling passes through, keyboard works, and colours stay true.
+
+**Revisit when** you need more than about 60 items in one carousel. It loads every texture up front.
+
+## 15. Real frames for film stills
+
+**Decision.** Each film still is a frame from inside the film (YouTube serves three mid-film frames per video), picked by eye. They are not channel thumbnails.
+
+**Why.** The thumbnails were busy title cards, and two films had none. Frames from the film itself look like the work, and they are the agency's own footage.
+
+**Revisit when** the agency supplies its own key art.
+
+## 16. Laurels, not a trophy
+
+**Decision.** The seven named wins are drawn as gold laurels in SVG (`laurel()` in `main.js`). The 3D trophy is gone.
+
+**Why.** Round 5: "their awards have not been showcased." A spinning trophy showed no award names. The agency's own awards artwork uses laurels with the show, title and year, so the page uses that look. Only wins named on the agency's site appear. "150+" is their own count.
+
+**Revisit when** the agency gives a full, dated awards list. Show more laurels then, but never ones that were not won.
+
+## 17. ShopOS in its own section, in ShopOS's words
+
+**Decision.** A dark section says "Digitally Inspired is a ShopOS studio." It shows the ShopOS presence shader, ShopOS's one-line description and the sister studios. The ShopOS wordmark is white, and the section has no eyebrow text.
+
+**Why.** Round 5: "this is a ShopOS studio, so how should you feature that." The words and rules come from the ShopOS Warehouse: "ShopOS acquires creative studios and accelerates them with context and the best of AI"; the logo is white or black only; colour appears only as light. So the shader is the only colour in the section.
+
+**Revisit when** ShopOS updates its brand rules or studio list. Both live in `SHOPOS` in `data.js`.
+
+## 18. Dream mode drifts through the story
+
+**Decision.** Dream mode hides the page, and the camera orbits and moves from the crystal to the ring and back over 90 seconds. Time slows, the lens adds a pastel wash, and the chimes come up. There is no burst. Esc, "Wake up" or the button leaves dream mode and returns you to where you were.
+
+**Why.** Round 5 asked for "a dream mode… make sure that we are able to use that." The world is the best thing on the page, so dream mode simply shows it, with nothing to read and nothing to press.
+
+**Revisit when** people want it on the content page too. It would need its own camera keys over the light page.
+

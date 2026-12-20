@@ -1,10 +1,10 @@
 # Brand tiles
 
-The "54 brands, one story each" grid shows one still life per client. All 54 share one visual recipe, so the grid reads as a single set and no client's real artwork or logo is used.
+The "We work with the biggest brands in the world" carousel shows one still life per client. All 54 share one visual recipe, so the carousel reads as a single set and no client's real artwork or logo is used.
 
-![Brand grid](screenshots/11-brands-top.jpg)
+![Brand carousel](screenshots/13-brands-carousel.jpg)
 
-**These tiles are illustrations made for this concept, not client campaigns.** The page says so under the grid (`.brands__note` in `index.html`) and again in the footer. Keep both notes for as long as the tiles stay on the site.
+**These tiles are illustrations made for this concept, not client campaigns.** The page says so under the carousel (`.brands__note` in `index.html`) and again in the footer. Keep both notes for as long as the tiles stay on the site.
 
 ## The recipe
 
@@ -32,7 +32,7 @@ Rules the recipe follows on purpose:
 | Brand colours only in the beads | The background stays the same violet plaster, so 54 colours do not clash. |
 | Same plinth, light direction and lens on every tile | Without them the set stops looking like one series. |
 | No glow or sparkle | It reads as cheap and AI-made, and it fights the real bloom in the 3D scene. |
-| 4:5 portrait | Fits the CSS grid (`aspect-ratio: 4/5`) with no crop surprises. |
+| 4:5 portrait | The carousel draws each panel at 4:5 (`aspect: 4/5` in `main.js`), so nothing gets cropped. |
 
 ## How they were made
 
@@ -61,7 +61,7 @@ The 1817 x 2272 originals are not in the repo. If you need print sizes, regenera
 const slug = (n) => n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ```
 
-So `Woodward’s` becomes `woodward-s.webp` and `Veranda K-12` becomes `veranda-k-12.webp`. If you rename a client in `data.js`, rename its file to match, or the tile shows an empty box.
+So `Woodward’s` becomes `woodward-s.webp` and `Veranda K-12` becomes `veranda-k-12.webp`. If you rename a client in `data.js`, rename its file to match, or the carousel shows a blank panel for it.
 
 ## Adding a brand
 
@@ -70,13 +70,13 @@ So `Woodward’s` becomes `woodward-s.webp` and `Veranda K-12` becomes `veranda-
 3. Generate one 4:5 image with the template above. Make three or four and keep the best.
 4. Check it at 100%: no letters, no logo shapes, no glow, the plinth and wall match the others.
 5. Export to `assets/brands/<slug>.webp` with the command above.
-6. Update the count in the heading (`54 brands, one story each` in `index.html`). The count is typed by hand.
+6. Nothing else to change: the count under the carousel comes from `CLIENTS.length`, and the carousel picks up the new tile from its slug.
 
 ## Contact sheets
 
-![Contact sheet 1](screenshots/16-brand-tiles-sheet-1.jpg)
+![Contact sheet 1](screenshots/19-brand-tiles-sheet-1.jpg)
 
-![Contact sheet 2](screenshots/17-brand-tiles-sheet-2.jpg)
+![Contact sheet 2](screenshots/20-brand-tiles-sheet-2.jpg)
 
 ## All 54 prompts
 

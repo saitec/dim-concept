@@ -42,14 +42,16 @@ Run the [QA checklist](QA-CHECKLIST.md). At minimum:
 1. `python3 -m http.server 5341` and open http://localhost:5341
 2. Scroll the whole page with sound on. Check the console shows no errors except the known Fabric Grotesk 404 (see [Fonts in the README](../README.md#fonts)).
 3. Open http://localhost:5341/?nogl at a 375 px width and check nothing overflows.
+4. In a WebGL browser, check both carousels move and the ShopOS shader shows. Press Dream, then Esc.
 
 ## Size budget
 
 | Folder | Size now | Budget |
 |---|---|---|
 | `assets/brands/` | 2.8 MB (54 webp) | 3.5 MB. Tiles load lazily, so this does not block first paint. |
-| `assets/sfx/` | 1.8 MB (15 mp3) | 2.5 MB. Loaded after the click on "Enter with sound". |
-| `assets/films/` | 1.1 MB (8 jpg) | Convert to webp next; see the roadmap. |
+| `assets/sfx/` | 1.7 MB (9 mp3) | 2.5 MB. Loaded after the click on "Enter". |
+| `assets/films/` | 464 KB (8 webp, 1280×720) | 600 KB. |
+| `shopos/` | 128 KB (shader study + 2 woff2) | Loaded only when the ShopOS section comes near. |
 | `fonts/` | 60 KB Amara (+ 248 KB Fabric if licensed) | Convert to woff2 and subset. |
 | three.js r170 + addons from jsDelivr | the largest single download (unminified `three.module.js`); see the Network tab | Pin the version (done). Switch to the minified build or self-host. |
 
