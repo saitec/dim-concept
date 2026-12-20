@@ -7,7 +7,8 @@ export const SERVICES = [
   ['Development', 'Websites, apps, landing pages'],
 ];
 
-// Case-study films on the DigitallyInspiredTV YouTube channel (titles from YouTube)
+// Case-study films on the DigitallyInspiredTV YouTube channel. Each still (assets/films) is a real
+// frame from the film itself (YouTube's own mid-film frame), not the thumbnail with its text.
 export const FILMS = [
   ['R8yieSvgFd0', 'Made in the language of the land'],
   ['9PUQH18fsxU', 'Zee5’il Thee Paravattum'],
@@ -30,6 +31,15 @@ export const WINS = [
   ['Digital Agency of the Year', 'Maddys', 2024],
 ];
 export const SHOWS = ['IMA South', 'Foxglove', 'ABBY', 'Pepper', 'Big Bang', 'LOA'];
+// The awards counter on digitallyinspiredmedia.com counts up to this number
+export const AWARDS_TOTAL = 150;
+
+// ShopOS, the group Digitally Inspired belongs to (lines from the ShopOS voice guide, 21 Dec 2026)
+export const SHOPOS = {
+  line: 'ShopOS acquires creative studios and accelerates them with context and the best of AI.',
+  studios: ['Herd Unherd', 'Content Factory', 'Crafeed', '4Lunches', 'KTLG', 'Sloosh'],
+  url: 'https://shopos.ai',
+};
 
 export const CLIENTS = [
   'Netflix', 'Spotify', 'Pepsi', 'Tinder', 'Flipkart', 'PhonePe', 'Rapido', 'JioHotstar', 'ZEE5', 'Star Sports',

@@ -1,8 +1,8 @@
 // Sound: one switch for everything, and only recorded files (assets/sfx), nothing synthesised.
 // One-shots are from the Wyzowl SFX kit (CC0). The two ambient loops are from the
 // Oculus Audio Pack (CC BY 4.0, credited in the footer). All one-shots are peak-normalised to -3 dB.
-const FILES = ['press', 'release', 'toggle-on', 'toggle-off', 'enter', 'film', 'burst',
-  'whoosh-1', 'whoosh-2', 'whoosh-3', 'whoosh-back', 'shimmer', 'shimmer-long', 'bed-wind', 'bed-chimes'];
+// There are no whooshes or shimmers: chapter changes are silent; presses click.
+const FILES = ['press', 'release', 'toggle-on', 'toggle-off', 'enter', 'film', 'burst', 'bed-wind', 'bed-chimes'];
 const rand = (a, b) => a + Math.random() * (b - a);
 
 export class Sound {
@@ -10,7 +10,6 @@ export class Sound {
   buffers = {};
   lastPress = 0;
   streak = 0;
-  lastWhoosh = '';
 
   start() {
     this.on = true;
@@ -32,8 +31,9 @@ export class Sound {
     this.windGain = c.createGain(); this.windGain.gain.value = 0; this.windGain.connect(this.out);
     this.chimeGain = c.createGain(); this.chimeGain.gain.value = 0; this.chimeGain.connect(this.out);
     this.loaded = Promise.all(FILES.map((n) => fetch(`assets/sfx/${n}.mp3`)
-      .then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b)).then((buf) => { this.buffers[n] = buf; })
-      .catch(() => {})));
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then((b) => c.decodeAudioData(b)).then((buf) => { this.buffers[n] = buf; })
+      .catch((e) => console.warn(`[sound] could not load assets/sfx/${n}.mp3:`, e.message))));
     this.loaded.then(() => { this.loop('bed-wind', this.windGain); this.loop('bed-chimes', this.chimeGain); });
   }
 
@@ -65,20 +65,11 @@ export class Sound {
     this.play('press', 0.45 * 0.75 ** Math.min(this.streak, 4));
   }
 
-  // chapter change: never the same whoosh twice in a row; forward lands on a shimmer
-  whoosh(forward) {
-    if (!forward) return this.play('whoosh-back', 0.5);
-    const pick = ['whoosh-1', 'whoosh-2', 'whoosh-3'].filter((n) => n !== this.lastWhoosh);
-    this.lastWhoosh = pick[Math.floor(Math.random() * pick.length)];
-    this.play(this.lastWhoosh, 0.5);
-    this.play('shimmer', 0.22, 0.18);
-  }
-
-  // m = how much of the 3D world is on screen (0..1), v = scroll speed
-  update(m, v) {
+  // m = how much of the 3D world is on screen (0..1), v = scroll speed, dream = dream mode (0..1)
+  update(m, v, dream = 0) {
     if (!this.ctx || !this.on) return;
     const t = this.ctx.currentTime, k = Math.min(1, v);
-    this.windGain.gain.setTargetAtTime((0.12 + 0.3 * k) * (0.35 + 0.65 * m), t, 0.3);
-    this.chimeGain.gain.setTargetAtTime(0.16 * m, t, 0.8);
+    this.windGain.gain.setTargetAtTime((0.12 + 0.3 * k) * (0.35 + 0.65 * m) * (1 - dream * 0.5), t, 0.3);
+    this.chimeGain.gain.setTargetAtTime(0.16 * m + 0.22 * dream, t, 0.8);
   }
 }
