@@ -2,6 +2,12 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Team handoff, 21 Dec
+
+- **Status: halfway there.** The README now opens with a status section. The bar is emotion-agency.com, and the goal is to go further. It lists six gaps found side by side.
+- **ShopOS shader write-up.** New [docs/SHOPOS-SHADER.md](docs/SHOPOS-SHADER.md): how the presence shader is built according to the ShopOS Warehouse guide, how this site's copy differs (heat mark at hero size, off-palette colours, a state loop and a fake voice level), and three ways to fix it. No code changed.
+- **Private repo.** The repository is now private, for the team. GitHub Pages is off as a result; the hosted artifact is the public preview.
+
 ## Round 5, 21 Dec: carousels, real stills, awards, ShopOS, dream mode
 
 - **Films.** The eight canvas "glitch" cards are gone. The films sit in a liquid-glass WebGL carousel (`js/carousel.js`), ported to plain JS from the 21st.dev "Liquid Glass Carousel". It has a glass lens with colour split, a ring and a soft glow. Drag, use the arrow keys, or click the middle film to bring it forward and get a "Watch the film" link.

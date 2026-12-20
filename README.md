@@ -4,10 +4,26 @@
 
 A scroll-driven 3D site in the spirit of [emotion-agency.com](https://emotion-agency.com). You fly over a dusk lake while a sculpture of 22,000 beads changes shape for each of five chapters. Then it bursts, and the page opens into the agency's films, its awards, its place as a ShopOS studio and the brands it works with. Films and brands sit in a warped "liquid glass" carousel. Every sound is a real recording. It ends back at the lake, in a meadow. Press **Dream** to let the camera drift through the story on its own.
 
-**Live:** https://saitec.github.io/dim-concept/
-**Hosted preview (Claude artifact):** https://claude.ai/artifact/G3UEFkaWEQDRAHSyhV1qsp
+**Preview:** https://claude.ai/artifact/G3UEFkaWEQDRAHSyhV1qsp (a Claude artifact; anyone with the link can open it)
+
+This repository is private, for the team. GitHub Pages is off while it's private (the free plan doesn't serve Pages from private repos), so the artifact is the link to share. To run it yourself, see "Run it" below.
 
 ![Chapter one: the crystal over the lake](docs/screenshots/02-chapter-1-crystal.jpg)
+
+## Status: halfway there
+
+This is a working draft, not the finished site. Everything below runs, but it doesn't yet feel the way the reference does.
+
+**The reference is [emotion-agency.com](https://emotion-agency.com).** Open it with sound on and scroll slowly. The job is to make this site even crazier than that and bring the whole thing to life. The gaps, from a side-by-side look on 21 Dec 2026:
+
+1. **The world stays.** On Emotion the lake, rocks, grass and particle sculpture sit behind the words for screen after screen; the words ride over the world. Here the world gives way to flat dark sections after the burst (about, films, awards, ShopOS, brands). The next big step is to keep the world behind every section and let each one change it.
+2. **The foreground is alive.** Emotion has dense grass right up against the camera, rocks, drifting petals and clouds, so the scene has depth from the first frame. Ours is emptier until the meadow at the end.
+3. **The sculpture breathes.** Their particles shed loose bits into the air and catch the light unevenly. Ours changes shape cleanly but reads more like a solid.
+4. **Type is the second show.** Huge condensed serif capitals with one italic word ("*Where*", "*We*"), an indented arrow, a small monospace line under each. Ours is bolder but flatter.
+5. **Small living details.** A sound meter in the header, a light/dark switch, an assistant orb in the corner that talks to you. The ShopOS presence could be that orb here (see [docs/SHOPOS-SHADER.md](docs/SHOPOS-SHADER.md)).
+6. **Awards as a wall.** Emotion lists 82 awards by platform with counts. Ours draws 7 laurels.
+
+What's next, in order, is in [docs/HANDOFF-ROADMAP.md](docs/HANDOFF-ROADMAP.md). How the ShopOS shader should be built, compared with what this site runs, is in [docs/SHOPOS-SHADER.md](docs/SHOPOS-SHADER.md).
 
 ## Tour
 
@@ -86,6 +102,7 @@ The site's own code is about 2,000 lines. Read it in this order: `data.js`, `mai
 | [Deploy](docs/DEPLOY.md) | publish to GitHub Pages or the artifact |
 | [Decisions](docs/DECISIONS.md) | know why things are the way they are before changing them |
 | [Roadmap](docs/HANDOFF-ROADMAP.md) | pick up the next piece of work |
+| [ShopOS shader](docs/SHOPOS-SHADER.md) | understand or fix the ShopOS presence in the ShopOS section |
 | [Changelog](CHANGELOG.md) | see what changed in each round |
 | [Credits](CREDITS.md) | check licences for fonts, sounds and libraries |
 
