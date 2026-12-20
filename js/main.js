@@ -228,7 +228,7 @@ let near = false;
 presence.addEventListener('load', () => { presence.classList.add('is-on'); tell({ paused: !near }); });   // messages sent before load are lost
 new IntersectionObserver(([e]) => {
   near = e.isIntersecting;
-  if (e.isIntersecting && !presence.getAttribute('src')) presence.src = 'shopos/index.html?embed';
+  if (e.isIntersecting && !presence.getAttribute('src')) presence.src = 'shopos/index.html?embed#embed';   // the hash survives hosts that drop the query
   if (!presence.getAttribute('src')) return;
   tell({ paused: !e.isIntersecting });
   if (e.intersectionRatio > 0.5) tell({ surge: true });
