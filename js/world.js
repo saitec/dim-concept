@@ -75,7 +75,7 @@ for (let p = 0; p <= 4.4; p += 0.05) { const v = new THREE.Vector3(); place(stop
 { const v = new THREE.Vector3(); place(REVEAL, v, new THREE.Vector3(), false); PATH.push(v); }
 const nearPath = (x, z) => PATH.reduce((m, v) => Math.min(m, (x - v.x) ** 2 + (z - v.z) ** 2), 1e9);
 
-// the DIM mark as a solid: faceted shards fanning up from one point (also the trophy)
+// the DIM mark as a solid: faceted shards fanning up from one point (the first sculpture shape)
 export function crystalGeometry() {
   const parts = [];
   const shard = (r, up, dn, sides, rx, rz, x, y, z) => {
@@ -145,11 +145,19 @@ export class World {
     this.uTime = { value: 0 };
     this.uProj = { value: 900 }; // pixels per world unit at distance 1, for point sizes
     this.kick = 0;               // lens pulse on chapter change
+    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.dream = false; this.dreamK = 0; this.orbit = 0;   // dream mode: the camera drifts on its own
+    this.lost = false;
+    // reused every frame (no allocation in render)
+    this._tp = new THREE.Vector3(); this._tt = new THREE.Vector3(); this._hit = new THREE.Vector3(); this._dir = new THREE.Vector3();
+    this._ray = new THREE.Raycaster(); this._plane = new THREE.Plane();
 
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(devicePixelRatio, this.mobile ? 1.5 : 1.6));
     r.outputColorSpace = THREE.LinearSRGBColorSpace;
     r.setClearColor(FOG);
+    // a lost GPU context leaves a frozen frame: say so, and let the page fall back to the gradient
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; this.onLost?.(); });
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.Fog(FOG, 45, 240);
     this.camera = new THREE.PerspectiveCamera(44, 1, 0.1, 900);
@@ -433,7 +441,7 @@ export class World {
           float edge = .55 + .4 * pow(abs(cos(a * 2.5)), .7);                  // five petals
           if (r > edge) discard;
           vec3 col = vColor * (.75 + .35 * (1. - r / edge));
-          col = mix(col, vec3(1.25, .95, .45), smoothstep(.28, .12, r));        // warm centre, bright enough to bloom
+          col = mix(col, vec3(1.45, 1.1, .52), smoothstep(.28, .12, r));        // warm centre, over the 1.0 bloom threshold
           gl_FragColor = vec4(mix(col, uFog, vFog), 1. - smoothstep(edge - .1, edge, r));
         }`,
     }));
@@ -607,15 +615,19 @@ export class World {
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 1.0);
     this.composer.addPass(this.bloom);
     this.lens = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, uAberr: { value: 0 }, uFade: { value: 0 }, uTime: this.uTime, uPage: { value: PAGE } },
+      uniforms: { tDiffuse: { value: null }, uAberr: { value: 0 }, uFade: { value: 0 }, uDream: { value: 0 }, uTime: this.uTime, uPage: { value: PAGE } },
       vertexShader: /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-      fragmentShader: /* glsl */`uniform sampler2D tDiffuse; uniform float uAberr, uFade, uTime; uniform vec3 uPage; varying vec2 vUv;
+      fragmentShader: /* glsl */`uniform sampler2D tDiffuse; uniform float uAberr, uFade, uDream, uTime; uniform vec3 uPage; varying vec2 vUv;
         void main(){
           vec2 c = vUv - .5; float r2 = dot(c, c);
           vec2 uv = vUv - c * r2 * uAberr * .5;
           vec2 k = c * (.0012 + uAberr * .04) * (.4 + r2 * 2.5);
           vec3 col = vec3(texture2D(tDiffuse, uv + k).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - k).b);
           col = mix(col, col * vec3(.72, .6, .86), smoothstep(.25, .75, r2 * 2.2) * .55);
+          // dream: a soft wash that drifts between rose, lilac and peach, a touch more contrast, a wider vignette
+          vec3 tint = .5 + .5 * cos(6.2832 * (uTime * .015 + vec3(0., .33, .67)) + vec3(0., .6, 1.2));
+          vec3 dream = pow(max(col, 0.), vec3(1.08)) * mix(vec3(1.), .8 + .4 * tint, .5);
+          col = mix(col, dream * (1. - r2 * .9), uDream);
           col += (fract(sin(dot(vUv * 1000. + fract(uTime) * 17., vec2(12.9898, 78.233))) * 43758.5453) - .5) * .045;
           gl_FragColor = vec4(mix(col, uPage, uFade), 1.);
         }`,
@@ -625,12 +637,13 @@ export class World {
 
   setProgress(p) { this.progress = p; }
   setMode(m) { this.mode = m; }
-  setGust(g) { this.gust.value += (g - this.gust.value) * .1; }
-  pulse() { this.kick = 1; }
+  setGust(g) { this.gustT = g; }
+  pulse() { if (!this.reduced) this.kick = 1; }
+  setDream(on) { this.dream = on; }
 
   resize() {
     const w = innerWidth, h = innerHeight;
-    this.mobile = w < 900;
+    this.mobile = w <= 900; // same test as the CSS (max-width:900px)
     this.renderer.setSize(w, h, false);
     this.composer.setPixelRatio(this.renderer.getPixelRatio());
     this.composer.setSize(w, h);
@@ -643,43 +656,55 @@ export class World {
   }
 
   render(velocity = 0) {
-    const dt = Math.min(this.clock.getDelta(), 0.05), t = (this.uTime.value += dt);
+    if (this.lost) return;
+    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const per = (k) => 1 - Math.pow(1 - k, dt * 60);   // a per-frame easing at 60 fps, the same speed at any frame rate
+    this.dreamK += ((this.dream ? 1 : 0) - this.dreamK) * per(0.02);
+    const D = this.dreamK, slow = 1 - D * 0.45;          // dream mode runs the world at about half speed
+    const t = (this.uTime.value += dt * slow);
     const story = this.mode === 'story', p = story ? this.progress : 0;
+    this.gust.value += ((this.gustT || 0) - this.gust.value) * per(0.1);
 
-    // camera: glide toward the current stop, nudged by the pointer
-    const tp = new THREE.Vector3(), tt = new THREE.Vector3();
-    place(story ? stopAt(p) : REVEAL, tp, tt, this.mobile);
-    this.mouseS.lerp(this.mouse, 0.05);
+    // camera: glide toward the current stop, nudged by the pointer; in dream mode it also orbits slowly
+    const tp = this._tp, tt = this._tt, stop = { ...(story ? stopAt(p) : REVEAL) };
+    this.orbit += dt * D * 4.5;                          // degrees per second
+    if (!this.dream && D < 0.001) this.orbit = 0;       // back on the story path once awake
+    stop.a += this.orbit * D; stop.r += D * 6 * Math.sin(t * 0.07); stop.h += D * 3 * (0.5 + 0.5 * Math.sin(t * 0.05)); stop.x *= 1 - D;
+    place(stop, tp, tt, this.mobile);
+    this.mouseS.lerp(this.mouse, per(0.05));
     tp.x += this.mouseS.x * 0.9; tp.y = Math.max(0.9, tp.y + this.mouseS.y * 0.45);
-    const k = 1 - Math.pow(0.0016, dt);
+    const k = this.reduced ? 1 : 1 - Math.pow(0.0016, dt) * (1 - D) - Math.pow(0.15, dt) * D;
     this.camPos.lerp(tp, k); this.camTgt.lerp(tt, k);
     this.camera.position.copy(this.camPos);
-    this.camera.position.y += Math.sin(t * .5) * 0.06;
+    if (!this.reduced) this.camera.position.y += Math.sin(t * .5) * 0.06;
     this.camera.lookAt(this.camTgt);
 
-    // sculpture: one shape per chapter, burst at the end
+    // sculpture: one shape per chapter, burst at the end (no burst with reduced motion or in dream mode)
     const U = this.U, m = Math.max(0, Math.min(4, p - 0.55)), i = Math.floor(m);
-    U.uMorph.value += (i + ss(0, 0.55, m - i) - U.uMorph.value) * (1 - Math.pow(0.002, dt));
-    U.uBurst.value += ((story ? ss(4.55, 5.0, p) : 0) - U.uBurst.value) * .15;
+    const morph = i + ss(0, 0.55, m - i);
+    U.uMorph.value = this.reduced ? morph : U.uMorph.value + (morph - U.uMorph.value) * (1 - Math.pow(0.002, dt));
+    const burst = story && !this.reduced && !this.dream ? ss(4.55, 5.0, p) : 0;
+    U.uBurst.value += (burst - U.uBurst.value) * per(0.15);
     U.uGlow.value = U.uBurst.value * 1.5 + this.kick * .4;
-    this.spin = (this.spin || 0) + dt * (0.08 + U.uBurst.value * 1.4);
-    this.beads.rotation.set(Math.sin(t * .3) * .08, Math.sin(t * 0.22) * 0.55 + this.spin * .3, 0);
-    this.beads.position.y = S.y + Math.sin(t * .8) * .35;
-    this.halo.rotation.y = t * .12; this.halo.rotation.x = Math.sin(t * .2) * .15;
+    const still = this.reduced ? 0 : 1;
+    this.spin = (this.spin || 0) + dt * slow * (0.08 + U.uBurst.value * 1.4) * still;
+    this.beads.rotation.set(Math.sin(t * .3) * .08 * still, (Math.sin(t * 0.22) * 0.55 + this.spin * .3) * still, 0);
+    this.beads.position.y = S.y + Math.sin(t * .8) * .35 * still;
+    this.halo.rotation.y = t * .12 * still; this.halo.rotation.x = Math.sin(t * .2) * .15 * still;
     this.halo.position.y = this.beads.position.y;
 
     // pointer, in sculpture space (a plane through the sculpture facing the camera)
-    const ray = new THREE.Raycaster(), hit = new THREE.Vector3();
-    ray.setFromCamera(this.mouseS, this.camera);
-    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(this.camera.getWorldDirection(new THREE.Vector3()).negate(), this.beads.position);
-    if (ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(this.beads.worldToLocal(hit));
+    this._ray.setFromCamera(this.mouseS, this.camera);
+    this._plane.setFromNormalAndCoplanarPoint(this.camera.getWorldDirection(this._dir).negate(), this.beads.position);
+    if (this._ray.ray.intersectPlane(this._plane, this._hit)) U.uMouse.value.copy(this.beads.worldToLocal(this._hit));
 
-    this.shardList.forEach((s, j) => { s.rotation.y += dt * .2; s.position.y = s.userData.y + Math.sin(t * .6 + j) * .4; });
+    if (!this.reduced) this.shardList.forEach((s, j) => { s.rotation.y += dt * .2; s.position.y = s.userData.y + Math.sin(t * .6 + j) * .4; });
 
     this.kick *= Math.pow(0.02, dt);
-    this.lens.uniforms.uAberr.value = Math.min(1.2, this.kick + Math.min(1, Math.abs(velocity) / 80) * .35);
-    this.lens.uniforms.uFade.value = story ? ss(4.68, 4.98, p) : 0;
-    this.bloom.strength = 0.6 + U.uBurst.value * 1.2;
+    this.lens.uniforms.uAberr.value = this.reduced ? 0 : Math.min(1.2, this.kick + Math.min(1, Math.abs(velocity) / 80) * .35);
+    this.lens.uniforms.uFade.value = story ? ss(4.68, 4.98, p) * (1 - D) : 0;
+    this.lens.uniforms.uDream.value = D;
+    this.bloom.strength = 0.6 + U.uBurst.value * 1.2 - D * 0.15;
     this.composer.render(dt);
   }
 }

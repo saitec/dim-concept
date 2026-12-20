@@ -1,7 +1,8 @@
-// Page wiring: loader and audio gate, scroll-driven chapters over the 3D world,
-// then the light page (what we do, films, awards, clients, contact).
+// Page wiring: loader (always enters with sound), scroll-driven chapters over the 3D world,
+// then the light page: what we do, films (glass carousel), awards (laurels), ShopOS, brands (glass carousel), contact.
+// Dream mode (header button or ?dream) hands the camera to the world and hides everything else.
 import { Sound } from './audio.js';
-import { SERVICES, FILMS, WINS, SHOWS, CLIENTS, FOUNDED } from './data.js';
+import { SERVICES, FILMS, WINS, SHOWS, CLIENTS, FOUNDED, AWARDS_TOTAL, SHOPOS } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,28 +10,48 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const sound = new Sound();
-let world = null, lenis = null, trophy = null, entered = false;
+let world = null, lenis = null, entered = false;
 
 // ---------------------------------------------------------------- content ----
-// headline letters become spans so they can blur in and smear out
+// headline letters become spans so they can blur in and smear out; screen readers get the plain line
 $$('.chapter h1, .chapter h2').forEach((h) => {
   let i = 0;
-  h.innerHTML = h.textContent.trim().split(/\s+/).map((w) =>
-    `<span class="w">${[...w].map((c) => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');
+  const text = h.textContent.trim();
+  h.setAttribute('aria-label', text);
+  h.innerHTML = text.split(/\s+/).map((w) =>
+    `<span class="w" aria-hidden="true">${[...w].map((c) => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');
 });
 const para = $('.what__para');
 para.innerHTML = para.textContent.trim().split(/\s+/).map((w) => `<span class="fw">${w}</span>`).join(' ');
 
 $('#services').innerHTML = SERVICES.map(([name, what], i) =>
-  `<li><b>0${i + 1}</b><span class="svc">${name}</span><span class="sub">${what}</span></li>`).join('');
-$('#cards').innerHTML = FILMS.map(([id, title], i) =>
-  `<a class="card c${i + 1}" data-id="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="card__media"><canvas></canvas></span><span class="card__title">${title}</span></a>`).join('');
-$('#wins').innerHTML = WINS.map(([what, show, yr]) => `<li><span>${what}</span><i>${show}</i><b>${yr}</b></li>`).join('');
-$('#shows').textContent = ['Also', ...SHOWS].join(' · ');
-// one illustrated tile per client, all in the same bead-sculpture look (assets/brands)
-const slug = (n) => n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-$('#brands').innerHTML = CLIENTS.map((n) =>
-  `<li><img src="assets/brands/${slug(n)}.webp" alt="" loading="lazy" width="400" height="500"><span>${n}</span></li>`).join('');
+  `<li><b>${String(i + 1).padStart(2, '0')}</b><span class="svc">${name}</span><span class="sub">${what}</span></li>`).join('');
+$('#shows').textContent = `Also from ${SHOWS.join(' · ')}`;
+$('#brandCount').textContent = CLIENTS.length;
+$('#shoposLine').textContent = SHOPOS.line;
+$('#shoposSisters').textContent = `Alongside ${SHOPOS.studios.slice(0, -1).join(', ')} and ${SHOPOS.studios.at(-1)}.`;
+$('#shoposLink').href = SHOPOS.url;
+
+// the seven named wins, each in a gold laurel drawn here (one leaf = one path, so they can grow in)
+function laurel() {
+  const leaf = 'M0,0 C5.5,-6 5.5,-17 0,-25 C-5.5,-17 -5.5,-6 0,0Z', R = 84, A0 = 118, A1 = 246, N = 12;
+  const at = (deg) => [100 + Math.cos(deg * Math.PI / 180) * R, 100 + Math.sin(deg * Math.PI / 180) * R].map((v) => v.toFixed(1));
+  let leaves = '', l = 0;
+  for (let k = 0; k < N; k++) {
+    const f = k / (N - 1), deg = A0 + f * (A1 - A0), phi = deg * Math.PI / 180, s = 1 - f * 0.38;
+    const x = 100 + Math.cos(phi) * R, y = 100 + Math.sin(phi) * R, ox = Math.cos(phi) * 6, oy = Math.sin(phi) * 6, rot = deg + 180;
+    leaves += `<g transform="translate(${(x + ox).toFixed(1)},${(y + oy).toFixed(1)}) rotate(${(rot + 34).toFixed(1)}) scale(${s.toFixed(2)})"><path class="leaf" style="--l:${l++}" d="${leaf}"/></g>`;
+    leaves += `<g transform="translate(${(x - ox).toFixed(1)},${(y - oy).toFixed(1)}) rotate(${(rot - 34).toFixed(1)}) scale(${(s * .9).toFixed(2)})"><path class="leaf" style="--l:${l++}" d="${leaf}"/></g>`;
+  }
+  const [x0, y0] = at(A0), [x1, y1] = at(A1);
+  const branch = `<path d="M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1}" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>${leaves}`;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true" fill="url(#gold)"><g>${branch}</g><g transform="translate(200,0) scale(-1,1)">${branch}</g></svg>`;
+}
+const LAUREL = laurel();
+$('#laurels').innerHTML = WINS.map(([what, show, yr], i) =>
+  `<li class="laurel" style="--i:${i}">${LAUREL}<p class="laurel__text"><span class="laurel__show">${show}</span><span class="laurel__what">${what}</span><span class="laurel__yr">${yr}</span></p></li>`).join('');
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D98B"/><stop offset=".5" stop-color="#D9A441"/><stop offset="1" stop-color="#A87420"/></linearGradient></defs></svg>`);
 
 // ------------------------------------------------------------------ boot ----
 let pctTarget = 8, pctShown = 0;
@@ -39,9 +60,10 @@ let pctTarget = 8, pctShown = 0;
   if (pctTarget - pctShown < 0.5) pctShown = pctTarget;
   $('#loaderPct').textContent = String(Math.round(pctShown)).padStart(3, '0');
   $('#loaderFill').style.transform = `scaleX(${pctShown / 100})`;
-  if (pctShown < 100) requestAnimationFrame(pctLoop);
-  else if (params.has('skip')) enter(false);
-  else $('#loader').classList.add('is-ready');
+  if (pctShown < 100) return requestAnimationFrame(pctLoop);
+  $('#loaderStatus').textContent = 'Loaded';
+  if (params.has('skip')) enter();
+  else { $('#loader').classList.add('is-ready'); $('#enter').focus({ preventScroll: true }); }
 })();
 
 (async () => {
@@ -52,8 +74,9 @@ let pctTarget = 8, pctShown = 0;
     const W = await import('./world.js');
     pctTarget = Math.max(pctTarget, 60);
     world = new W.World($('#world'));
+    world.onLost = () => { setDream(false); world = null; document.body.classList.add('no-webgl'); };
     world.render();
-    trophy = makeTrophy(W);
+    if (params.has('debug')) Object.assign(window, { world, sound });   // ?debug: poke at it from the console
   } catch (e) {
     console.warn('[world] no WebGL, using the flat background:', e.message);
     world = null;
@@ -63,20 +86,22 @@ let pctTarget = 8, pctShown = 0;
   if (L && !REDUCED) { lenis = new L({ lerp: 0.085, wheelMultiplier: 0.9 }); lenis.stop(); }
   await document.fonts.ready;
   pctTarget = 100;
+  mountCarousels();
 })();
 
-function enter(withAudio) {
+// one door in, and it always turns the sound on (the click is the gesture browsers need for audio)
+function enter() {
   if (entered) return;
   entered = true;
-  if (withAudio) { sound.start(); sound.loaded.then(() => sound.play('enter', 0.6)); }
-  $('#soundToggle').setAttribute('aria-pressed', String(withAudio));
+  sound.start(); sound.loaded.then(() => sound.play('enter', 0.6));
+  $('#soundToggle').setAttribute('aria-pressed', 'true');
   $('#loader').classList.add('is-gone');
   document.body.classList.remove('is-loading');
   lenis?.start();
   setTimeout(() => setChapter(0), 450);
+  if (params.has('dream')) setTimeout(() => setDream(true), 900);
 }
-$('#enterAudio').addEventListener('click', () => enter(true));
-$('#enterSilent').addEventListener('click', () => enter(false));
+$('#enter').addEventListener('click', enter);
 
 // ----------------------------------------------------------------- sound ----
 $('#soundToggle').addEventListener('click', (e) => {
@@ -85,26 +110,47 @@ $('#soundToggle').addEventListener('click', (e) => {
   else { sound.play('toggle-off', 0.5); setTimeout(() => sound.stop(), 200); }
   e.currentTarget.setAttribute('aria-pressed', String(on));
 });
+const quiet = (el) => !el || el.id === 'soundToggle' || el.closest('.loader');
 // press on pointerdown, release on the next pointerup anywhere (so the pair always matches)
 document.addEventListener('pointerdown', (e) => {
+  sound.ctx?.resume();
   const el = e.target.closest('a, button');
-  if (!el || el.id === 'soundToggle' || el.closest('.loader')) return;
+  if (quiet(el)) return;
   sound.press();
-  addEventListener('pointerup', () => sound.play(el.classList.contains('card') ? 'film' : 'release', 0.4), { once: true });
+  addEventListener('pointerup', () => sound.play('release', 0.4), { once: true });
+});
+// the keyboard gets the same pair (and, like a click, lets the browser start the sound)
+document.addEventListener('keydown', (e) => {
+  sound.ctx?.resume();
+  if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return;
+  const el = e.target.closest?.('a, button');
+  if (quiet(el)) return;
+  sound.press();
+  setTimeout(() => sound.play('release', 0.4), 90);
 });
 
 // --------------------------------------------------------------- anchors ----
 const ease = (t) => 1 - Math.pow(1 - t, 4);
+const menuBtn = $('#menuBtn'), nav = $('#nav'), header = $('#header');
+function setMenu(open) {
+  menuBtn.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('is-open', open);
+  header.classList.toggle('menu-open', open);
+}
+menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); setDream(false); } });
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   e.preventDefault();
+  setMenu(false);
   const target = a.hash === '#top' ? 0 : $(a.hash);
   if (lenis) lenis.scrollTo(target, { duration: target === 0 ? 3 : 2.2, easing: ease });
-  else (target === 0 ? document.body : target).scrollIntoView({ behavior: 'smooth' });
+  else (target === 0 ? document.body : target).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
 });
 
 // -------------------------------------------------------------- chapters ----
+// chapter changes are silent; the lens pulses
 const chapters = $$('.chapter');
 let current = -1;
 function setChapter(i) {
@@ -118,135 +164,140 @@ function setChapter(i) {
       clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('is-out'), 900);
     }
   });
-  if (prev !== -1) { sound.whoosh(i > prev || i === -1); world?.pulse(); }
+  if (prev !== -1) world?.pulse();
 }
 
 // ----------------------------------------------------------------- clock ----
+// time since 8 May 2012, 00:00 in Chennai, counted on India's calendar wherever you are
+const IST = 5.5 * 3600e3;
 function clock() {
-  const now = new Date(), p = (n) => String(n).padStart(2, '0');
-  let y = now.getFullYear() - FOUNDED.getFullYear(), m = now.getMonth() - FOUNDED.getMonth(), d = now.getDate() - FOUNDED.getDate();
-  if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  const n = new Date(Date.now() + IST), f = new Date(FOUNDED.getTime() + IST), p = (v) => String(v).padStart(2, '0');
+  let y = n.getUTCFullYear() - f.getUTCFullYear(), m = n.getUTCMonth() - f.getUTCMonth(), d = n.getUTCDate() - f.getUTCDate();
+  if (d < 0) { m--; d += new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 0)).getUTCDate(); }
   if (m < 0) { y--; m += 12; }
-  $('#clock').textContent = `${y}y ${p(m)}m ${p(d)}d ${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+  $('#clock').textContent = `${y}y ${p(m)}m ${p(d)}d ${p(n.getUTCHours())}:${p(n.getUTCMinutes())}:${p(n.getUTCSeconds())}`;
 }
 clock(); setInterval(clock, 1000);
 
+// "Copied" only when the copy worked; otherwise select the address so it can be copied by hand
 $$('.copy').forEach((b) => b.addEventListener('click', () => {
-  navigator.clipboard?.writeText(b.dataset.copy).catch(() => {});
-  b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 1400);
+  const ok = () => { b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 1400); };
+  const fail = () => { const r = document.createRange(); r.selectNodeContents(b); getSelection().removeAllRanges(); getSelection().addRange(r); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(b.dataset.copy).then(ok, fail); else fail();
 }));
 
-// --------------------------------------------------------------- films ----
-// each card draws its film still (assets/films) on a canvas, so it can glitch in; clicking opens YouTube
-const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
-const cards = $$('.card').map((el) => {
-  const o = { el, cv: $('canvas', el), img: new Image(), g: 1, gT: 1, ready: false };
-  o.ctx = o.cv.getContext('2d');
-  o.img.onload = () => { o.ready = true; fit(o); draw(o); };
-  o.img.src = `assets/films/${el.dataset.id}.jpg`;
-  el.addEventListener('pointerenter', () => { o.gT = 0.5; setTimeout(() => { o.gT = 0; }, 240); });
-  return o;
-});
-function fit(o) {
-  const r = o.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
-  o.cv.width = Math.max(2, r.width * dpr); o.cv.height = Math.max(2, r.height * dpr);
+// ------------------------------------------------------------- carousels ----
+const slug = (n) => n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const FILM_ITEMS = FILMS.map(([id, title]) => ({ src: `assets/films/${id}.webp`, title, href: `https://www.youtube.com/watch?v=${id}`, aspect: 16 / 9 }));
+const BRAND_ITEMS = CLIENTS.map((n) => ({ src: `assets/brands/${slug(n)}.webp`, title: n, aspect: 4 / 5 }));
+function flat(el, items) {
+  el.classList.remove('lgc', 'lgc--flat', 'is-ready', 'is-focused', 'has-go');
+  el.classList.add('is-flat');
+  el.innerHTML = items.map((it) => `<figure>${it.href ? `<a href="${it.href}" target="_blank" rel="noopener">` : ''}<img src="${it.src}" alt="" loading="lazy" width="${Math.round(600 * it.aspect)}" height="600">${it.href ? '</a>' : ''}<figcaption>${it.title}</figcaption></figure>`).join('');
 }
-function draw(o) {
-  if (!o.ready) return;
-  const { ctx, cv, img } = o, W = cv.width, H = cv.height, g = REDUCED ? 0 : o.g;
-  let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
-  if (sw / sh > W / H) { const nw = sh * W / H; sx += (sw - nw) / 2; sw = nw; } else { const nh = sw * H / W; sy += (sh - nh) / 2; sh = nh; }
-  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-  if (g < 0.02) { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H); return; }
-  const block = Math.round(2 + g * g * 46);                     // pixelate
-  tmp.width = Math.ceil(W / block); tmp.height = Math.ceil(H / block);
-  tctx.drawImage(img, sx, sy, sw, sh, 0, 0, tmp.width, tmp.height);
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = '#140a1c'; ctx.fillRect(0, 0, W, H);
-  const n = 7 + Math.round(g * 12);                                // shifted slices
-  for (let s = 0; s < n; s++) {
-    const y0 = s / n * H, dx = (Math.random() - .5) * g * W * (Math.random() < .5 ? .18 : .04);
-    ctx.drawImage(tmp, 0, s / n * tmp.height, tmp.width, tmp.height / n, dx, y0, W, H / n + 1);
-  }
-  ctx.globalCompositeOperation = 'screen';                         // colour ghosts
-  ctx.globalAlpha = .5 * g; ctx.drawImage(tmp, 0, 0, tmp.width, tmp.height, -g * 26, 0, W, H);
-  ctx.globalCompositeOperation = 'overlay';                        // bars in the DIM colours
-  ctx.globalAlpha = .85 * g;
-  ['#7b2fbe', '#e5245e', '#f7941d', '#fdb913', '#ff2bd6'].forEach((c) => {
-    for (let b = 0; b < 2; b++) {
-      const bh = H * (.03 + Math.random() * .2);
-      ctx.fillStyle = c; ctx.fillRect(Math.random() * W, H * (.55 + Math.random() * .45) - bh, W / (8 + Math.random() * 18), bh);
-    }
+async function mountCarousels() {
+  const sets = [[$('#films'), FILM_ITEMS, { panelHeight: 430, background: '#120818', ring: '#ff6fa8', label: 'Films', goLabel: 'Watch the film' }],
+    [$('#brands'), BRAND_ITEMS, { panelHeight: 470, background: '#F8F1F4', ring: '#e5245e', label: 'Brands we work with' }]];
+  const mod = world ? await import('./carousel.js').catch((e) => { console.warn('[carousel]', e.message); return null; }) : null;
+  sets.forEach(([el, items, o]) => {
+    let first = true;
+    const c = mod?.mountCarousel(el, items, { ...o, reduced: REDUCED,
+      onActive: () => { if (first) first = false; else sound.play('release', 0.16); },
+      onFocus: (open) => sound.play(open ? 'film' : 'release', open ? 0.45 : 0.3),
+      onLost: () => flat(el, items) });   // a lost GPU context turns it into the plain scroller
+    if (!c) flat(el, items);
   });
 }
-const seen = new IntersectionObserver((es) => es.forEach((e) => {
-  const o = cards.find((c) => c.el === e.target);
-  o.visible = e.isIntersecting;
-  if (e.isIntersecting && !o.seen) { o.seen = true; o.gT = 0; }
-}), { threshold: 0.15 });
-cards.forEach((c) => seen.observe(c.el));
-addEventListener('resize', () => cards.forEach((c) => { fit(c); draw(c); }));
 
-// --------------------------------------------------------------- trophy ----
-// the DIM crystal as a solid, spinning; drag to turn it
-function makeTrophy(W) {
-  const { THREE } = W, cv = $('#trophy');
-  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
-  r.outputColorSpace = THREE.LinearSRGBColorSpace;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
-  cam.position.set(0, 3, 34); cam.lookAt(0, -.3, 0);
-  const geo = W.crystalGeometry().toNonIndexed(), P = geo.attributes.position;
-  const pal = ['#5B2A86', '#8A3AA6', '#7B2FBE', '#C21E6B', '#E5245E', '#EC4B40', '#F26A2E', '#F7941D', '#FDB913'];
-  const col = new Float32Array(P.count * 3), c = new THREE.Color();
-  for (let i = 0; i < P.count; i += 3) {
-    const y = (P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3;
-    c.set(pal[Math.min(8, Math.floor((1 - clamp((y + 6) / 11)) * 6 + Math.random() * 3))]); // purple top, amber bottom
-    for (let j = 0; j < 3; j++) col.set([c.r, c.g, c.b], (i + j) * 3);
+// ---------------------------------------------------------------- awards ----
+const laurels = $('#laurels');
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect();
+  laurels.classList.add('is-in');
+  const t0 = performance.now(), out = $('#awardCount');
+  if (REDUCED) { out.textContent = AWARDS_TOTAL; return; }
+  (function count(now) { const k = clamp((now - t0) / 2000); out.textContent = Math.round(AWARDS_TOTAL * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(count); })(t0);
+}, { threshold: 0.2 }).observe(laurels);
+
+// ---------------------------------------------------------------- ShopOS ----
+// the presence study runs in a frame; it loads near the section, pauses off screen, surges on arrival
+const studio = $('#studio'), presence = $('#presence');
+const tell = (m) => presence.contentWindow?.postMessage(m, location.origin);
+let near = false;
+presence.addEventListener('load', () => { presence.classList.add('is-on'); tell({ paused: !near }); });   // messages sent before load are lost
+new IntersectionObserver(([e]) => {
+  near = e.isIntersecting;
+  if (e.isIntersecting && !presence.getAttribute('src')) presence.src = 'shopos/index.html?embed';
+  if (!presence.getAttribute('src')) return;
+  tell({ paused: !e.isIntersecting });
+  if (e.intersectionRatio > 0.5) tell({ surge: true });
+}, { rootMargin: '50% 0px', threshold: [0, 0.5] }).observe(studio);
+
+// ------------------------------------------------------------ dream mode ----
+let dreaming = false, dreamT = 0, dreamY = 0, settleT = 0;
+const DREAM_LOOP = 90;   // seconds for the camera to drift through every chapter and back
+function setDream(on) {
+  if (on === dreaming || (on && !world)) return;
+  dreaming = on;
+  document.body.classList.toggle('is-dreaming', on);
+  $('#dreamBtn').setAttribute('aria-pressed', String(on));
+  $('#dream').setAttribute('aria-hidden', String(!on));
+  world?.setDream(on);
+  clearTimeout(settleT);
+  if (on) {
+    setMenu(false);
+    dreamY = scrollY;
+    const p = clamp(world.progress, 0, 4);
+    dreamT = Math.acos(clamp(1 - p / 2, -1, 1)) / (2 * Math.PI) * DREAM_LOOP;   // pick up where the camera is
+    lenis?.stop();
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
+    setChapter(-1);
+    settleT = setTimeout(() => document.body.classList.add('dream-settled'), 4000);
+    $('#wake').focus({ preventScroll: true });
+  } else {
+    document.body.classList.remove('dream-settled');
+    if (lenis) { lenis.start(); lenis.scrollTo(dreamY, { immediate: true, force: true }); } else scrollTo(0, dreamY);
   }
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .35, metalness: .15 }));
-  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 1), new THREE.LineBasicMaterial({ color: '#fff3fa', transparent: true, opacity: .35 })));
-  scene.add(mesh, new THREE.HemisphereLight('#fff0fb', '#6a2a80', 3.6));
-  const key = new THREE.DirectionalLight('#ffffff', 4.2); key.position.set(-6, 10, 12);
-  const rim = new THREE.DirectionalLight('#ffb0d8', 3.6); rim.position.set(8, 2, -8);
-  scene.add(key, rim);
-  let drag = 0, dragV = 0, lx = null;
-  cv.addEventListener('pointerdown', (e) => { lx = e.clientX; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => { if (lx !== null) { dragV = (e.clientX - lx) * 0.01; lx = e.clientX; } });
-  cv.addEventListener('pointerup', () => { lx = null; });
-  const size = () => { const b = cv.getBoundingClientRect(); r.setSize(b.width, b.height, false); cam.aspect = b.width / Math.max(1, b.height); cam.updateProjectionMatrix(); };
-  size(); addEventListener('resize', size);
-  return (t, turn) => {
-    drag += dragV; dragV *= 0.94;
-    mesh.rotation.set(0, t * 0.45 + drag + turn, Math.sin(t * .7) * .08);
-    mesh.position.y = Math.sin(t * 1.1) * .35;
-    r.render(scene, cam);
-  };
 }
+$('#dreamBtn').addEventListener('click', () => setDream(!dreaming));
+$('#wake').addEventListener('click', () => setDream(false));
 
 // ------------------------------------------------------------------ loop ----
-const story = $('#story'), reveal = $('#reveal'), header = $('#header'), worldEl = $('#world');
-const services = $$('#services li'), fws = $$('.fw'), awards = $('#awards');
-let lastY = scrollY, vel = 0, counted = false, burst = false;
+const story = $('#story'), reveal = $('#reveal'), worldEl = $('#world');
+const services = $$('#services li'), fws = $$('.fw'), darks = $$('[data-dark]');
+let lastY = scrollY, vel = 0, burst = false, lastT = 0;
 
 function frame(time) {
   requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (time - lastT) / 1000 || 0); lastT = time;
   lenis?.raf(time);
   const vh = innerHeight;
-  vel += (scrollY - lastY - vel) * 0.2;
-  lastY = scrollY;
 
+  if (dreaming && world) {
+    dreamT += dt;
+    world.setMode('story');
+    world.setProgress(2 - 2 * Math.cos(2 * Math.PI * dreamT / DREAM_LOOP));   // crystal to ring and back
+    world.setGust(0.25);
+    worldEl.style.visibility = 'visible';
+    world.render(0);
+    sound.update(1, 0, 1);
+    return;
+  }
+
+  vel += (scrollY - lastY - vel) * (1 - Math.pow(0.8, dt * 60));
+  lastY = scrollY;
   const sr = story.getBoundingClientRect(), rr = reveal.getBoundingClientRect();
   const p = clamp(-sr.top / (sr.height - vh)) * 5;
   const inStory = sr.bottom > 0, inReveal = rr.top < vh;
   if (entered) setChapter(inStory && p < 4.62 ? Math.min(4, Math.floor(p)) : -1);
-  if (entered && !burst && p > 4.5) { burst = true; sound.play('burst', 0.7); sound.play('shimmer-long', 0.35, 0.25); }
+  if (entered && !burst && p > 4.5) { burst = true; if (!REDUCED) sound.play('burst', 0.7); }
   if (p < 4.3) burst = false;
   story.classList.toggle('is-scrolled', p > 0.04);
-  header.classList.toggle('is-ink', !(inStory && sr.bottom > 70) && !(inReveal && rr.top < 70));
+  const overDark = darks.some((d) => { const b = d.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; });
+  header.classList.toggle('is-ink', !(inStory && sr.bottom > 70) && !(inReveal && rr.top < 70) && !overDark);
 
-  worldEl.style.visibility = inStory || inReveal ? 'visible' : 'hidden';
+  worldEl.style.visibility = world && (inStory || inReveal) ? 'visible' : 'hidden';
   if (world && (inStory || inReveal)) {
     world.setMode(inStory ? 'story' : 'reveal');
     world.setProgress(p);
@@ -264,23 +315,5 @@ function frame(time) {
   let best = null, bd = 1e9;
   services.forEach((li) => { const b = li.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh / 2); if (d < bd) { bd = d; best = li; } });
   services.forEach((li) => li.classList.toggle('is-on', li === best));
-
-  // film cards lean with scroll speed and settle out of the glitch
-  const v = clamp(vel, -45, 45);
-  cards.forEach((c) => {
-    if (!c.visible) return;
-    if (!REDUCED) c.cv.parentNode.style.transform = `perspective(1000px) rotateX(${(-v * .18).toFixed(2)}deg) scaleY(${(1 + Math.abs(v) * .0025).toFixed(4)})`;
-    if (c.g > 0.01 || c.gT > 0) { c.g += (c.gT - c.g) * .09; if (!(time - (c.t || 0) < 55)) { c.t = time; draw(c); } }
-    else if (c.g) { c.g = 0; draw(c); }
-  });
-
-  const ar = awards.getBoundingClientRect();
-  if (!counted && ar.top < vh * .7) {
-    counted = true;
-    const t0 = performance.now();
-    (function count(now) { const k = clamp((now - t0) / 2000); $('#awardCount').textContent = Math.round(150 * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(count); })(t0);
-  }
-  if (trophy && ar.top < vh && ar.bottom > 0) trophy(time / 1000, -ar.top * .002);
-
 }
 requestAnimationFrame(frame);
