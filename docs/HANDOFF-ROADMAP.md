@@ -16,6 +16,12 @@ What exists, what is unproven, and what to build next, in order. Each item says 
 | Performance on mid-range phones | **Unmeasured** | Three WebGL contexts can be live at once (world, a carousel, the ShopOS frame); off-screen ones stop drawing |
 | Accessibility | Better, not audited | Focus ring, keyboard sounds, reduced motion in the 3D, heading labels. No full WCAG audit yet |
 
+**Overall: halfway there.** The parts work; the feeling isn't there yet. The bar is [emotion-agency.com](https://emotion-agency.com), and the goal is to go further than it. The README's "Status" section lists the six gaps found side by side on 21 Dec 2026. The biggest is that the world should stay behind every section instead of giving way to flat pages after the burst.
+
+## First: the ShopOS presence
+
+The ShopOS section runs the heat-mark form of the shader at about 150 px, with the study's "dawn" colours, a state change every 5.2 s and a fake voice level. The ShopOS guide in the Warehouse asks for the glass orb at that size, lilac, no looping and no fake voice. [SHOPOS-SHADER.md](SHOPOS-SHADER.md) explains how the real one is built and gives three ways to fix it. Option A (the glass orb from `saitec/shopos-presence`) is recommended.
+
 ## Now: before showing it to the agency
 
 ### 1. Real-device pass

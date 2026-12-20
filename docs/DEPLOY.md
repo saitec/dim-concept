@@ -1,13 +1,13 @@
 # Deploy
 
-The site is plain static files. Anything that serves a folder over HTTPS can host it. Two hosts are in use now.
+The site is plain static files. Anything that serves a folder over HTTPS can host it. Two hosts have been used.
 
 | Where | URL | Updated by |
 |---|---|---|
-| GitHub Pages | https://saitec.github.io/dim-concept/ | pushing to `main` |
+| GitHub Pages | https://saitec.github.io/dim-concept/ (**off since 21 Dec 2026**: the repo went private, and the free plan has no Pages for private repos) | pushing to `main`, once Pages is back |
 | Claude artifact | https://claude.ai/artifact/G3UEFkaWEQDRAHSyhV1qsp | the repo owner, from Claude (it is not tied to the repo) |
 
-The artifact and Pages can drift apart. Treat Pages as the source of truth, and note in the PR when the artifact needs a refresh.
+While the repo is private, the artifact is the only public preview. To bring Pages back, either make the repo public again or move it to a paid plan, then turn Pages on as below. `main` is the source of truth; note in the PR when the artifact needs a refresh.
 
 ## GitHub Pages
 
