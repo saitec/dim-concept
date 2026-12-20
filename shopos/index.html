@@ -131,7 +131,8 @@ dialog .close{position:absolute;top:14px;right:14px}
   <p class="src">Rebuilt from <a href="https://os.lumenridge.studio/">os.lumenridge.studio</a> by reading its shipped bundle.</p>
 </dialog>
 
-<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.dataset.embed="";</script>
+<script>/* ?embed or #embed; a host may drop the query, so the hash is the backup */
+if(new URLSearchParams(location.search).has("embed")||location.hash==="#embed")document.documentElement.dataset.embed="";</script>
 <script src="shaders.js"></script>
 <script src="app.js"></script>
 </body>

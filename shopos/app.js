@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Embedded (?embed): no controls, nothing saved, the presence drifts between states on its own,
 // and the host page can pause it when it is off screen and surge it when it comes into view.
-const EMBED = new URLSearchParams(location.search).has('embed');
+const EMBED = new URLSearchParams(location.search).has('embed') || location.hash === '#embed';
 let paused = false;
 
 // ---------------------------------------------------------------- the ShopOS mark
