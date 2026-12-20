@@ -13,7 +13,7 @@ How the page is put together: which file does what, how it boots, how scroll dri
 | `js/carousel.js` | 466 | `mountCarousel()`: the liquid-glass WebGL carousel used for films and brands. Loaded dynamically by `main.js`. |
 | `js/audio.js` | 75 | `Sound` class: Web Audio playback of recorded files in `assets/sfx/`. |
 | `js/data.js` | 53 | Content: services, films, wins, shows, `AWARDS_TOTAL`, `SHOPOS`, clients, founding date. |
-| `shopos/` | `index.html` 138, `app.js` 545, `shaders.js` 534 | The ShopOS presence shader study. The page shows it in an iframe as `shopos/index.html?embed`. Also `wordmark.svg` and `fonts/` (Geist). |
+| `shopos/` | `index.html` 138, `app.js` 545, `shaders.js` 534 | The ShopOS presence shader study. The page shows it in an iframe as `shopos/index.html?embed#embed`. Also `wordmark.svg` and `fonts/` (Geist). |
 | `assets/sfx/` | 9 files | `.mp3` one-shots and two ambient loops. |
 | `assets/films/` | 8 files | `.webp` stills, 1280 x 720, one per film, named by YouTube id. Each is a real frame from the film. |
 | `assets/brands/` | 54 files + `prompts.json` | `.webp` client tiles, named by slug (see [Clients](#clients-and-the-slug-rule)). |
@@ -271,11 +271,11 @@ The frame is `tabindex="-1"`, `aria-hidden` and `pointer-events: none`. On deskt
 
 An `IntersectionObserver` on the section (`js/main.js:225-235`, `rootMargin: '50% 0px'`):
 
-- sets `src` to `shopos/index.html?embed` the first time the section comes within half a viewport, so the study loads lazily; on `load` the frame fades in (`.is-on`, 1.6 s);
+- sets `src` to `shopos/index.html?embed#embed` the first time the section comes within half a viewport, so the study loads lazily; on `load` the frame fades in (`.is-on`, 1.6 s);
 - sends `{ paused: true }` when the section moves out of that zone and `{ paused: false }` when it comes back;
 - sends `{ surge: true }` when more than half the section is in that zone.
 
-Messages go through `postMessage(…, location.origin)`. In `shopos/app.js`, `?embed` hides the header, dock, hint, dialog and no-WebGL note (CSS `[data-embed]`), skips `localStorage`, starts in a fixed look (state `musing`, mood `dawn`, heat mark, no fill, silk or edge glow), and steps through `musing, thinking, answer, musing, listening` every 5.2 s unless paused. It ignores messages from other origins. `paused` stops and restarts its frame loop; `surge` restarts the halo surge and switches to `answer`.
+Messages go through `postMessage(…, location.origin)`. Embed mode turns on with `?embed` or `#embed`. The hash is there because the Claude artifact host drops query strings, so the frame loaded as the full study page until the hash was added. In `shopos/app.js`, embed mode hides the header, dock, hint, dialog and no-WebGL note (CSS `[data-embed]`), skips `localStorage`, starts in a fixed look (state `musing`, mood `dawn`, heat mark, no fill, silk or edge glow), and steps through `musing, thinking, answer, musing, listening` every 5.2 s unless paused. It ignores messages from other origins. `paused` stops and restarts its frame loop; `surge` restarts the halo surge and switches to `answer`.
 
 ## Dream mode
 

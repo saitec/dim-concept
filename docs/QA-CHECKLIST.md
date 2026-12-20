@@ -147,7 +147,8 @@ Check both: films (`#films`, dark) and brands (`#brands`, light).
       Sloosh."
 - [ ] The glowing white ShopOS mark fades in: on the right with a soft left edge on desktop,
       full width at the top with a soft bottom edge on phones. It shows no controls.
-- [ ] Network: `shopos/index.html?embed` loads only as the section gets near, not on page load.
+- [ ] Network: `shopos/index.html?embed#embed` loads only as the section gets near, not on page load.
+- [ ] In the hosted artifact too, the frame shows only the glowing mark (no ShopOS header or dock). The artifact host drops `?embed`, so this proves `#embed` works.
 - [ ] Arriving at the section makes the glow surge; it keeps drifting between states.
 - [ ] Scrolled well away, the frame stops drawing (check CPU or the frame's Performance
       track) and starts again on return.
