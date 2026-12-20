@@ -2,7 +2,7 @@
 
 > **Unofficial concept.** This is a pitch-style redesign of [digitallyinspiredmedia.com](https://digitallyinspiredmedia.com). Digitally Inspired Media has not made or approved it. The text, awards and client names come from their public site. The brand tiles are illustrations made for this concept, not client work. The page carries `noindex`, so search engines leave it out.
 
-A scroll-driven 3D site in the spirit of [emotion-agency.com](https://emotion-agency.com). You fly over a dusk lake while a sculpture of 22,000 beads changes shape for each of five chapters. Then it bursts, and the page turns light for services, films, awards and 54 client tiles. The sounds are real recordings. It ends back at the lake, in a meadow.
+A scroll-driven 3D site in the spirit of [emotion-agency.com](https://emotion-agency.com). You fly over a dusk lake while a sculpture of 22,000 beads changes shape for each of five chapters. Then it bursts, and the page opens into the agency's films, its awards, its place as a ShopOS studio and the brands it works with. Films and brands sit in a warped "liquid glass" carousel. Every sound is a real recording. It ends back at the lake, in a meadow. Press **Dream** to let the camera drift through the story on its own.
 
 **Live:** https://saitec.github.io/dim-concept/
 **Hosted preview (Claude artifact):** https://claude.ai/artifact/G3UEFkaWEQDRAHSyhV1qsp
@@ -14,21 +14,21 @@ A scroll-driven 3D site in the spirit of [emotion-agency.com](https://emotion-ag
 | | |
 |---|---|
 | ![Loader](docs/screenshots/01-loader.jpg) | ![Cube](docs/screenshots/03-chapter-2-cube.jpg) |
-| **Loader.** Choose to enter with or without sound. | **Chapter 2.** "We understand where you stand." |
+| **Loader.** One button. You always enter with sound. | **Chapter 2.** "We understand where you stand." |
 | ![Heart](docs/screenshots/04-chapter-3-heart.jpg) | ![Sphere](docs/screenshots/05-chapter-4-sphere.jpg) |
 | **Chapter 3.** "One part tenacity, one part coffee." | **Chapter 4.** "Every detail, with importance." |
 | ![Torus](docs/screenshots/06-chapter-5-torus.jpg) | ![Burst](docs/screenshots/07-burst.jpg) |
 | **Chapter 5.** "Let's make a whole lot of noise." | **Burst.** The beads fly apart toward the camera. |
-| ![Services](docs/screenshots/08-about-services.jpg) | ![Work](docs/screenshots/09-work.jpg) |
-| **About.** Five services; the one you scroll past lights up. | **Work.** Eight case-study films from their YouTube channel. |
-| ![Awards](docs/screenshots/10-awards.jpg) | ![Brands](docs/screenshots/11-brands-top.jpg) |
-| **Awards.** A live 3D trophy beside the named wins. | **Clients.** 54 bead still lifes, one per brand. |
-| ![Contact](docs/screenshots/13-contact.jpg) | ![Meadow](docs/screenshots/14-reveal-meadow.jpg) |
+| ![Services](docs/screenshots/08-about-services.jpg) | ![Films](docs/screenshots/09-films-carousel.jpg) |
+| **About.** Five services; the one you scroll past lights up. | **Work.** Eight films in a liquid-glass carousel. The stills are real frames from each film. |
+| ![Film forward](docs/screenshots/10-film-forward.jpg) | ![Awards](docs/screenshots/11-awards-laurels.jpg) |
+| **Bring one forward.** Click the middle film, then "Watch the film". | **Awards.** Seven named wins, each drawn as a gold laurel. |
+| ![ShopOS](docs/screenshots/12-shopos-studio.jpg) | ![Brands](docs/screenshots/13-brands-carousel.jpg) |
+| **ShopOS.** "Digitally Inspired is a ShopOS studio", with the live ShopOS presence shader. | **Brands.** "We work with the biggest brands in the world": 54 bead still lifes in the same carousel. |
+| ![Contact](docs/screenshots/14-contact.jpg) | ![Meadow](docs/screenshots/15-reveal-meadow.jpg) |
 | **Contact.** Copy-to-clipboard email, phone, address. | **Reveal.** Back to the lake, now a meadow of grass, reeds and flowers. |
-
-On a phone (375 px wide; these shots are the no-WebGL fallback):
-
-![Mobile](docs/screenshots/15-mobile-375.jpg)
+| ![Dream](docs/screenshots/16-dream-mode.jpg) | ![Mobile](docs/screenshots/18-mobile.jpg) |
+| **Dream mode.** The camera orbits and drifts from the crystal to the ring and back. Esc wakes you. | **Phone (375 px).** Hero, films, laurels and the ShopOS section. |
 
 ## Run it
 
@@ -44,29 +44,33 @@ URL flags:
 
 | Flag | Effect |
 |---|---|
-| `?skip` | Skips the loader and enters without sound. Use it while working on layout. |
-| `?nogl` | Forces the no-WebGL fallback (gradient background, no 3D). |
+| `?skip` | Skips the loader. The browser may still hold sound until the first click. |
+| `?dream` | Starts in dream mode. |
+| `?nogl` | Forces the no-WebGL fallback (gradient background, flat carousels, no 3D). |
+| `?debug` | Puts `world` and `sound` on `window` for poking at from the console. |
 
-It needs the network for three.js and Lenis (jsDelivr) and for the Hanken Grotesk fallback font (Google Fonts). See [Fonts](#fonts).
+It needs the network for three.js, Lenis and GSAP (jsDelivr) and for the Hanken Grotesk fallback font (Google Fonts). See [Fonts](#fonts).
 
 ## What is in here
 
 ```text
-index.html            one page: loader, header, 5 story chapters, about, work, awards, clients, footer, reveal
-css/style.css         all styles and design tokens (167 lines)
-js/main.js            boot, scroll, sections built from data, sound wiring (286 lines)
-js/world.js           the whole WebGL world: sky, lake, rocks, meadow, bead sculpture, post FX (685 lines)
-js/audio.js           Sound class: plays recorded files only, no synthesis (84 lines)
-js/data.js            every piece of agency content: services, films, awards, clients (43 lines)
-assets/sfx/           15 recorded sounds (mp3, 1.8 MB)
+index.html            one page: loader, header, 5 story chapters, about, work, awards, ShopOS, brands, footer, reveal, dream
+css/style.css         all styles and design tokens (231 lines)
+js/main.js            boot, scroll, sections built from data, sound, carousels, dream mode (314 lines)
+js/world.js           the whole WebGL world: sky, lake, rocks, meadow, bead sculpture, post FX, dream (709 lines)
+js/carousel.js        liquid-glass carousel, ported from the 21st.dev component to plain JS (466 lines)
+js/audio.js           Sound class: plays recorded files only, no synthesis (75 lines)
+js/data.js            every piece of agency content: services, films, awards, ShopOS, clients (53 lines)
+shopos/               the ShopOS presence shader study, shown in the ShopOS section (own fonts, 128 KB)
+assets/sfx/           9 recorded sounds (mp3, 1.7 MB)
 assets/brands/        54 brand tiles (webp, 2.8 MB) + prompts.json used to make them
-assets/films/         8 film thumbnails from the agency's YouTube channel
-assets/mark.svg       favicon
+assets/films/         8 stills, one real frame from each film (webp, 464 KB)
+assets/mark.svg       favicon, and the crystal the header and loader reuse
 fonts/                GLF Amara (OFL). Fabric Grotesk goes here if you hold a licence
 docs/                 handoff docs and screenshots
 ```
 
-The code is about 1,400 lines in total. Read it in this order: `data.js`, `main.js`, `world.js`.
+The site's own code is about 2,000 lines. Read it in this order: `data.js`, `main.js`, `carousel.js`, `world.js`.
 
 ## Docs
 
@@ -92,4 +96,4 @@ The code is about 1,400 lines in total. Read it in this order: `data.js`, `main.
 
 ## Status
 
-This is a working concept, not a finished site. It has been checked in desktop Chrome with WebGL and at 375 px in a browser without WebGL. Nobody has tested it yet on real iOS or Android devices or in Safari or Firefox. [Roadmap](docs/HANDOFF-ROADMAP.md) has the list of what is next.
+This is a working concept, not a finished site. It has been checked in desktop Chrome with WebGL, at 375 px with WebGL (in Chrome) and at 375 px without WebGL. Nobody has tested it yet on real iOS or Android devices or in Safari or Firefox. [Roadmap](docs/HANDOFF-ROADMAP.md) has the list of what is next.

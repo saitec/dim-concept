@@ -2,6 +2,19 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Round 5, 21 Dec: carousels, real stills, awards, ShopOS, dream mode
+
+- **Films.** The eight canvas "glitch" cards are gone. The films sit in a liquid-glass WebGL carousel (`js/carousel.js`), ported to plain JS from the 21st.dev "Liquid Glass Carousel". It has a glass lens with colour split, a ring and a soft glow. Drag, use the arrow keys, or click the middle film to bring it forward and get a "Watch the film" link.
+- **Real film stills.** Each still is now a real frame from inside the film (YouTube's mid-film frames), not the channel thumbnail. All 8 films have an image. The two films that had none before are fixed. The old JPEGs are gone.
+- **Brands.** "We work with the biggest brands in the world": the 54 bead tiles moved from a grid into the same carousel.
+- **Awards.** The 3D trophy is gone. The seven named wins are drawn as gold laurels, after the agency's own awards artwork. The count comes from `AWARDS_TOTAL` in `data.js`.
+- **ShopOS.** New section: "Digitally Inspired is a ShopOS studio." It shows the live ShopOS presence shader in a frame and lists the sister studios, in ShopOS's own wording.
+- **Dream mode.** A "Dream" button (or `?dream`) hides the page. The camera then orbits and drifts from the crystal to the ring and back over 90 seconds, in a pastel wash, with the chimes up. Esc or "Wake up" brings you back to where you were.
+- **Sound.** Removed every whoosh and shimmer (6 files). One "Enter" button, and you always enter with sound. Chapter changes are silent; the lens still pulses. Keyboard Enter and Space now click too.
+- **Bugs.** Of the 23 bugs logged in round 4, 18 are fixed. Four went away with the parts they were about (whooshes, brand grid, trophy). B15 (remember mute) is dropped, because you now always enter with sound. Details in [Roadmap](docs/HANDOFF-ROADMAP.md#bug-list-round-4).
+- **Phones.** There is now a menu sheet under 900 px. Carousels work by touch, and vertical swipes still scroll the page.
+- **Docs and screenshots.** Updated for all of the above. New shots of the carousels, laurels, ShopOS, dream mode and phones.
+
 ## Round 4, 21 Dec: readability, real sounds, meadow, brand tiles
 
 - **Buttons and text.** Gradient pills and gradient words are gone. Buttons are now solid ink and turn accent on hover. One accent colour, `#C8124F`.
