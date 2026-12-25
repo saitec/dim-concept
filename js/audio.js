@@ -2,7 +2,7 @@
 // One-shots are from the Wyzowl SFX kit (CC0). The two ambient loops are from the
 // Oculus Audio Pack (CC BY 4.0, credited in the footer). All one-shots are peak-normalised to -3 dB.
 // There are no whooshes or shimmers: chapter changes are silent; presses click.
-const FILES = ['press', 'release', 'toggle-on', 'toggle-off', 'enter', 'film', 'burst', 'bed-wind', 'bed-chimes'];
+const FILES = ['press', 'release', 'bed-wind', 'bed-chimes'];
 const rand = (a, b) => a + Math.random() * (b - a);
 
 export class Sound {

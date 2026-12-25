@@ -2,6 +2,16 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Round 7, 25 Dec: go down south
+
+- **New idea, new site.** The lake is gone. Scrolling goes south from Delhi to Kanyakumari while a toy-brick gopuram builds north.
+- **Awards** are the seven golden kalasams on the roof, one per named win. Pick a win and its pot jumps.
+- **54 brands** circle the tower as name bricks. The generated brand pictures are gone.
+- **Films** play the screens on two storeys. Point at a title and the camera goes to it.
+- **New copy**, in Baloo 2, with hello in Tamil, Telugu, Kannada and Malayalam.
+- **New renderer:** HDRI light, physically based materials, contact shade, tank reflections, temporal anti-aliasing, motion blur, bloom, ACES. See [docs/RENDERING.md](docs/RENDERING.md).
+- **Removed:** the lake, carousels, ShopOS shader frame, GSAP, dream mode (now "Just look"), and the docs about them. All of it is in git history.
+
 ## Round 6, 25 Dec: one lamp on a dark lake
 
 - **A new world.** The bead sculpture, burst and meadow are gone. A small boat with the crystal for a lantern crosses the lake from night to dawn. Eight models made in Blender with path-traced light, plus a lotus, lamps, lanterns, steam, fireflies and water made in code.
