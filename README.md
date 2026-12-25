@@ -1,6 +1,6 @@
 # Digitally Inspired Media: go down south
 
-**Unofficial concept.** One idea: brands go south with this agency and their numbers go north. So scrolling down *is* going south, and every stop you pass stacks another storey on a toy-brick gopuram. The latitude falls from Delhi to Kanyakumari. The brick count climbs.
+A [ShopOS](https://shopos.ai) studio. One idea: brands go south with this agency and their numbers go north. So scrolling down *is* going south, and every stop you pass stacks another storey on a toy-brick gopuram. The latitude falls from Delhi to Kanyakumari. The brick count climbs.
 
 ![The tower](docs/screenshots/0-delhi.jpg)
 
@@ -15,8 +15,12 @@ Run it: `python3 -m http.server` here, then open the address it prints. No build
 | `js/tower.js` | The rules that place every piece, and the order they land in |
 | `js/kit.js` | The parts box: every piece, built in code with bevelled edges |
 | `js/render.js` | The camera and darkroom (see [docs/RENDERING.md](docs/RENDERING.md)) |
+| `js/life.js` | Village, palms, tank lamps, birds, petals, dust, rockets |
+| `js/tongues.js` | The words that change language, and the city names |
+| `js/debug.js` | The `?debug` panel |
+| `tools/cut-fonts.py` | Cuts the headline fonts, same scissors on every script |
 | `tools/sky.py` | Makes the two HDRI skies in Blender |
 
-Useful addresses: `?plain` shows the page without 3D. In the console, `dim.at(3)` jumps to stop 3 and holds.
+Useful addresses: `?plain` shows the page without 3D. `?debug` opens the rendering panel. In the console, `dim.at(3)` jumps to stop 3 and holds.
 
 Content, copy rules and hosting: [docs/NOTES.md](docs/NOTES.md). Credits: [CREDITS.md](CREDITS.md).

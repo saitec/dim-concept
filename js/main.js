@@ -4,6 +4,7 @@ import * as D from './data.js';
 import { World } from './world.js';
 import { Sound } from './audio.js';
 import { TIERS } from './render.js';
+import { start as learn, speak, beat, CITY } from './tongues.js';
 
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lite = matchMedia('(pointer:coarse)').matches || innerWidth < 760, body = document.body, secs = $$('section[data-at]'), sound = new Sound();
@@ -12,7 +13,7 @@ $('#svc').innerHTML = D.SERVICES.map(([n, t]) => `<li><b>${n}</b><span>${t}</spa
 $('#films').innerHTML = D.FILMS.map(([id, t]) => `<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${t}</a></li>`).join('');
 $('#wins').innerHTML = D.WINS.map(([t, s, y]) => `<li><button type="button">${t}<span>${s} ${y}</span></button></li>`).join('');
 $('#shows').textContent = `${D.AWARDS_TOTAL}+ awards in all. ${D.SHOWS.slice(0, -1).join(', ')} and ${D.SHOWS.at(-1)} know us too.`;
-$('#names').textContent = D.CLIENTS.join(', ') + '.'; $('#n54').textContent = D.CLIENTS.length;
+$('#names').textContent = D.CLIENTS.join(', ') + '.'; 
 
 /* where are we: a float stop, 0 (Delhi) to 7 (Kanyakumari) */
 let tops = []; const measure = () => { tops = secs.map((e) => e.offsetTop); }, stops = () => secs.map((e, i) => i === 7 ? document.documentElement.scrollHeight - innerHeight : tops[i] + (i ? (e.offsetHeight - innerHeight) * .5 : 0));
@@ -20,9 +21,9 @@ const read = () => { const y = scrollY, A = stops(); let i = 0; while (i < 6 && 
 const lenis = calm ? null : new Lenis({ lerp: .1, wheelMultiplier: .9 }); measure();
 const go = (i) => { const y = stops()[i]; lenis ? lenis.scrollTo(y, { duration: 2.2 }) : scrollTo(0, y); };
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const t = a.hash === '#top' ? 0 : +$(a.hash).dataset.at; go(t); });
-let s = read(), shown = -1, world = null, look = false, lastN = 0, clack = 0;
+learn(); let local = false, s = read(), shown = -1, world = null, look = false, lastN = 0, clack = 0;
 function words(k) { if (k === shown) return; shown = k; secs.forEach((e, i) => { e.classList.toggle('on', i === k); e.firstElementChild.inert = i !== k && !body.classList.contains('plain'); }); }
-function hud(s, B) { const i = Math.min(6, Math.floor(s)), k = clamp((s - i - .22) / .62), a = D.PLACES[i], b = D.PLACES[i + 1]; $('#lat').textContent = `${(a[1] + (b[1] - a[1]) * k).toFixed(2)}° N`; $('#place').textContent = (k > .5 ? b : a)[0]; if (world) { const n = world.landed(B); $('#count').textContent = n.toLocaleString('en-IN'); clack += Math.abs(n - lastN); lastN = n; if (clack > 90) { clack = 0; sound.play(Math.random() > .5 ? 'press' : 'release', .22); } } }
+function hud(s, B) { const i = Math.min(6, Math.floor(s)), k = clamp((s - i - .22) / .62), a = D.PLACES[i], b = D.PLACES[i + 1]; $('#lat').textContent = `${(a[1] + (b[1] - a[1]) * k).toFixed(2)}° N`; const c = k > .5 ? i + 1 : i, own = local && CITY[c], P = $('#place'), T = own ? own[1] : D.PLACES[c][0]; if (P.textContent !== T) { P.textContent = T; P.lang = own ? own[0] : 'en'; } if (world) { const n = world.landed(B); $('#count').textContent = n.toLocaleString('en-IN'); clack += Math.abs(n - lastN); lastN = n; if (clack > 90) { clack = 0; sound.play(Math.random() > .5 ? 'press' : 'release', .22); } } }
 
 /* sound: on from the first touch of the page, off if you say so */
 const sb = $('#sound'), hear = (on) => { on ? sound.start() : sound.stop(); sb.setAttribute('aria-pressed', on); }; let asked = false; sb.addEventListener('click', (e) => { e.stopPropagation(); asked = true; hear(!sound.on); }); addEventListener('pointerup', (e) => { if (!asked && !e.target.closest('#sound')) { asked = true; hear(true); } });
@@ -47,9 +48,9 @@ async function start() {
   world.jump = true; if (ask.has('debug')) import('./debug.js').then((m) => m.panel(world, set)); body.classList.remove('loading'); $('#loader').classList.add('off'); words(Math.round(s));
   document.fonts.ready.then(measure);
   // tests take the wheel with dim.at(stop): settle, let the anti-aliasing converge, stop the clock
-  window.dim = { world, D, get last() { return s; }, stops, go, async at(v, settle = 6) { dim.hold = true; s = v; lenis?.stop(); document.documentElement.classList.remove('lenis', 'lenis-stopped'); const A = stops(), i = Math.min(6, Math.floor(v)); scrollTo(0, A[i] + (A[i + 1] - A[i]) * (v - i)); body.classList.toggle('moved', v > .1); words(Math.round(v)); world.intro = 1; world.jump = true; for (let i = 0; i < 24; i++) { const f = world.f.frame; if (i < 23 - settle) world.f.frame = () => {}; world.frame(i < 14 ? .4 : 1 / 60, 3, { s, look }); world.f.frame = f; if (i > 22 - settle) await new Promise((r) => setTimeout(r)); } hud(s, world.v[0]); } };
+  window.dim = { tongue(k) { speak(k, secs[shown], false); local = k >= 0; hud(s, world.v[0]); }, world, D, get last() { return s; }, stops, go, async at(v, settle = 6) { dim.hold = true; s = v; lenis?.stop(); document.documentElement.classList.remove('lenis', 'lenis-stopped'); const A = stops(), i = Math.min(6, Math.floor(v)); scrollTo(0, A[i] + (A[i + 1] - A[i]) * (v - i)); body.classList.toggle('moved', v > .1); words(Math.round(v)); world.intro = 1; world.jump = true; for (let i = 0; i < 24; i++) { const f = world.f.frame; if (i < 23 - settle) world.f.frame = () => {}; world.frame(i < 14 ? .4 : 1 / 60, 3, { s, look }); world.f.frame = f; if (i > 22 - settle) await new Promise((r) => setTimeout(r)); } hud(s, world.v[0]); } };
   function tick(now) {
-    requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last; f.ms = f.ms ? f.ms * .95 + raw * .05 : raw; const dt = Math.min(.05, raw / 1000); last = now; lenis?.raf(now); const was = s; s = read(); words(clamp(Math.round(s), 0, 7)); body.classList.toggle('moved', scrollY > 60); draw(dt); hud(s, world.v[0]); sound.update(1, Math.abs(s - was) * 14, look ? 1 : 0);
+    requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last; f.ms = f.ms ? f.ms * .95 + raw * .05 : raw; const dt = Math.min(.05, raw / 1000); last = now; lenis?.raf(now); const was = s; s = read(); words(clamp(Math.round(s), 0, 7)); if (!calm) { const b = beat(t); speak(b, secs[shown]); local = b >= 0; } body.classList.toggle('moved', scrollY > 60); draw(dt); hud(s, world.v[0]); sound.update(1, Math.abs(s - was) * 14, look ? 1 : 0);
     // keep it smooth: trade pixels for frames, and give them back only when there is room
     if (raw < 250 && ++n > 40) { slow = raw > 21 ? slow + 1 : Math.max(0, slow - .5); fast = raw < 14 ? fast + 1 : 0; if (slow > 24 && f.scale > .55) { f.scale *= .84; fit(); slow = 0; } else if (fast > 420 && f.scale < dpr * .98) { f.scale = Math.min(dpr, f.scale * 1.1); fit(); fast = -600; } }
   }

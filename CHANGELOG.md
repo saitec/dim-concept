@@ -2,6 +2,14 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Round 8, 25 Dec: five languages, better light
+
+- **Headlines, logo and city names switch** between Tamil, Telugu, Hindi, Malayalam, Kannada and English.
+- **New headline type,** cut from open fonts with the same scissors in all six scripts.
+- **Renderer rebuilt:** bounced light, reflections, soft shadows, sun shafts, lens focus, auto exposure, colour grade, four quality levels and a `?debug` panel.
+- **The place is alive:** village, palm groves, lotuses and lamps on the tank, parakeets, marigold petals, dust, and rockets at Kanyakumari.
+- **"Unofficial concept" is gone.** A small "A ShopOS studio" sits at the last stop.
+
 ## Round 7, 25 Dec: go down south
 
 - **New idea, new site.** The lake is gone. Scrolling goes south from Delhi to Kanyakumari while a toy-brick gopuram builds north.
