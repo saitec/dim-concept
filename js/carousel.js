@@ -6,6 +6,7 @@
 //   - the entry animation waits until the row first scrolls into view
 //   - colours pass through untouched (no colour-space conversion), to match the page
 //   - clicking anywhere while a picture is forward puts it back
+//   - the ground is see-through, so the lake shows behind the pictures and through the lens
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 
@@ -31,6 +32,7 @@ uniform float uShimmer, uShimmerFreq, uShimmerSpeed, uShimmerDepth, uTime, uRimS
 uniform vec3 uRingColor;
 uniform float uRimLine, uRimLinePos, uRimLineWidth, uRotation;
 const int N = 16;
+float seen;
 vec3 lens(out float outA) {
   vec2 p = vUv - uCenter; p.x *= uAspect;
   float ca = cos(uRotation), sa = sin(uRotation);
@@ -49,7 +51,7 @@ vec3 lens(out float outA) {
   vec3 col = vec3(0.0), wsum = vec3(0.0);
   for (int i = 0; i < N; i++) {
     float t = float(i) / float(N - 1);
-    vec3 s = texture2D(uTex, base + disp * (t - 0.5)).rgb;
+    vec4 q = texture2D(uTex, base + disp * (t - 0.5)); vec3 s = q.rgb; seen = max(seen, q.a);
     vec3 w = vec3(exp(-pow(t / 0.38, 2.0)), exp(-pow((t - 0.5) / 0.38, 2.0)), exp(-pow((t - 1.0) / 0.38, 2.0)));
     col += s * w; wsum += w;
   }
@@ -67,9 +69,10 @@ vec3 lens(out float outA) {
   return col;
 }
 void main() {
-  vec3 outc = texture2D(uTex, vUv).rgb;
-  float a; vec3 c = lens(a);
-  gl_FragColor = vec4(mix(outc, c, a), 1.0);
+  vec4 outc = texture2D(uTex, vUv);
+  float a; seen = 0.0; vec3 c = lens(a), o = mix(outc.rgb, c, a);
+  // see-through wherever there is no picture: light only adds its own brightness (premultiplied alpha)
+  gl_FragColor = vec4(o, clamp(max(mix(outc.a, seen, a), max(o.r, max(o.g, o.b))), 0.0, 1.0));
 }`;
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -80,7 +83,7 @@ const pad = (n) => String(n).padStart(2, '0');
  * opts: { panelHeight, gap, background, ring, label, reduced, onActive(i), onFocus(open), onLost() }
  */
 export function mountCarousel(root, items, opts = {}) {
-  const { panelHeight = 450, gap = 14, background = '#ffffff', ring = '#ff5fa2', label = 'Carousel', reduced = false } = opts;
+  const { panelHeight = 450, gap = 14, background = 'transparent', ring = '#ff5fa2', label = 'Carousel', reduced = false } = opts;
   if (!items.length) return null;
 
   // overlay: title, counter, cursor, close, live region
@@ -106,12 +109,12 @@ export function mountCarousel(root, items, opts = {}) {
   const FRICTION = 0.865, SNAP_IDLE_MS = 120, SHRINK_MAX = 60, SHRINK_ATTACK = 0.25, SHRINK_DECAY = 0.06;
 
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch { root.classList.add('lgc--flat'); return null; }
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { root.classList.add('lgc--flat'); return null; }
   let dpr = Math.min(devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
   renderer.setSize(W, H);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-  renderer.setClearColor(new THREE.Color(background), 1);
+  renderer.setClearColor(new THREE.Color(0x000000), 0); renderer.domElement.style.background = background;
   const el = renderer.domElement;
   el.setAttribute('aria-hidden', 'true');
   mount.appendChild(el);

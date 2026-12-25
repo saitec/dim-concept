@@ -52,20 +52,19 @@ into HTML at load time.
 | "Inspire me again" | `index.html` `.reveal` | |
 | Dream caption "Dream mode. Drift with the camera." and "Wake up" | `index.html` `#dream` | |
 
-![About and services](screenshots/08-about-services.jpg)
+![About and services](screenshots/06-services.jpg)
 
 ### The five chapters
 
-1. We craft inspiring stories for the digital age (crystal)
-2. We understand where you stand (cube)
-3. One part tenacity, one part coffee (heart)
-4. Every detail, with importance (sphere)
-5. Let's make a whole lot of noise (ring)
+1. We craft inspiring stories for the digital age (the boat and its lantern)
+2. We understand where you stand (temple tank)
+3. One part tenacity, one part coffee (tumbler)
+4. Every detail, with importance (lotus)
+5. Let's make a whole lot of noise (horn-flowers)
 
-The shape in brackets is what the bead sculpture in `js/world.js` turns into for that
-chapter. The number of chapters is tied to the 3D camera stops (`KEYS`) and the story
-height (`.story{height:600vh}`). Adding or removing a chapter is a code change, not a
-content change.
+What stands in brackets is the place on the lake for that chapter (see
+[WEBGL-WORLD.md](WEBGL-WORLD.md)). Adding or removing a chapter means adding a stop there and
+changing the story height (`.story` in `css/style.css`), so it is a code change, not a content change.
 
 ## Data shapes in `js/data.js`
 
@@ -202,4 +201,4 @@ from misleading anyone.
 - When the agency's site changes, re-read it and update `data.js`, then update the date
   in the comment at the top of the file.
 
-![Contact](screenshots/14-contact.jpg)
+![Contact](screenshots/11-contact.jpg)

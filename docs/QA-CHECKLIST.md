@@ -13,7 +13,7 @@ URL flags (from `js/main.js`, they combine, for example `?skip&nogl`):
 
 - `?skip` enters by itself when loading reaches 100%. Sound is switched on, but the browser
   holds it until the first click or tap.
-- `?nogl` skips `js/world.js` and forces the no-WebGL fallback: `body.no-webgl`, flat
+- `?nogl` skips `js/lake.js` and forces the no-WebGL fallback: `body.no-webgl`, flat
   gradient background, dream button hidden, both carousels as plain sideways scrollers.
 - `?dream` starts dream mode just after entering.
 - `?debug` puts `world` and `sound` on `window` for the console.
@@ -59,8 +59,7 @@ tested.
 - [ ] End of chapter 5: one burst, once per pass.
 - [ ] Carousels: a soft tick each time the middle picture changes; the film sound when a
       picture comes forward; a release when it goes back.
-- [ ] Wind rises with fast scrolling over the 3D scene; on the light page wind drops and
-      chimes fade out.
+- [ ] Wind rises with fast scrolling and falls back when you stop.
 - [ ] Dream mode: chimes come up, wind drops.
 - [ ] Phone speakers: nothing clips or crackles, clicks are not harsh. (Not yet reviewed,
       see `docs/AUDIO.md`.)
@@ -69,16 +68,19 @@ tested.
 
 ## 4. Scroll through the story
 
-- [ ] Five chapters in order, each with its shape: crystal, cube, heart, sphere, ring
+- [ ] Five chapters in order, each with its place: boat, temple tank, coffee, lotus, horns
       (headlines are listed in `docs/CONTENT.md`).
 - [ ] Headline letters blur in on arrival and smear out on leaving; no two headlines fully
       visible at once.
 - [ ] "Scroll" cue at bottom right fades after the first scroll (desktop only).
-- [ ] Burst: sculpture flies apart and glows, then the screen fades to the page colour.
-- [ ] No seam between the 3D fade and the light page; header turns from white to ink.
-- [ ] Scroll back up into the story: chapters run in reverse and the sculpture morphs back.
-- [ ] Reveal at the very bottom: meadow view, white "Inspire me again" pill readable over
-      the scrim, header white again.
+- [ ] Every place wakes as the boat arrives: lamps on the temple steps, the tumbler's glow and
+      steam, the lotus opening, the horns swelling, one lamp in the kolam per service, the
+      films, the seven arches, the sky lanterns.
+- [ ] The lake is visible behind every section, down to the reveal.
+- [ ] Scroll back up: everything goes back to sleep in reverse.
+- [ ] The pointer stirs the water. A click on the lake floats a lamp there.
+- [ ] At the end it is dawn, the boat stops short of the gopuram, and "Inspire me again" is
+      readable.
 - [ ] "Inspire me again" scrolls back to the top over about 3 s.
 - [ ] Headlines readable on the brightest part of the sky (bottom scrim present).
 
@@ -90,14 +92,14 @@ tested.
 - [ ] Clock ticks every second, shows years, months, days and time, and is labelled
       "(India time)". Change the computer's time zone and reload: the reading does not
       change (it counts on India time everywhere).
-- [ ] Header is white over the films and ShopOS sections and ink over the rest of the
-      light page.
+- [ ] Header text is white everywhere, with a dark fade behind it once you leave the
+      story.
 - [ ] Footer bar contains "Unofficial concept redesign", the film stills note, the
       21st.dev carousel credit, the ShopOS shader credit and the sound credits.
 
 ## 6. Carousels
 
-![Films carousel](screenshots/09-films-carousel.jpg)
+![Films carousel](screenshots/07-films.jpg)
 
 Check both: films (`#films`, dark) and brands (`#brands`, light).
 
@@ -119,17 +121,17 @@ Check both: films (`#films`, dark) and brands (`#brands`, light).
 - [ ] Films only: a forward film shows "Watch the film", which opens the right YouTube video
       in a new tab.
 
-      ![A film brought forward](screenshots/10-film-forward.jpg)
+      ![A film brought forward](screenshots/14-film-forward.jpg)
 
 - [ ] Film stills are frames from each film (no YouTube thumbnail text), sharp at 1280 x 720.
 - [ ] Brands: the note under the carousel reads "54 brands. Each picture is an illustration
       made for this concept, not a client campaign."
 
-![Brands carousel](screenshots/13-brands-carousel.jpg)
+![Brands carousel](screenshots/10-brands.jpg)
 
 ## 7. Awards
 
-![Awards](screenshots/11-awards-laurels.jpg)
+![Awards](screenshots/08-awards.jpg)
 
 - [ ] Heading counts up to "150+ awards, and counting" once, when the laurels come into view.
 - [ ] Seven gold laurels rise in one after another, and their leaves grow in from the base.
@@ -140,7 +142,7 @@ Check both: films (`#films`, dark) and brands (`#brands`, light).
 
 ## 8. ShopOS section
 
-![ShopOS](screenshots/12-shopos-studio.jpg)
+![ShopOS](screenshots/09-shopos.jpg)
 
 - [ ] Dark section with the ShopOS wordmark, "Digitally Inspired is a ShopOS studio.", the
       ShopOS line and "Alongside Herd Unherd, Content Factory, Crafeed, 4Lunches, KTLG and
@@ -157,15 +159,14 @@ Check both: films (`#films`, dark) and brands (`#brands`, light).
 
 ## 9. Dream mode
 
-![Dream mode](screenshots/16-dream-mode.jpg)
+![Dream mode](screenshots/13-dream.jpg)
 
 - [ ] Header "Dream" button (moon) starts it from anywhere on the page.
-- [ ] The page jumps to the top, the header, headlines and scroll cue fade out, and the
+- [ ] The header, headlines and scroll cue fade out, and the
       caption "Dream mode. Drift with the camera." shows with a "Wake up" button, which has
       focus. The caption fades after a few seconds.
-- [ ] The camera drifts on its own from the crystal through every shape to the ring and back
-      (about 90 s a loop), slowly orbiting; the world moves at about half speed with a soft
-      rose and lilac wash. No burst, no fade to white.
+- [ ] The boat sails on its own from the start to dawn and back (about 170 s a loop) while the
+      camera circles it slowly.
 - [ ] Wheel and touch do not scroll the page while dreaming.
 - [ ] "Wake up" and Escape both end it and return to the exact scroll position you left.
 - [ ] `?dream` starts it by itself just after entering.
@@ -203,7 +204,7 @@ Expected: `[]`.
 
 ## 12. Layout at 375 px
 
-![Mobile](screenshots/18-mobile.jpg)
+![Mobile](screenshots/12-phone.jpg)
 
 - [ ] DevTools device mode, 375 x 812. Scroll the whole page.
 - [ ] No horizontal overflow. `body` has `overflow-x:hidden`, which can hide the problem,
@@ -213,7 +214,7 @@ Expected: `[]`.
 [...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).map(e=>e.tagName+'.'+e.className)
 ```
 
-Expected: `[]`. Run it while the light page is on screen. If a match is a headline letter
+Expected: `[]`. Run it while the rest of the page is on screen. If a match is a headline letter
 (`SPAN.ch`) mid-animation inside `.story__sticky`, that parent has `overflow:hidden` and it
 is not real overflow; anything else is.
 
@@ -226,22 +227,22 @@ is not real overflow; anything else is.
 
 ## 13. WebGL on and off
 
-- [ ] WebGL on: no `[world] no WebGL` or `[carousel]` warning in the console.
+- [ ] WebGL on: no `[lake] no WebGL` or `[carousel]` warning in the console.
 - [ ] `?nogl`: flat violet gradient behind the story, chapter text still readable, Dream
       button hidden, no console errors other than the expected warning
-      `[world] no WebGL, using the flat background: forced fallback`.
+      `[lake] no WebGL, using the flat background: forced fallback`.
 - [ ] `?nogl`: both carousels are plain sideways scrollers of pictures with captions; film
       pictures open YouTube.
 - [ ] Real no-WebGL (Chrome with hardware acceleration off): same result as `?nogl`.
 - [ ] Context loss: with `?debug`, run
-      `world.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()`. The
+      `world.r.getContext().getExtension('WEBGL_lose_context').loseContext()`. The
       page switches to the flat gradient and leaves dream mode if it was on.
 - [ ] Phone frame rate: scroll the story on the Android test phone; it should not stall
       for more than a moment at chapter changes.
 
 ## 14. Console and network
 
-- [ ] No errors in the console on load, through the story, on the light page and at reveal.
+- [ ] No errors in the console on load, through the story, on the rest of the page and at the reveal.
 - [ ] Expected and acceptable: one 404 for `fonts/Fabric-Grotesk-Variable-VF.ttf` in the
       public repo (the commercial font is not committed; Hanken Grotesk takes over).
 - [ ] three.js 0.170.0, Lenis 1.1.18 and GSAP 3.12.5 load from cdn.jsdelivr.net; Hanken
@@ -275,13 +276,12 @@ Measured with `du -k` (folders) and `wc -c` (single files) on 21 Dec 2026:
 | `assets/sfx/` (9 MP3) | 1,768 KB | 2,000 KB |
 | `fonts/GLF-Amara-VF.ttf` | 60 KB | 80 KB |
 | `fonts/Fabric-Grotesk-Variable-VF.ttf` (local only, not in repo) | 248 KB | |
-| `js/` (5 files) | 96 KB | 80 KB (over) |
-| `css/style.css` | 17 KB | 20 KB |
+| `js/` (5 files) | 103 KB | 80 KB (over) |
+| `css/style.css` | 19 KB | 20 KB |
 | `index.html` | 8 KB | 10 KB |
 | `shopos/` (study, fonts, wordmark; loaded near the ShopOS section) | 128 KB | |
 
-Not counted above: three.js, its add-ons, Lenis and GSAP from jsDelivr, and Hanken Grotesk
-from Google. `docs/screenshots/` (about 2.0 MB) is not loaded by the page.
+Not counted above: three.js, Lenis and GSAP in `vendor/`, and `fonts/hanken-grotesk.woff2`. `docs/screenshots/` (about 2.2 MB) is not loaded by the page.
 
 - [ ] Re-measure with `du -k assets/* fonts js css shopos`; no `sfx` requests before "Enter".
 - [ ] `js/` is over its 80 KB budget since `carousel.js` was added: raise the budget or trim.
@@ -353,10 +353,10 @@ Motion) or emulate it in DevTools (Rendering > prefers-reduced-motion: reduce).
   moves (it reports its first picture twice).
 - If a carousel's own WebGL context is lost, it freezes on its last frame instead of turning
   into the flat scroller.
-- Under reduced motion the meadow, petals, fireflies, water and clouds still move, and dream
-  mode is still offered.
+- Under reduced motion the water, lamps, fireflies and clouds still move, and dream mode is
+  still offered.
 - Unlit services (50% opacity, about 3.3:1) are just above, and unread about-paragraph
   words (42% opacity, about 2.7:1) are below, 3:1 contrast until scrolled into place.
-- `js/` is over its weight budget (96 KB against 80 KB).
+- `js/` is over its weight budget (103 KB against 80 KB).
 - The public repo logs one 404 for the commercial Fabric Grotesk font.
 - Sounds not yet reviewed on phone speakers.

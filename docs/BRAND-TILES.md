@@ -2,7 +2,7 @@
 
 The "We work with the biggest brands in the world" carousel shows one still life per client. All 54 share one visual recipe, so the carousel reads as a single set and no client's real artwork or logo is used.
 
-![Brand carousel](screenshots/13-brands-carousel.jpg)
+![Brand carousel](screenshots/10-brands.jpg)
 
 **These tiles are illustrations made for this concept, not client campaigns.** The page says so under the carousel (`.brands__note` in `index.html`) and again in the footer. Keep both notes for as long as the tiles stay on the site.
 
@@ -10,7 +10,7 @@ The "We work with the biggest brands in the world" carousel shows one still life
 
 Each tile is a familiar object linked to the brand, made out of thousands of small glossy beads in the brand's colours. It sits on a rough stone plinth in front of a violet lime-plaster wall, in soft window light.
 
-The beads tie the tiles to the 3D sculpture at the top of the page, which is also made of beads (22k instanced points in `js/world.js`). The violet wall picks up the dusk sky. The stone plinth keeps every tile grounded at the same height.
+The beads were the site's visual signature in rounds 1 to 5, when the sculpture at the top of the page was made of them. The lake voyage (round 6) has no beads; the tiles kept theirs, so the row still reads as one set.
 
 The prompt template, with `{object}` and `{colours}` filled from `assets/brands/prompts.json`:
 

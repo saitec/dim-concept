@@ -1,6 +1,6 @@
-// Page wiring: loader (always enters with sound), scroll-driven chapters over the 3D world,
-// then the light page: what we do, films (glass carousel), awards (laurels), ShopOS, brands (glass carousel), contact.
-// Dream mode (header button or ?dream) hands the camera to the world and hides everything else.
+// Page wiring: loader (always enters with sound), then one voyage. Scroll position is turned into a point on the boat's route
+// (js/lake.js) and the lake stays behind every section: five chapters, what we do, films, awards, ShopOS, brands, contact at dawn.
+// Dream mode (header button or ?dream) sails the whole route by itself and hides everything else.
 import { Sound } from './audio.js';
 import { SERVICES, FILMS, WINS, SHOWS, CLIENTS, FOUNDED, AWARDS_TOTAL, SHOPOS } from './data.js';
 
@@ -71,14 +71,16 @@ let pctTarget = 8, pctShown = 0;
   document.fonts.ready.then(() => { pctTarget = Math.max(pctTarget, 35); });
   try {
     if (params.has('nogl')) throw new Error('forced fallback');
-    const W = await import('./world.js');
-    pctTarget = Math.max(pctTarget, 60);
-    world = new W.World($('#world'));
-    world.onLost = () => { setDream(false); world = null; document.body.classList.add('no-webgl'); };
-    world.render();
+    const { Lake } = await import('./lake.js');
+    const w = new Lake($('#world'), { small: matchMedia('(max-width: 760px), (pointer: coarse)').matches, reduced: REDUCED });
+    w.onLost = () => { setDream(false); world = null; document.body.classList.add('no-webgl'); };
+    w.size(innerWidth, innerHeight);
+    w.setFilms(FILMS.map(([id]) => `assets/films/${id}.webp`));
+    await w.load((k) => { pctTarget = Math.max(pctTarget, 35 + k * 60); });
+    world = w;
     if (params.has('debug')) Object.assign(window, { world, sound });   // ?debug: poke at it from the console
   } catch (e) {
-    console.warn('[world] no WebGL, using the flat background:', e.message);
+    console.warn('[lake] no WebGL, using the flat background:', e.message);
     world = null;
     document.body.classList.add('no-webgl');
   }
@@ -196,8 +198,8 @@ function flat(el, items) {
   el.innerHTML = items.map((it) => `<figure>${it.href ? `<a href="${it.href}" target="_blank" rel="noopener">` : ''}<img src="${it.src}" alt="" loading="lazy" width="${Math.round(600 * it.aspect)}" height="600">${it.href ? '</a>' : ''}<figcaption>${it.title}</figcaption></figure>`).join('');
 }
 async function mountCarousels() {
-  const sets = [[$('#films'), FILM_ITEMS, { panelHeight: 430, background: '#120818', ring: '#ff6fa8', label: 'Films', goLabel: 'Watch the film' }],
-    [$('#brands'), BRAND_ITEMS, { panelHeight: 470, background: '#F8F1F4', ring: '#e5245e', label: 'Brands we work with' }]];
+  const sets = [[$('#films'), FILM_ITEMS, { panelHeight: 430, ring: '#ff6fa8', label: 'Films', goLabel: 'Watch the film' }],
+    [$('#brands'), BRAND_ITEMS, { panelHeight: 470, ring: '#ff8a5c', label: 'Brands we work with' }]];
   const mod = world ? await import('./carousel.js').catch((e) => { console.warn('[carousel]', e.message); return null; }) : null;
   sets.forEach(([el, items, o]) => {
     let first = true;
@@ -236,20 +238,19 @@ new IntersectionObserver(([e]) => {
 
 // ------------------------------------------------------------ dream mode ----
 let dreaming = false, dreamT = 0, dreamY = 0, settleT = 0;
-const DREAM_LOOP = 90;   // seconds for the camera to drift through every chapter and back
+const DREAM_LOOP = 170;   // seconds to sail to the far shore and back
 function setDream(on) {
   if (on === dreaming || (on && !world)) return;
   dreaming = on;
   document.body.classList.toggle('is-dreaming', on);
   $('#dreamBtn').setAttribute('aria-pressed', String(on));
   $('#dream').setAttribute('aria-hidden', String(!on));
-  world?.setDream(on);
+  if (world) world.dreamOn = on;
   clearTimeout(settleT);
   if (on) {
     setMenu(false);
     dreamY = scrollY;
-    const p = clamp(world.progress, 0, 4);
-    dreamT = Math.acos(clamp(1 - p / 2, -1, 1)) / (2 * Math.PI) * DREAM_LOOP;   // pick up where the camera is
+    dreamT = Math.max(7, Math.acos(clamp(1 - world.v / 5.4, -1, 1)) / (2 * Math.PI) * DREAM_LOOP);   // pick up where the camera is
     lenis?.stop();
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
     setChapter(-1);
@@ -263,57 +264,76 @@ function setDream(on) {
 $('#dreamBtn').addEventListener('click', () => setDream(!dreaming));
 $('#wake').addEventListener('click', () => setDream(false));
 
+// ----------------------------------------------------------------- voyage ----
+// where the boat is for a scroll position: [scroll y, stop], measured from the page itself
+const story = $('#story'), reveal = $('#reveal'), services = $$('#services li'), fws = $$('.fw');
+let route = [];
+function chart() {
+  const vh = innerHeight, y0 = scrollY, top = (el) => el.getBoundingClientRect().top + y0, mid = (el) => top(el) + el.offsetHeight / 2 - vh / 2, one = (story.offsetHeight - vh) / 5;
+  route = [[0, 0]];
+  for (let i = 0; i < 5; i++) route.push([top(story) + (i + 0.45) * one, i], [top(story) + (i + 0.75) * one, i + 0.06]);
+  const s = $('#services'); route.push([top($('#about')), 4.8], [top(s) + s.offsetHeight / 2 - vh / 2, 5.05], [mid($('#work')), FILM_STOP], [top($('#awards')), 6.8], [top($('#awards')) + $('#awards').offsetHeight - vh * 0.7, 7.75], [mid($('#studio')), 8], [mid($('#clients')), 9], [top($('#contact')) - vh * 0.04, 10], [top(reveal), 11]);
+  for (let i = 1; i < route.length; i++) route[i][0] = Math.max(route[i][0], route[i - 1][0] + 1);
+}
+const FILM_STOP = 6;
+const voyage = (y) => { let i = 1; while (i < route.length - 1 && route[i][0] < y) i++; const [a, va] = route[i - 1], [b, vb] = route[i]; return va + (vb - va) * clamp((y - a) / (b - a)); };
+chart();
+let lastW = innerWidth;
+addEventListener('resize', () => { if (!(innerWidth === lastW && matchMedia('(pointer: coarse)').matches)) chart(); lastW = innerWidth; world?.size(innerWidth, innerHeight); });
+new ResizeObserver(chart).observe($('.page'));
+
+addEventListener('pointermove', (e) => { if (world && e.pointerType !== 'touch') { world.ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); stir(e); } }, { passive: true });
+let stirred = 0;
+function stir(e) { const now = performance.now(); if (now - stirred < 260 || e.target.closest?.('a, button, .carousel')) return; stirred = now; world.touch(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }
+// click the lake and a lamp floats there
+document.addEventListener('click', (e) => {
+  if (!world || !entered || e.target.closest('a, button, .carousel, .loader') || String(getSelection())) return;
+  if (world.drop(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2)) sound.play('release', 0.3);
+});
+
 // ------------------------------------------------------------------ loop ----
-const story = $('#story'), reveal = $('#reveal'), worldEl = $('#world');
-const services = $$('#services li'), fws = $$('.fw'), darks = $$('[data-dark]');
-let lastY = scrollY, vel = 0, burst = false, lastT = 0;
+let lastY = scrollY, vel = 0, burst = false, lastT = 0, slow = 1 / 60, frames = 0;
 
 function frame(time) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (time - lastT) / 1000 || 0); lastT = time;
+  const raw = (time - lastT) / 1000 || 0, dt = Math.min(0.05, raw); lastT = time;
+  if (document.hidden || window.hold) return;
   lenis?.raf(time);
   const vh = innerHeight;
+  // a machine that cannot keep up gets fewer pixels, not fewer frames
+  if (world && raw < 0.2) { slow += (raw - slow) * 0.04; if (++frames > 90 && slow > 0.026 && world.q > 0.55) { world.q *= 0.84; world.size(innerWidth, innerHeight); frames = 0; } }
 
   if (dreaming && world) {
     dreamT += dt;
-    world.setMode('story');
-    world.setProgress(2 - 2 * Math.cos(2 * Math.PI * dreamT / DREAM_LOOP));   // crystal to ring and back
-    world.setGust(0.25);
-    worldEl.style.visibility = 'visible';
-    world.render(0);
+    const v = 5.4 - 5.4 * Math.cos(2 * Math.PI * dreamT / DREAM_LOOP);
+    world.service(Math.floor(dreamT / 2) % 5);
+    world.render(dt, v, { gust: 0.2 });
     sound.update(1, 0, 1);
     return;
   }
 
   vel += (scrollY - lastY - vel) * (1 - Math.pow(0.8, dt * 60));
   lastY = scrollY;
-  const sr = story.getBoundingClientRect(), rr = reveal.getBoundingClientRect();
-  const p = clamp(-sr.top / (sr.height - vh)) * 5;
-  const inStory = sr.bottom > 0, inReveal = rr.top < vh;
-  if (entered) setChapter(inStory && p < 4.62 ? Math.min(4, Math.floor(p)) : -1);
-  if (entered && !burst && p > 4.5) { burst = true; if (!REDUCED) sound.play('burst', 0.7); }
-  if (p < 4.3) burst = false;
+  const sr = story.getBoundingClientRect(), p = clamp(-sr.top / (sr.height - vh)) * 5, inStory = sr.bottom > 0;
+  if (entered) setChapter(inStory && p < 4.8 ? Math.min(4, Math.floor(p)) : -1);
+  if (entered && !burst && p > 4.0 && p < 4.9) { burst = true; if (!REDUCED) sound.play('burst', 0.5); }
+  if (p < 3.8) burst = false;
   story.classList.toggle('is-scrolled', p > 0.04);
-  const overDark = darks.some((d) => { const b = d.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; });
-  header.classList.toggle('is-ink', !(inStory && sr.bottom > 70) && !(inReveal && rr.top < 70) && !overDark);
+  header.classList.toggle('is-over', sr.bottom < vh);
+  world?.render(dt, voyage(scrollY), { gust: Math.min(1, Math.abs(vel) / 60) });
+  sound.update(1, Math.abs(vel) / 50);
+  if (inStory && sr.bottom > vh) return;
 
-  worldEl.style.visibility = world && (inStory || inReveal) ? 'visible' : 'hidden';
-  if (world && (inStory || inReveal)) {
-    world.setMode(inStory ? 'story' : 'reveal');
-    world.setProgress(p);
-    world.setGust(Math.min(1, Math.abs(vel) / 60));
-    world.render(vel);
-  }
-  sound.update(inStory || inReveal ? 1 : 0, Math.abs(vel) / 50);
-  if (inStory) return;
-
-  // paragraph darkens word by word
+  // paragraph brightens word by word
   const pr = para.getBoundingClientRect(), on = Math.round(clamp((vh * .85 - pr.top) / (pr.height + vh * .3)) * fws.length);
   fws.forEach((w, i) => w.classList.toggle('on', i < on));
 
-  // the service nearest the middle of the screen lights up
-  let best = null, bd = 1e9;
-  services.forEach((li) => { const b = li.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh / 2); if (d < bd) { bd = d; best = li; } });
-  services.forEach((li) => li.classList.toggle('is-on', li === best));
+  // the service nearest the middle of the screen lights up, and so does its lamp in the kolam
+  let best = 0, bd = 1e9;
+  services.forEach((li, i) => { const b = li.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh / 2); if (d < bd) { bd = d; best = i; } });
+  services.forEach((li, i) => li.classList.toggle('is-on', i === best));
+  world?.service(best);
 }
 requestAnimationFrame(frame);
+// for tests and screenshots: settle the lake at a stop without waiting for real time
+window.dim = { at: (v, secs = 2) => { window.hold = true; world.noDraw = true; world.v = Math.max(0, v - 0.2); for (let i = 0; i < secs * 30; i++) world.render(1 / 30, v); world.noDraw = false; world.render(1 / 60, v); }, enter, get world() { return world; }, voyage, get route() { return route; } };

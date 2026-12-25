@@ -4,17 +4,18 @@ The visual rules of the DIM concept site, taken from `css/style.css` and `index.
 There is one stylesheet, no preprocessor and no build step. Every token below is a CSS
 custom property on `:root` unless marked as hard-coded.
 
-![About and services](screenshots/08-about-services.jpg)
+![About and services](screenshots/06-services.jpg)
 
 ## Tokens
 
 | Property | Value | Used for |
 |---|---|---|
-| `--bg` | `#F8F1F4` | Page background, loader background, mobile menu sheet. The WebGL lens pass fades to this same colour (`PAGE` in `js/world.js`) so the 3D scene meets the page without a seam; the brands carousel clears to it too (hard-coded in `main.js`). |
-| `--ink` | `#24102F` | Body text, solid pill background, loader bar, header on the light page, laurel award titles. |
-| `--ink-2` | `rgba(36,16,47,.72)` | Secondary text: sub-lines, clock, footer headings, notes. |
-| `--line` | `rgba(36,16,47,.16)` | Hairline rules between services and above the footer. |
-| `--accent` | `#C8124F` | The one accent: `em` words in display headings, service numbers, pill hover, link hover, text selection, the focus ring, the "Copied" label. |
+| `--night` | `#0B0726` | Page, loader and mobile menu ground, before and behind the lake. |
+| `--pearl` | `#FBF3F6` | Body text everywhere. |
+| `--soft` | `rgba(251,243,246,.82)` | Secondary text: sub-lines, clock, footer headings, notes. |
+| `--line` | `rgba(251,243,246,.26)` | Hairline rules between services. |
+| `--ink` | `#24102F` | Solid pill background. |
+| `--accent` | `#C8124F` | Pill hover, text selection, the focus ring. On the dark lake it is too deep for words, so `em` words in headings are `#FFB0C8` and small links and numbers are `#FFD27A` or `#FFB27A`. |
 | `--serif` | `"Amara",Georgia,serif` | Display type. |
 | `--sans` | `"Fabric","Hanken Grotesk",system-ui,sans-serif` | Everything else. |
 | `--pad` | `clamp(20px,3.4vw,52px)` | Page side padding, header padding, chapter inset. |
@@ -33,23 +34,14 @@ on each laurel (`.laurel__show`) is hard-coded at 750.
 
 | Role | Value | Notes |
 |---|---|---|
-| Background | `#F8F1F4` (`--bg`) | Warm off-white with a pink cast. |
-| Ink | `#24102F` (`--ink`) | Deep violet, used instead of black. |
-| Ink, secondary | `--ink` at 72% | |
-| Rule | `--ink` at 16% | |
-| Accent | `#C8124F` (`--accent`) | One solid crimson. No gradient text or gradient buttons. |
-| Text on 3D and dark sections | `#fff` (hard-coded) | Chapter headlines, header over the world and dark sections, scroll cue, films and ShopOS sections. |
+| Ground | the lake, over `#0B0726` (`--night`) | It is always there. Sections with a lot to read lay a soft dark wash over it. |
+| Text | `#FBF3F6` (`--pearl`) | |
+| Text, secondary | `--pearl` at 82% | |
+| Buttons | `#24102F` (`--ink`), hover `#C8124F` (`--accent`) | Solid. No gradient text or gradient buttons. |
 
-### Dark sections
+### Dark washes
 
-Two sections are dark and carry `data-dark`, which turns the header white over them:
-
-| Section | Background | Accent and text |
-|---|---|---|
-| Films (`.work`) | `#120818` (also the films carousel's clear colour) | `em` in `#ff6fa8`; hint `rgba(255,255,255,.6)`; lens ring `#ff6fa8` |
-| ShopOS (`.studio`) | `#0b0b0c` (the ShopOS night colour) | Line `rgba(255,255,255,.82)`; sister studios `rgba(255,255,255,.55)` |
-
-On the dark films section the accent is the lighter pink `#ff6fa8`, so it holds contrast.
+`.what`, `.clients`, `.awards` and `.footer` fade a dark violet in and out behind their text (42% to 72%). The story and the reveal use the scrim at the bottom of the screen. Nothing on the page has a solid ground of its own.
 
 ### Hard-coded colours outside the tokens
 
@@ -99,7 +91,7 @@ family). They are not UI colours: do not use them for text, buttons or rules.
 |---|---|---|---|---|
 | GLF Amara (variable, 100 to 900) | `"Amara"` | `fonts/GLF-Amara-VF.ttf` (59,884 bytes) | SIL OFL 1.1, Gliftype Foundry (`fonts/OFL.txt`) | Yes |
 | Fabric Grotesk (variable, 100 to 900) | `"Fabric"` | `fonts/Fabric-Grotesk-Variable-VF.ttf` (247,752 bytes) | Commercial, Fontfabric | No |
-| Hanken Grotesk (variable, 100 to 900) | `"Hanken Grotesk"` | Google Fonts stylesheet in `index.html` | SIL OFL | Loaded from Google |
+| Hanken Grotesk (variable, 100 to 900) | `"Hanken Grotesk"` | `fonts/hanken-grotesk.woff2` | SIL OFL | In the repo |
 
 The ShopOS study in `shopos/` uses its own font, Geist (`shopos/fonts/`), inside its frame.
 
@@ -220,7 +212,7 @@ puts the full line on the heading's `aria-label`.
 
 ### Carousels
 
-![Films carousel](screenshots/09-films-carousel.jpg)
+![Films carousel](screenshots/07-films.jpg)
 
 Films and brands are liquid-glass WebGL carousels (`js/carousel.js`, after the 21st.dev
 "Liquid Glass Carousel"). The canvas fills `.carousel`: `height: min(86vh,880px)`,
@@ -244,7 +236,7 @@ mouse (`.lgc__cursor`, white with `mix-blend-mode: difference`), a Close pill (t
 (`.lgc__go`, 48px, white). Title and counter fade in over 1.2s once the entry is done
 (`.is-ready`); while a picture is forward the title lifts and the counter hides.
 
-![A film brought forward](screenshots/10-film-forward.jpg)
+![A film brought forward](screenshots/14-film-forward.jpg)
 
 Without WebGL (`.is-flat`): a sideways scroll-snap row with 16px gaps; images
 `height: min(56vh,420px)`, max 84vw wide, radius 18px; captions under them at `--label`
@@ -252,7 +244,7 @@ weight.
 
 ### Laurels
 
-![Awards](screenshots/11-awards-laurels.jpg)
+![Awards](screenshots/08-awards.jpg)
 
 Seven gold laurels, one per named award, centred in a wrapping row (max 1280px). Each is a
 square `clamp(150px,21vw,270px)` wide with an SVG wreath drawn in `main.js` (gold gradient,
@@ -262,7 +254,7 @@ tracking), award title (serif, `--ink`), year (tabular). Under them, "Also from 
 
 ### ShopOS section
 
-![ShopOS](screenshots/12-shopos-studio.jpg)
+![ShopOS](screenshots/09-shopos.jpg)
 
 Full-height dark section (`min-height: 100vh`, `#0b0b0c`, white text), copy at the bottom
 left (max 900px). The ShopOS wordmark (`shopos/wordmark.svg`) sits top left, 22px tall (18px
@@ -278,7 +270,7 @@ as light around it.
 
 ### Dream overlay
 
-![Dream mode](screenshots/16-dream-mode.jpg)
+![Dream mode](screenshots/13-dream.jpg)
 
 `.dream` is fixed over everything but the loader (`z-index: 30`), centred at the bottom
 (`padding-bottom: 9vh`): the caption "Dream mode. Drift with the camera." (15px, label
@@ -291,7 +283,7 @@ While dreaming, the header, chapters, scroll cue and scrim fade out over 1.2s.
 The 54 brand tiles (480 x 600 WebP, 4:5) appear only inside the brands carousel. Keep the
 note under it saying they are illustrations.
 
-![Brands carousel](screenshots/13-brands-carousel.jpg)
+![Brands carousel](screenshots/10-brands.jpg)
 
 ### Footer
 
@@ -356,7 +348,7 @@ cubic. Carousels (GSAP): the entry rises over 1s (`power3.out`) and grows over 2
 (`expo.inOut`); bringing a picture forward scales it over .9s (`power3.out`) while the others
 drop over .7s (`power4.out`, .06s stagger). Dream mode: one camera loop every 90s.
 
-Layering (z-index): `.loader` 100, `.dream` 30, `.header` 20, `.page` 2, `.reveal` 1; the
+Layering (z-index): `.loader` 100, `.dream` 30, `.header` 20, `.reveal` 1; `.page` must have none (the ShopOS frame blends with the lake through it); the
 fixed `.world` canvas sits behind everything. Carousel overlay text is `z-index: 2` inside
 its carousel. The mobile menu sheet is `z-index: -1` inside the header, so the header
 controls stay on top of it.
@@ -374,12 +366,9 @@ There is one CSS breakpoint: `@media (max-width:900px)`. Under it:
 - ShopOS: the frame moves to the top, full width; copy below; wordmark 18px.
 - Footer grid goes to two columns.
 
-`js/world.js` also uses 900 px: at load, `matchMedia('(max-width: 900px)')` picks the
-lighter scene (fewer grass blades, beads, petals and fireflies, lower pixel ratio); on
-resize, `w <= 900` sets the mobile camera framing and reflection size. It widens the camera
-to 64 degrees when the screen is taller than wide (aspect under 0.8).
+`js/main.js` tells the lake to use its lighter settings at 760 px and under, or on any touch screen.
 
-![Mobile](screenshots/18-mobile.jpg)
+![Mobile](screenshots/12-phone.jpg)
 
 ## Rules for adding new UI
 

@@ -2,6 +2,16 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Round 6, 25 Dec: one lamp on a dark lake
+
+- **A new world.** The bead sculpture, burst and meadow are gone. A small boat with the crystal for a lantern crosses the lake from night to dawn. Eight models made in Blender with path-traced light, plus a lotus, lamps, lanterns, steam, fireflies and water made in code.
+- **The world stays.** The lake is behind every section, and every section has its own place on it: a kolam with a lamp for each service, screens for the films, an arch for each named award, a lantern for each brand.
+- **You can touch it.** The pointer stirs the water, and a click floats a lamp.
+- **Carousels** draw on a transparent ground, so the lake shows through the glass.
+- **A film brought forward** gets the whole screen: the header steps aside until it goes back.
+- **No other server.** Three.js, Lenis, GSAP and Hanken Grotesk ship in the folder.
+- **Kept:** every line of copy, the sounds, the one "Enter" button, dream mode, the type weights, the laurels, the ShopOS section and the concept markers.
+
 ## Team handoff, 21 Dec
 
 - **Status: halfway there.** The README now opens with a status section. The bar is emotion-agency.com, and the goal is to go further. It lists six gaps found side by side.
