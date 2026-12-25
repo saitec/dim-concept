@@ -137,9 +137,9 @@ Presses less than 180 ms apart count as a streak. Each step multiplies by 0.75, 
 
 ### Beds: `update(m, v, dream)`
 
-`main.js` calls `sound.update(inStory || inReveal ? 1 : 0, Math.abs(vel) / 50)` every frame,
+`main.js` calls `sound.update(1, Math.abs(vel) / 50)` every frame,
 and `sound.update(1, 0, 1)` every frame while dream mode is on. `m` is 1 while the 3D world
-is on screen, 0 on the light page. `v` is scroll speed, clamped to 1 inside. `dream` is 0 or 1.
+is on screen (always, now that the lake stays behind every section). `v` is scroll speed, clamped to 1 inside. `dream` is 0 or 1.
 
 ```js
 wind  = (0.12 + 0.3 * v) * (0.35 + 0.65 * m) * (1 - 0.5 * dream)   // time constant 0.3 s
@@ -150,11 +150,9 @@ chime = 0.16 * m + 0.22 * dream                                    // time const
 |---|---:|---:|
 | 3D world, not scrolling | 0.12 | 0.16 |
 | 3D world, scrolling fast | 0.42 | 0.16 |
-| Light page, not scrolling | 0.042 | 0 |
-| Light page, scrolling fast | 0.147 | 0 |
 | Dream mode | 0.06 | 0.38 |
 
-So on the light page the wind drops to about a third and the chimes fade out. In dream mode
+In dream mode
 the chimes come up and the wind halves. The wind never goes fully silent while sound is on.
 
 ## Event table

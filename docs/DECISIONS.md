@@ -12,6 +12,22 @@ The brief, in the client's words, across four rounds:
 
 ---
 
+## The lake voyage (25 Dec 2026)
+
+These replace decisions 3 (beads), 10 (meadow) and parts of 1 and 18 below.
+
+**One idea for the whole page.** A lamp crosses a dark lake and everything it passes wakes. The lamp is the agency's own crystal. *Why:* the 3D was found not good enough, and round 5 had already asked for the world to stay behind every section. One story does both.
+
+**Real objects with a home, not abstract shapes.** Temple tank, filter coffee, lotus, kolam, horn-flowers, gopuram. *Why:* each is the agency's own line taken literally, in the place it comes from (Chennai).
+
+**Light is baked in two layers.** Night sky and own lamps are separate, so a place can go from dark to lit with correct shadows. *Why:* it looks path traced and costs one texture read.
+
+**The film and brand rows are see-through.** *Why:* a solid dark panel would cut the lake in two.
+
+**Everything ships in the folder.** *Why:* the 3D used to vanish when jsDelivr was blocked.
+
+**No new sounds.** Dropping a lamp plays the recorded release sound that was already there. *Why:* recorded sounds only, no swooshes.
+
 ## 1. Static files, no framework, no build
 
 **Decision.** One `index.html`, one CSS file and four ES modules. three.js and Lenis load through an import map from jsDelivr.

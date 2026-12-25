@@ -2,11 +2,11 @@
 
 ## Code
 
-The site code in this repo (`index.html`, `css/`, `js/`) was written for this concept. Libraries load from jsDelivr at runtime and are not in the repo:
+The site code in this repo (`index.html`, `css/`, `js/`) was written for this concept. The 3D models were made for it in Python with Blender (`blender/`); none were bought or downloaded. Libraries are in `vendor/`:
 
 | Library | Version | Licence |
 |---|---|---|
-| [three.js](https://threejs.org) (core + `EffectComposer`, `UnrealBloomPass`, `ShaderPass`, `Reflector`) | 0.170.0 | MIT |
+| [three.js](https://threejs.org) (with `GLTFLoader` and the Meshopt decoder) | 0.187.0 | MIT |
 | [Lenis](https://github.com/darkroomengineering/lenis) smooth scroll | 1.1.18 | MIT |
 | [GSAP](https://gsap.com) (carousel focus and entry) | 3.12.5 | GSAP standard licence (free, including commercial use) |
 
@@ -20,7 +20,7 @@ The site code in this repo (`index.html`, `css/`, `js/`) was written for this co
 |---|---|---|---|
 | GLF Amara, Gliftype Foundry (Sidiq Kamal Nurmawan) | Headlines | SIL Open Font License 1.1 (`fonts/OFL.txt`) | Yes |
 | Fabric Grotesk, Fontfabric | Body and UI | Commercial EULA (fontfabric.com) | **No**. Add it locally if you hold a licence |
-| Hanken Grotesk | Fallback for Fabric Grotesk | SIL Open Font License 1.1 | No, loaded from Google Fonts |
+| Hanken Grotesk | Fallback for Fabric Grotesk | SIL Open Font License 1.1 | Yes (`fonts/OFL-hanken-grotesk.txt`) |
 
 ## Sounds
 

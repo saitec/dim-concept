@@ -2,11 +2,11 @@
 
 What exists, what is unproven, and what to build next, in order. Each item says what "done" looks like, so it can become an issue as it stands.
 
-## Where it stands (21 Dec 2026, round 5)
+## Where it stands (25 Dec 2026, round 6)
 
 | Area | State | Proven how |
 |---|---|---|
-| 3D story (5 chapters, burst, reveal) | Working | Desktop Chrome with WebGL. Screenshots in `docs/screenshots/` |
+| Lake voyage (all 12 stops) | Working | Headless Chrome, software WebGL. Screenshots in `docs/screenshots/` |
 | Films and brands carousels | Working | Desktop Chrome: drag, arrow keys, click to bring forward, "Watch the film". 375 px with WebGL. Flat fallback with no WebGL |
 | Awards laurels, ShopOS section | Working | Desktop Chrome and 375 px. The ShopOS frame hides its own WebGL notice when there's no WebGL |
 | Dream mode | Working | Desktop Chrome: button, `?dream`, Esc and "Wake up" |
@@ -16,7 +16,7 @@ What exists, what is unproven, and what to build next, in order. Each item says 
 | Performance on mid-range phones | **Unmeasured** | Three WebGL contexts can be live at once (world, a carousel, the ShopOS frame); off-screen ones stop drawing |
 | Accessibility | Better, not audited | Focus ring, keyboard sounds, reduced motion in the 3D, heading labels. No full WCAG audit yet |
 
-**Overall: halfway there.** The parts work; the feeling isn't there yet. The bar is [emotion-agency.com](https://emotion-agency.com), and the goal is to go further than it. The README's "Status" section lists the six gaps found side by side on 21 Dec 2026. The biggest is that the world should stay behind every section instead of giving way to flat pages after the burst.
+**The world now stays behind every section** (round 6). The bar is still [emotion-agency.com](https://emotion-agency.com).
 
 ## First: the ShopOS presence
 
@@ -32,9 +32,9 @@ Test on an iPhone (Safari) and a mid-range Android (Chrome), on Wi-Fi and on 4G.
 Have one person listen to every sound on laptop speakers, headphones and a phone speaker. The burst and the carousel tick are the likeliest to be too loud or too often.
 **Done when:** each sound has a volume in the table in [Audio](AUDIO.md), agreed by someone who did not pick the sounds.
 
-### 3. Performance tiers
-`js/world.js` scales bead and blade counts by a quality factor `q`. Check what `q` is on a real phone, and whether it drops when the frame rate drops.
-**Done when:** a mid-range Android holds 50+ fps through chapter 5 and the reveal. If it can't, lower the meadow count first, then bloom resolution, then bead count.
+### 3. Performance on real phones
+The lake lowers its resolution when frames take too long (`frame()` in `js/main.js`). Check where it settles on a real phone.
+**Done when:** a mid-range Android holds 50+ fps through the whole voyage. If it can't, cut the bloom steps first, then the size of the mirror, then the number of small lotuses.
 
 ### 4. Swap TTF for WOFF2
 Convert `fonts/*.ttf` to subsetted `woff2` (Latin plus the punctuation in use: ’ · —).
@@ -70,7 +70,7 @@ Only once the agency approves: remove `noindex`, the "Unofficial concept redesig
 
 11. **An Open Graph image.** Use the chapter 1 frame at 1200×630, so links shared in Slack and WhatsApp show the lake.
 12. **Favicon set.** Add apple-touch-icon and 32/192/512 PNGs from `assets/mark.svg`.
-13. **Self-host three.js.** Pin it in `vendor/`, so a CDN outage or block doesn't kill the 3D.
+13. ~~Self-host three.js.~~ Done in round 6.
 14. **Preload the first chapter.** Measure time to first 3D frame and start the sky shader compile during the loader.
 15. **Keyboard scroll between chapters.** Arrow keys or Page Down move one chapter at a time while inside the story.
 16. **A full accessibility audit.** WCAG 2.1 AA, with a skip link past the 3D story and a screen-reader pass over both carousels.

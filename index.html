@@ -4,21 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DIM concept redesign</title>
-<meta name="claude:search" content="An unofficial concept redesign of the Digitally Inspired Media agency website, a ShopOS studio. Scroll through a glowing 3D dusk lake where a sculpture of beads changes shape each chapter, then films and 54 brands in liquid-glass WebGL carousels, seven gold laurel awards, the ShopOS presence shader, and a dream mode that flies the camera on its own.">
+<meta name="claude:search" content="An unofficial concept redesign of the Digitally Inspired Media agency website, a ShopOS studio. Scroll sails a small boat, with the brand crystal for a lantern, across a dark 3D lake: a temple tank, a giant filter-coffee tumbler, a lotus, horn-flowers, films, gold laurel arches and 54 sky lanterns wake as it passes, until dawn. Films and brands in liquid-glass carousels, and a dream mode.">
 <meta name="robots" content="noindex">
 <meta name="description" content="A 150+ award-winning digital agency from Chennai, Bengaluru and Kochi, and a ShopOS studio. Strategy, digital marketing, branding, film and development.">
-<meta name="theme-color" content="#d9b3e3">
+<meta name="theme-color" content="#0b0726">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/GLF-Amara-VF.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs",
-  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
-} }
+{ "imports": { "three": "./vendor/three.min.js", "lenis": "./vendor/lenis.min.js", "gsap": "./vendor/gsap.min.js" } }
 </script>
 </head>
 <body class="is-loading">
@@ -71,7 +66,7 @@
       <p class="what__clock">In existence for <span id="clock"></span> <small>(India time)</small></p>
     </section>
 
-    <section class="work" id="work" data-dark>
+    <section class="work" id="work">
       <h2 class="big">Some of our <em>stories</em></h2>
       <div class="carousel" id="films"></div>
       <p class="carousel__hint">Drag, or use the arrow keys. Click the middle film to bring it forward.</p>
@@ -83,7 +78,7 @@
       <p class="shows" id="shows"></p>
     </section>
 
-    <section class="studio" id="studio" data-dark>
+    <section class="studio" id="studio">
       <iframe class="studio__presence" id="presence" title="The ShopOS mark, glowing" tabindex="-1" aria-hidden="true" inert loading="lazy"></iframe>
       <img class="studio__logo" src="shopos/wordmark.svg" alt="ShopOS" width="1116" height="261">
       <div class="studio__copy">

@@ -53,9 +53,10 @@ Run the [QA checklist](QA-CHECKLIST.md). At minimum:
 | `assets/films/` | 464 KB (8 webp, 1280×720) | 600 KB. |
 | `shopos/` | 128 KB (shader study + 2 woff2) | Loaded only when the ShopOS section comes near. |
 | `fonts/` | 60 KB Amara (+ 248 KB Fabric if licensed) | Convert to woff2 and subset. |
-| three.js r170 + addons from jsDelivr | the largest single download (unminified `three.module.js`); see the Network tab | Pin the version (done). Switch to the minified build or self-host. |
+| `assets/lake/` | about 7 MB (8 models with baked light) | 8 MB. The first three load before the page opens, the rest behind it. |
+| `vendor/` | about 0.9 MB (Three.js, Lenis, GSAP, minified) | Loaded once. |
 
-GitHub blocks files over 100 MB and warns from 50 MB. A Pages site has a 1 GB limit. This repo is about 10 MB.
+GitHub blocks files over 100 MB and warns from 50 MB. A Pages site has a 1 GB limit. This repo is under 30 MB.
 
 ## Rolling back
 
