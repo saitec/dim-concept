@@ -7,7 +7,7 @@ All dates are 2026. Each round followed a round of client feedback (quoted in [D
 - **New idea, new site.** The lake is gone. Scrolling goes south from Delhi to Kanyakumari while a toy-brick gopuram builds north.
 - **Awards** are the seven golden kalasams on the roof, one per named win. Pick a win and its pot jumps.
 - **54 brands** circle the tower as name bricks. The generated brand pictures are gone.
-- **Films** play the screens on two storeys. Point at a title and the camera goes to it.
+- **Films** hang as screens on two storeys (real stills). Point at a title and the camera goes to it.
 - **New copy**, in Baloo 2, with hello in Tamil, Telugu, Kannada and Malayalam.
 - **New renderer:** HDRI light, physically based materials, contact shade, tank reflections, temporal anti-aliasing, motion blur, bloom, ACES. See [docs/RENDERING.md](docs/RENDERING.md).
 - **Removed:** the lake, carousels, ShopOS shader frame, GSAP, dream mode (now "Just look"), and the docs about them. All of it is in git history.

@@ -61,9 +61,9 @@ const F = {
   shade: `${HEAD} out vec4 o; uniform sampler2D tD; uniform mat4 uP,uIP; uniform vec3 uL; uniform float uF;
     vec3 at(vec2 q){ vec4 p=uIP*vec4(q*2.-1.,textureLod(tD,q,0.).r*2.-1.,1.); return p.xyz/p.w; }
     void main(){ float z=textureLod(tD,u,0.).r; if(z>.99999){ o=vec4(1.); return; } vec3 p=at(u),a=at(u+vec2(px.x,0.))-p,b=p-at(u-vec2(px.x,0.)),c=at(u+vec2(0.,px.y))-p,d=p-at(u-vec2(0.,px.y)); vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
-      float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy+uF*5.588,vec2(.06711056,.00583715)))),occ=0.; float R=1.7*uP[1][1]/-p.z*.5; R=clamp(R,.004,.2);
-      for(int i=0;i<10;i++){ float r=sqrt((float(i)+ig)/10.),t=float(i)*2.39996+ig*6.283; vec3 q=at(u+vec2(cos(t)*px.x/px.y,sin(t))*r*R)-p; float l=length(q); occ+=max(0.,dot(q/l,n)-.1+p.z*.0006)*smoothstep(3.2,.6,l); }
-      float sh=1.; vec3 s=p+n*.03; for(int i=1;i<=8;i++){ vec3 q=s+uL*(float(i)-ig)*.13; vec4 e=uP*vec4(q,1.); vec2 w=e.xy/e.w*.5+.5; float dz=at(w).z-q.z; if(dz>.02-p.z*.0016&&dz<.5-p.z*.002){ sh=0.; break; } } if(dot(n,uL)<.05) sh=1.;
+      float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy+uF*5.588,vec2(.06711056,.00583715)))),occ=0.,gap=.02-p.z*px.y*1.6/uP[1][1]/max(dot(n,-normalize(p)),.03); float R=1.7*uP[1][1]/-p.z*.5; R=clamp(R,.004,.2);
+      for(int i=0;i<10;i++){ float r=sqrt((float(i)+ig)/10.),t=float(i)*2.39996+ig*6.283; vec3 q=at(u+vec2(cos(t)*px.x/px.y,sin(t))*r*R)-p; float l=length(q); occ+=max(0.,dot(q/l,n)-.1+p.z*.0006-gap/l*.5)*smoothstep(3.2,.6,l); }
+      float sh=1.; vec3 s=p+n*(.03+gap*.25); for(int i=1;i<=8;i++){ vec3 q=s+uL*(float(i)-ig)*.13; vec4 e=uP*vec4(q,1.); vec2 w=e.xy/e.w*.5+.5; float dz=at(w).z-q.z; if(dz>gap&&dz<gap+.5){ sh=0.; break; } } if(dot(n,uL)<.05) sh=1.;
       float near=smoothstep(210.,120.,-p.z); o=vec4(mix(1.,pow(clamp(1.-occ/10.*2.3,0.,1.),1.25),near),mix(1.,sh,near),0.,1.); }`,
   taa: `${HEAD} out vec4 o; uniform sampler2D tC,tV,tD,tS,tH; uniform float uKeep;
     vec3 Y(vec3 c){ return vec3(dot(c,vec3(.25,.5,.25)),dot(c,vec3(.5,0.,-.5)),dot(c,vec3(-.25,.5,-.25))); } vec3 Z(vec3 c){ return vec3(c.x+c.y-c.z,c.x+c.z,c.x-c.y-c.z); }
