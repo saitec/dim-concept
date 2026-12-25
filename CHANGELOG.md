@@ -1,6 +1,63 @@
 # Changelog
 
-All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
+All dates are 2026. Each round followed a round of client feedback.
+
+## Going live, 25 Dec
+
+- **New folders.** The site is in `apps/web`, the tools are in `packages`. The site itself did not change.
+- **Checks on every push,** and `main` goes live by itself when they pass.
+- **Guides** for people and for agents, and a [tour](docs/tour.md) with every screen.
+
+## Round 13, 25 Dec: cut paper and real footage
+
+- **Every place is now a stage of paper cut-outs** with real depth: monuments, plants from a 1678 Kerala plant book, birds from an 1847 Madras bird book, clouds, waves.
+- **Real footage you turn by scrolling:** birds, the Mumbai skyline, a train, a Hyderabad street, a Kerala river, a bridge near Kanyakumari, the sunrise.
+- **New opening.** Delhi drops in sheet by sheet, seen from the side, then swings round and snaps into one picture.
+- **You leave through the arch** while the sky tears open on the next city.
+- **Two rides** between places, by train and over a bridge.
+- **Brands** hang on paper flags across the river. **Awards** are still 150 lamps, with flames from a real one.
+- **Much faster:** about 15 times less work a frame on this test computer, on phones and big screens.
+- **Out:** depth maps, bent photographs, the old place tool.
+
+## Round 12, 25 Dec: real places
+
+- **The toy temple is gone.** The site is now eight real photographs you walk through. Scroll to a gate, go through it, and you are in the next city: India Gate, Gateway of India, Charminar, Lotus Mahal, Thanjavur, the Kerala backwaters, the Rameswaram corridor, sunrise at Kanyakumari.
+- **No more gradients or house colours.** The photographs do the colour. The page is black on white paper.
+- **Headlines stand in the place,** behind the minarets and in front of the walls, and are set in Anek.
+- **Brands** float towards you on green water. **Awards** are 150 lamps lighting up down a temple corridor. **Films** play on a screen in front of the Lotus Mahal.
+- **Much faster.** Ready in under half a second instead of 12 to 15. Phone frames take about half the time; computers are about the same. Three.js is out.
+- **Out:** the gopuram, map of bricks, painted skies, gold lettering, photograph mode, chisel and stone sounds.
+
+## Round 11, 25 Dec: colour, and a steady hand
+
+- **Every stop has its own hour.** Blue noon in Delhi to after sunset in Kanyakumari, from three photographed skies. Paint at full strength. Brown and washed-out areas went from 69% of the picture to 12%.
+- **New loader.** A kolam draws itself from top to bottom, fills with colour powder and is swept off.
+- **The wobble is gone.** One slow crane move for the whole trip. The camera used to change its turning direction five times. Now it never does.
+- **More than half the drawing work gone on computers,** and 44% on phones. One renderer now, not four quality levels.
+- **No boxes.** Words stand on the scene in gold. The carved granite panels, the stone counter and the helper lines are out.
+- **Awards:** "150+" is the biggest line on the page. **Brands:** every logo on its own coloured plaque.
+- **Just look** develops into a photograph by itself when you stop moving.
+- **Fixed:** the header button ran off small phones, pale parts of logos faded out, header icons got lost over the brand wall.
+
+## Round 10, 25 Dec: easy on the thumb
+
+- **Phones get their own renderer.** One pass, light shadows, cached light, sharp type. Scrolling is the phone's own, the address bar no longer rebuilds the scene, and nothing is prepared mid-scroll.
+- **Awards:** 150 golden kalasams rise in a halo behind the roof, next to the seven named ones. The named wins sit in laurels; on a phone you swipe them.
+- **Brands:** 63 clients, every one with its real logo, on one dark stone tablet.
+- **English again.** One word per headline arrives in Tamil, Telugu, Kannada or Malayalam, then turns back.
+- **Photographed skies** (Poly Haven) replace the painted ones.
+- **Fixed:** the map of India was sunk into the floor. Five client names corrected against their logos.
+
+## Round 9, 25 Dec: set in stone
+
+- **Words are carved.** Every panel is a slab of black granite with the page's text cut into it and gold leaf in the cut.
+- **The whole page changes language:** Tamil, Telugu, Kannada, Malayalam, English. Hindi is out, since this is about the south.
+- **New surfaces and light.** Granite, plaster, brass and polished stone, a South Indian sunset sky, a soft cool key light, AgX colour.
+- **Photograph mode.** Just look, then Pause: the picture develops into a still with real soft shadows and lens blur.
+- **Brands** stand on a wall of carved plaques, 16 with their real logo. The page says top brands and no longer counts them.
+- **It answers back.** Stones lean, ripple, ring and throw marigolds. Hello boards speak. Pots down the side jump between stops.
+- **All sounds replaced:** Fish Audio and Seed Audio.
+- **Fixed:** panels carved just before they came into view could stay in English.
 
 ## Round 8, 25 Dec: five languages, better light
 

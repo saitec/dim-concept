@@ -1,0 +1,11 @@
+{
+  "name": "dim-site",
+  "private": true,
+  "description": "Digitally Inspired Media: go down south",
+  "scripts": {
+    "dev": "node packages/check/serve.cjs",
+    "check": "node packages/check/check.cjs",
+    "shots": "node packages/check/shots.cjs"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}
