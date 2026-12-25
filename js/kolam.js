@@ -41,5 +41,8 @@ if (typeof document === 'undefined') { let k; onmessage = ({ data: d }) => { if 
 /** the page's side of it: a worker where the browser can, the same code here where it can't */
 export function open(canvas, calm) {
   const s = Math.min(devicePixelRatio || 1, 2) * Math.min(1, 1500 / Math.max(innerWidth, innerHeight)), W = Math.round(innerWidth * s), H = Math.round(innerHeight * s), when = {}, done = Object.fromEntries(['full', 'gone'].map((n) => [n, new Promise((r) => { when[n] = r; })])), say = (m) => when[m]?.();
-  try { const c = canvas.transferControlToOffscreen(), w = new Worker(new URL('./kolam.js', import.meta.url), { type: 'module' }); w.onmessage = ({ data }) => { say(data); if (data === 'gone') w.terminate(); }; w.onerror = () => { say('full'); say('gone'); }; w.postMessage({ canvas: c, W, H, calm }, [c]); return { ...done, to: (v) => w.postMessage({ to: v }), leave: () => w.postMessage({ leave: 1 }) }; } catch { return { ...done, ...kolam(canvas, W, H, calm, say) }; }
+  // in a worker when the host allows one, so loading can't make it stutter. Otherwise the same drawing, here
+  let hand, last = 0, left = false; const here = () => { const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); hand = kolam(fresh, W, H, calm, say); hand.to(last); if (left) hand.leave(); };
+  try { if (!canvas.transferControlToOffscreen) throw 0; const w = new Worker(new URL('./kolam.js', import.meta.url), { type: 'module' }), c = canvas.transferControlToOffscreen(); w.onmessage = ({ data }) => { say(data); if (data === 'gone') w.terminate(); }; w.onerror = () => { w.terminate(); here(); }; hand = { to: (v) => w.postMessage({ to: v }), leave: () => w.postMessage({ leave: 1 }) }; w.postMessage({ canvas: c, W, H, calm }, [c]); } catch { here(); }
+  return { ...done, to: (v) => { last = v; hand.to(v); }, leave: () => { left = true; hand.leave(); } };
 }
