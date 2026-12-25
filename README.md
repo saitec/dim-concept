@@ -4,7 +4,7 @@ A [ShopOS](https://shopos.ai) studio. One idea: brands go south with this agency
 
 ![The tower](docs/screenshots/0-delhi.jpg)
 
-Paused photographs, straight from the page: [wide](docs/screenshots/still-wide.jpg), [medium](docs/screenshots/still-medium.jpg), [close](docs/screenshots/still-close.jpg).
+On a phone: [map, brands, awards](docs/screenshots/phone.jpg). Paused photographs from the page, taken in round 9 under the older sky: [wide](docs/screenshots/still-wide.jpg), [medium](docs/screenshots/still-medium.jpg), [close](docs/screenshots/still-close.jpg).
 
 Run it: `python3 -m http.server` here, then open the address it prints. No build step, no other server.
 

@@ -34,7 +34,7 @@ summary{cursor:pointer;font-weight:700;min-height:30px}#names{max-height:34vh;ov
 .looking main,.looking #hud,.looking .mark,.looking nav .btn,.looking #sound{visibility:hidden!important}.looking .say{visibility:hidden!important}
 .plain #world,.plain #look,.plain #sound,.plain #hud,.plain .hint{display:none}.plain{background:var(--ink)}.plain section{height:auto}.plain .say{position:static;height:auto;opacity:1;visibility:visible;width:auto;padding-block:90px 30px}.plain .slab>*{pointer-events:auto}
 
-#brands .say{width:39vw}
+#brands .say{width:39vw}@media (min-aspect-ratio:9/10){#films h2{font-size:clamp(24px,min(3.2vw,7.2vh),66px)}}
 /* 150 of them: the number is the headline. Seven laurels under it, the way they hang on the office wall */
 .big{font-size:1.5em}#wins{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:100%!important}#wins button{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:200/124}#wins img{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}#wins button:is(:hover,:focus-visible) img{transform:scale(1.06)}#wins .t{position:relative;width:62%;text-align:center;display:grid;gap:1px}#wins i{font-style:normal;font-size:12px;font-weight:600;line-height:1.1}#wins b{font-size:clamp(10.5px,.92vw,17px);font-weight:800;line-height:1.08;color:var(--gold);text-wrap:balance}.carved #wins b{color:transparent}
 @media (min-aspect-ratio:9/10){#wins{row-gap:20px;padding-bottom:20px}#wins .t{position:static}#wins i{position:absolute;inset:auto 0 -13px}}

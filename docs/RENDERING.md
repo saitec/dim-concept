@@ -50,7 +50,7 @@ Below about 40 samples you can see double edges in the blur. 256 is the default.
 
 About 1.07 million triangles in the tower on a computer.
 
-Phone build, 390×844, 19 steps down the page, software rendering on 4 CPU cores, no graphics card, same pixel count, before and after this round: **2,425 ms to 1,629 ms a frame** (median), 211 to 117 draw calls, 2.21 to 1.06 million triangles including shadows, 11 to 3 ms of script. Word pictures uploaded on the way: 9 to 0. A real phone is far faster than that at drawing, so read these as a ratio, not as a frame rate.
+Phone build, 390×844, 19 steps down the page, software rendering on 4 CPU cores, no graphics card, same pixel count, before and after this round: **2,425 ms to 1,731 ms a frame** (median), 211 to 117 draw calls, 2.21 to 1.06 million triangles including shadows, 11 to 3 ms of script. Word pictures uploaded on the way: 9 to 0. A real phone is far faster than that at drawing, so read these as a ratio, not as a frame rate.
 
 **Not tested:** a real graphics card, a real phone, Safari, Firefox. Frame rate there is unknown.
 
