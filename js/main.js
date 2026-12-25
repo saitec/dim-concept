@@ -36,9 +36,9 @@ async function start() {
   const size = () => { const w = cv.clientWidth, h = cv.clientHeight; film.size(w, h, Math.min(devicePixelRatio, 1.75, Math.sqrt((touch ? 1.4e6 : 4.6e6) / (w * h)))); }; size(); film.clear(NIGHT);
 
   /* only the sheets of the places around you stay in memory */
-  let here = -1; const load = (k) => Promise.all(P[k] ? names(P[k]).map((n) => film.sheet(n).ready.catch((e) => console.warn(e.message))) : []);
+  let here = -1; const load = (k) => Promise.all(P[k] ? names(P[k]).map((n) => film.sheet(n)).map((s) => s.ready.catch((e) => { s.lost = true; console.warn(e.message); })) : []);
   const near = (i) => { if (i === here) return; here = i; const around = [i, i + 1, i - 1].filter((k) => P[k]); film.keep(new Set(around.flatMap((k) => names(P[k])))); around.forEach(load); };
-  const ok = (k) => names(P[k]).every((n) => { const s = film.sheet(n); return s.tex || s.bits?.size; });
+  const ok = (k) => names(P[k]).every((n) => { const s = film.sheet(n); return s.tex || s.bits?.size || s.lost; /* a file that never came does not stop the trip */ });
 
   /* headlines are cut once per language and stand in the place itself */
   const signs = P.map(() => ({ since: -1 })); let clock = 0, shown = -1, intro = calm ? 1 : 0, focus = -1; const came = new Map(); /* when each sheet of the first place landed */
@@ -66,7 +66,7 @@ async function start() {
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { ptr[2] = e.clientX / innerWidth * 2 - 1; ptr[3] = 1 - e.clientY / innerHeight * 2; } }, { passive: true });
   films.forEach((a, k) => { for (const n of ['pointerenter', 'focus']) a.addEventListener(n, () => { focus = k; }); for (const n of ['pointerleave', 'blur']) a.addEventListener(n, () => { focus = -1; }); });
   $$('#hellos button').forEach((b) => b.addEventListener('click', () => { sound.start(); sb.setAttribute('aria-pressed', true); sound.play(b.dataset.say, .9, 0); }));
-  load(0); await Promise.all([ready(), film.sheet(names(P[0])[0]).ready]); /* the sky first; the other sheets drop in as they arrive */
+  load(0); await Promise.all([ready(), film.sheet(names(P[0])[0]).ready.catch(() => {})]); /* the sky first; the other sheets drop in as they arrive */
   T.head = $('header').offsetHeight + 4; measure(); /* the real type is here now, so the papers have their real height */ body.classList.remove('loading'); if (scrollY > 40) intro = 1; near(0);
   window.dim = { film, P, read, get marks() { return marks; }, go, /** tests: stand at place i, q through the stay, t along the walk; o: how far into the opening */ async at(i, q = .5, t = 0, o = 1) { dim.hold = true; intro = o; near(i); await load(i); await load(i + 1); clock += 9; frame({ i, q, t }); await new Promise((r) => setTimeout(r, 400)); clock += 9; frame({ i, q, t }); } };
   const pace = []; let slowSpots = 0;
