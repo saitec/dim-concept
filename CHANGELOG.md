@@ -2,6 +2,12 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Going live, 25 Dec
+
+- **New folders.** The site is in `apps/web`, the tools are in `packages`. The site itself did not change.
+- **Checks on every push,** and `main` goes live by itself when they pass.
+- **Guides** for people and for agents, and a [tour](docs/tour.md) with every screen.
+
 ## Round 13, 25 Dec: cut paper and real footage
 
 - **Every place is now a stage of paper cut-outs** with real depth: monuments, plants from a 1678 Kerala plant book, birds from an 1847 Madras bird book, clouds, waves.

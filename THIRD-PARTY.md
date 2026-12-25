@@ -1,6 +1,6 @@
-# Credits
+# Whose work we use
 
-The page links to `photos.html`, which carries the same credits: **keep that link, the licences ask for it.** Everything was cut out, cropped, recoloured and engraved by the scripts in `tools/`.
+The page links to `apps/web/photos.html`, which carries the same credits: **keep that link, the licences ask for it.** Everything was cut out, cropped, recoloured and engraved by the scripts in `packages/paper/`.
 
 ## Photographs
 From Wikimedia Commons. Changed versions of BY-SA photographs stay under the same licence.
@@ -63,9 +63,11 @@ Clouds, waves, rain, torn paper and sun rays are drawn by code.
 
 ## The rest
 - **Cutting out:** subjects were lifted from photographs with BiRefNet lite, MIT. The model is not in this repo. No picture or clip on this site was made by an image or video generator.
-- **Type:** Anek by Ek Type, SIL Open Font License (`fonts/OFL-anek.txt`), cut down with `tools/fonts.py`.
-- **Code:** Lenis, MIT (`vendor/`). Everything else was written for this site.
+- **Type:** Anek by Ek Type, SIL Open Font License (`apps/web/fonts/OFL-anek.txt`), cut down with `packages/paper/fonts.py`.
+- **Code:** Lenis, MIT (`apps/web/vendor/`). Everything else was written for this site.
 - **Sound:** greetings by Fish Audio voices. Bell and background by Seed Audio. Both made in Sloosh.
 - **Brand logos:** belong to their owners, and are shown because the agency lists them as clients. Most are traced from digitallyinspiredmedia.com.
 - **Film stills:** frames from the agency's films on YouTube.
 - **Idea:** the paper look follows a collage reel the client sent. Only the way of working was borrowed. No picture from it is used.
+
+No licence is given for the rest of this repo. Ask the agency before reusing it.

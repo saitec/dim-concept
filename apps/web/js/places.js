@@ -1,4 +1,4 @@
-// The journey, north to south. Each place is a list of paper sheets, back to front. Where every sheet comes from is in CREDITS.md.
+// The journey, north to south. Each place is a list of paper sheets, back to front. Where every sheet comes from is in THIRD-PARTY.md.
 // z: how far away. x, y: where on the screen (-1..1). h: height, w: the most width it may take (both: 1 = the whole screen). pin: the point of the sheet that sits there. tall: other numbers for phones.
 // gate: the real opening in the monument you walk through, as a point on its sheet (0..1 from the bottom left). clip: real footage, turned by scrolling. ink: [dark, middle, light] it is printed in.
 import { flags, cinema, corridor } from './stage.js';

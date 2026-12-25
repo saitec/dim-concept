@@ -1,0 +1,7 @@
+// A tiny server for the site. npm run dev, then open the address it prints. The site needs no build.
+const http = require('http'), fs = require('fs'), path = require('path'), SITE = path.join(__dirname, '../../apps/web'), BASE = '/dim-concept/' // GitHub Pages serves it under the repo's name, so we do too
+const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', mp3: 'audio/mpeg', woff2: 'font/woff2', bin: 'application/octet-stream' }
+const serve = (port) => new Promise((ok) => { const s = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { r.writeHead(302, { location: BASE }); return r.end() } const f = path.join(SITE, u.replace(BASE, '/').replace(/\/$/, '/index.html')); if (!u.startsWith(BASE) || !f.startsWith(SITE) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { r.statusCode = 404; return r.end() } r.setHeader('content-type', TYPE[path.extname(f).slice(1)] || ''); r.setHeader('cache-control', 'no-store'); r.end(fs.readFileSync(f)) }).listen(port, () => ok({ url: `http://localhost:${s.address().port}${BASE}`, stop: () => s.close() })) })
+const chrome = () => require('playwright').chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }) // draws 3D without a graphics card
+module.exports = { serve, chrome, SITE }
+if (require.main === module) serve(+process.env.PORT || 4400).then(({ url }) => console.log('open ' + url))

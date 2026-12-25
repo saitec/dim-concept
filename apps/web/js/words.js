@@ -1,5 +1,5 @@
 // Every headline, line by line. The {word} arrives in a southern language and turns back into English.
-// New words? Run tools/fonts.py after, so the fonts have the letters.
+// New words? Run packages/paper/fonts.py after, so the fonts have the letters.
 export const HEADLINES = [
   ['Go down', '{south.}'],
   ['Your map has a', 'bottom {half.}'],

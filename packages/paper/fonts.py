@@ -1,9 +1,9 @@
-"""Cuts Anek (by Ek Type, OFL) down to what the page uses. python tools/fonts.py <folder with latin.ttf tamil.ttf ...>"""
+"""Cuts Anek (by Ek Type, OFL) down to what the page uses. python packages/paper/fonts.py <folder with latin.ttf tamil.ttf ...>"""
 import re, sys, pathlib
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont as pin
 from fontTools import subset
-src, root = pathlib.Path(sys.argv[1]), pathlib.Path(__file__).parent.parent
+src, root = pathlib.Path(sys.argv[1]), pathlib.Path(__file__).parent.parent.parent/'apps/web'
 words = (root/'js/words.js').read_text()
 scripts = dict(tamil=(0xb80, 0xbff), telugu=(0xc00, 0xc7f), kannada=(0xc80, 0xcff), malayalam=(0xd00, 0xd7f))
 latin = set(range(0x20, 0x7f)) | set(map(ord, '’‘“”–°·×'))
