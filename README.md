@@ -21,10 +21,10 @@ Run it: `python3 -m http.server` here, then open the address it prints. No build
 | `js/audio.js` | The sounds and the greetings |
 | `js/render.js` | The camera and darkroom (see [docs/RENDERING.md](docs/RENDERING.md)) |
 | `js/life.js` | Village, palms, tank lamps, birds, petals, dust, rockets |
-| `js/tongues.js` | The words that change language, and the city names |
+| `js/tongues.js` | The one word per headline that arrives in another language |
 | `js/debug.js` | The `?debug` panel |
 | `tools/cut-fonts.py` | Cuts the headline fonts, same scissors on every script |
-| `tools/sky.py` | Makes the two HDRI skies in Blender |
+| `tools/sky.py` | Turns two Poly Haven sky photographs into the site's skies |
 
 Useful addresses: `?plain` shows the page without 3D. `?debug` opens the rendering panel. In the console, `dim.at(3)` jumps to stop 3 and holds.
 

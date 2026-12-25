@@ -18,7 +18,9 @@ A piece's position is a formula, run twice in the vertex shader with this frame'
 
 ## Carved words
 
-`slab.js` draws the page's text into a small picture: where to cut, and how deep. `matter.js` turns that into real relief, with gold leaf in the cut, and the pointer works as a lamp held low across it. A change of language cross-cuts from one picture to the next.
+`slab.js` draws the page's text into a small picture: where to cut, and how deep. `matter.js` turns that into real relief, with gold leaf in the cut, and the pointer works as a lamp held low across it. A word that changes cross-cuts from one picture to the next.
+
+On phones and slower machines the panel is a photograph of the same slab (`assets/slab.webp`) with ordinary text on it. Text stays sharp, and nothing is cut or uploaded while you scroll.
 
 ## A hand on the stones
 
@@ -32,22 +34,23 @@ Below about 40 samples you can see double edges in the blur. 256 is the default.
 
 ## Quality levels
 
-`main.js` draws a few frames at load, times them, and picks one. If frames then run slow it lowers the inner resolution (never below .55).
+`main.js` draws a few frames at load, times them, and picks one. If frames then run slow it draws fewer pixels. If that does not help, it puts them back and stops trying, so it never flickers between the two.
 
 | Level | Turned off | Sun map | Max pixel ratio |
 |---|---|---|---|
+| pocket (phones) | everything above but bloom; 4x edge smoothing, one pass, sun map every third frame | 1024 | 1.5 |
 | low | bounce, contact, reflections, shafts, focus, streak, fringe | 1024 | 1 |
 | medium | reflections, shafts, streak | 1536 | 1.25 |
 | high | nothing | 3072 | 1.5 |
 | ultra | nothing, more samples | 4096 | 2 |
 
-`?tier=high` forces one. `?debug` opens a panel: switch every effect, look at every buffer, change level, read frame time. Reduced motion turns off motion blur, sway, rockets and the changing languages.
+`?tier=high` forces one. `?debug` opens a panel: switch every effect, look at every buffer, change level, read frame time. Reduced motion turns off motion blur, sway, rockets and the changing words.
 
 ## Measured
 
-About 1.07 million triangles in the tower on a computer, 0.67 million on a phone.
+About 1.07 million triangles in the tower on a computer.
 
-An earlier round, 640×360, software rendering on 4 CPU cores, no graphics card, stop 0: **291 ms before, about 460 to 490 ms after**. The carved round has not been timed on its own. The gap between levels, and the cost of single effects, was smaller than the noise. Use `?debug` on a real machine for those.
+Phone build, 390×844, 19 steps down the page, software rendering on 4 CPU cores, no graphics card, same pixel count, before and after this round: **2,425 ms to 1,629 ms a frame** (median), 211 to 117 draw calls, 2.21 to 1.06 million triangles including shadows, 11 to 3 ms of script. Word pictures uploaded on the way: 9 to 0. A real phone is far faster than that at drawing, so read these as a ratio, not as a frame rate.
 
 **Not tested:** a real graphics card, a real phone, Safari, Firefox. Frame rate there is unknown.
 

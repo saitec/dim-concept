@@ -50,17 +50,17 @@ export const SHOPOS = {
 };
 
 export const CLIENTS = [
-  'Netflix', 'Spotify', 'Pepsi', 'Tinder', 'Flipkart', 'PhonePe', 'Rapido', 'JioHotstar', 'ZEE5', 'Star Sports',
-  'Horlicks', 'Saint-Gobain', 'OM System', 'Nua', 'Woodward’s', 'Shopsy', 'Sun TV', 'Zee Tamil', 'Colors', 'Gemini TV',
-  'HDFC Life', 'PVR Cinemas', 'SPI Cinemas', 'Radisson Blu', 'Phoenix Marketcity', 'Netmeds', 'CashKaro', 'CavinKare',
-  'Chettinad', 'Chola', 'GRT Jewellers', 'TAFE', 'Naturals', 'Green Trends', 'Limelite', 'Vurve', 'Medall', 'Billroth Hospitals',
-  'Kaleesuwari', 'Parry’s', 'Gold Winner', 'Nyle Naturals', 'Hot Breads', 'Torino', 'Fedora', 'Indica', 'Endemol India',
-  'The Indian Express', 'Dinamani', 'Asan Memorial', 'Veranda K-12', 'Shree Niketan', 'Knockout', 'Ad Club Madras',
+  'Netflix', 'Spotify', 'Pepsi', 'Tinder', 'Flipkart', 'PhonePe', 'Rapido', 'JioHotstar', 'ZEE5',
+  'Star Sports', 'Horlicks', 'Saint-Gobain', 'OM System', 'Nua', 'Woodward’s', 'Shopsy', 'Sun TV', 'Zee Tamil',
+  'Colors', 'Gemini TV', 'HDFC Life', 'PVR Cinemas', 'SPI Cinemas', 'Radisson Blu', 'Phoenix Marketcity', 'Netmeds', 'CashKaro',
+  'CavinKare', 'Chettinad', 'Chola', 'GRT Hotels', 'TAFE', 'Naturals', 'Green Trends', 'Limelite', 'Vurve',
+  'Medall', 'Billroth Hospitals', 'Kaleesuwari', 'Parry’s', 'Gold Winner', 'Nyle Naturals', 'Hot Breads', 'Torino', 'Fedora',
+  'Indica', 'Endemol India', 'The Indian Express', 'Dinamani', 'Asan Memorial', 'Veranda K-12', 'Shree Niketan', 'Knockout', 'Ad Club Madras',
+  'Zee Keralam', 'Star Vijay Music', 'Sun Life', 'Sun Pictures', 'CUMI', 'SABMiller', 'Star Health', 'TVH', 'Vijay Shanthi',
 ];
 
 export const FOUNDED = new Date('2012-05-08T00:00:00+05:30');
 
 // Where each stop stands. Real latitudes, so the number only ever goes down.
 export const PLACES = [['Delhi', 28.61], ['Mumbai', 19.08], ['Hyderabad', 17.39], ['Chennai', 13.08], ['Bengaluru', 12.97], ['Kochi', 9.93], ['Madurai', 9.92], ['Kanyakumari', 8.08]];
-/* names cut from the brand's real logo (assets/clients.webp, one cell per client, same order as CLIENTS). Everyone else is lettered until we get their file */
-export const LOGOS = Object.fromEntries(['Netflix', 'Spotify', 'Pepsi', 'Tinder', 'Flipkart', 'PhonePe', 'ZEE5', 'Star Sports', 'Saint-Gobain', 'OM System', 'Zee Tamil', 'The Indian Express', 'Colors', 'Radisson Blu', 'Netmeds', 'TAFE'].map((n) => [n, CLIENTS.indexOf(n)]));
+/* assets/clients.webp holds every client's real logo as a cutting plan, one cell each, in this order (7 across) */

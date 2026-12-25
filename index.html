@@ -17,63 +17,65 @@
 <canvas id="world" aria-hidden="true"></canvas>
 
 <header>
-  <a href="#top" class="mark"><svg viewBox="0 0 40 48" aria-hidden="true"><use href="assets/mark.svg#crystal"/></svg><span data-say="name">digitally inspired</span></a>
-  <nav><button id="look" type="button" data-say="look">Just look</button><button id="sound" type="button" aria-pressed="false" data-say="sound">Sound</button><a class="btn" href="#contact" data-say="go">Take us south</a></nav>
+  <a href="#top" class="mark"><svg viewBox="0 0 40 48" aria-hidden="true"><use href="assets/mark.svg#crystal"/></svg><span>digitally inspired</span></a>
+  <nav><button id="look" type="button"><span class="w">Just look</span></button><button id="sound" type="button" aria-pressed="false"><span class="w">Sound</span></button><a class="btn" href="#contact">Take us south</a></nav>
 </header>
 
 <main id="top">
-  <section data-at="0"><div class="say">
-    <h1><span class="b" data-say="h0a">Go down south.</span> <span class="b" data-say="h0b">Send your</span> <span class="b" data-say="h0c">numbers north.</span></h1>
-    <p class="b" data-say="p0">Digitally Inspired Media. The people you call before you land in Chennai.</p>
-  </div><p class="hint" aria-hidden="true" data-say="hint">South's this way</p></section>
+  <section data-at="0"><div class="say"><div class="slab">
+    <h1><span class="b">Go down <span data-say="south">south.</span></span> <span class="b">Send your</span> <span class="b">numbers north.</span></h1>
+    <p class="b">Digitally Inspired Media. The people you call before you land in Chennai.</p>
+  </div><p class="hint" aria-hidden="true">South's this way</p></div></section>
 
-  <section data-at="1" id="map"><div class="say">
-    <h2><span class="b" data-say="h1a">Your map has</span> <span class="b" data-say="h1b">a bottom half.</span></h2>
-    <p class="b" data-say="p1">So many brands stop at Mumbai. The map doesn't.</p>
-  </div></section>
+  <section data-at="1" id="map"><div class="say"><div class="slab">
+    <h2><span class="b">Your map has</span> <span class="b">a bottom <span data-say="half">half.</span></span></h2>
+    <p class="b">So many brands stop at Mumbai. The map doesn't.</p>
+  </div></div></section>
 
-  <section data-at="2" id="language"><div class="say">
-    <h2><span class="b" data-say="h2a">"Hello"</span> <span class="b" data-say="h2b">won't do.</span></h2>
-    <p class="b" data-say="p2">Four languages down here. Dub your Hindi ad and they'll know by the second word.</p>
-  </div></section>
+  <section data-at="2" id="language"><div class="say"><div class="slab">
+    <h2><span class="b"><span data-say="hello">"Hello"</span></span> <span class="b">won't do.</span></h2>
+    <p class="b">Four languages down here. Dub your Hindi ad and they'll know by the second word.</p>
+  </div></div></section>
 
-  <section data-at="3" id="services"><div class="say">
-    <h2><span class="b" data-say="h3a">What are we</span> <span class="b" data-say="h3b">building?</span></h2>
+  <section data-at="3" id="services"><div class="say"><div class="slab">
+    <h2><span class="b"><span data-say="what">What</span> are we</span> <span class="b">building?</span></h2>
     <ul class="b list" id="svc"></ul>
-  </div></section>
+  </div></div></section>
 
-  <section data-at="4" id="work"><div class="say">
-    <h2><span class="b" data-say="h4a">Made in the language</span> <span class="b" data-say="h4b">of the land.</span></h2>
+  <section data-at="4" id="work"><div class="say"><div class="slab">
+    <h2><span class="b">Made in the <span data-say="tongue">language</span></span> <span class="b">of the land.</span></h2>
     <ul class="b list films" id="films"></ul>
-  </div></section>
+  </div></div></section>
 
-  <section data-at="5" id="brands"><div class="say">
-    <h2><span class="b" data-say="h5a">The top brands</span> <span class="b" data-say="h5b">came along.</span></h2>
-    <p class="b" data-say="p5">Netflix did. So did Gold Winner. Now it's set in stone.</p><p class="sr" id="names"></p>
-  </div></section>
+  <section data-at="5" id="brands"><div class="say"><div class="slab">
+    <h2><span class="b">The top brands</span> <span class="b"><span data-say="came">came along.</span></span></h2>
+    <p class="b">Netflix did. So did Gold Winner. Now it's set in stone.</p><p class="sr" id="names"></p>
+  </div></div></section>
 
-  <section data-at="6" id="awards"><div class="say">
-    <h2><span class="b" data-say="h6a">Seven wins.</span> <span class="b" data-say="h6b">Seven pots of gold.</span></h2>
-    <div class="b"><p data-say="p6">Every gopuram wears an odd number of kalasams on top. We had seven big ones to put somewhere.</p><ul class="list" id="wins"></ul><p id="shows" data-say="q6"></p></div>
-  </div></section>
+  <section data-at="6" id="awards"><div class="say"><div class="slab">
+    <h2><span class="b big">150+ <span data-say="wins">awards.</span></span> <span class="b">We ran out of roof.</span></h2>
+    <p class="b">Every gopuram wears its gold on top. Ours got crowded.</p>
+    <ul class="b" id="wins"></ul>
+    <p class="b" id="shows"></p>
+  </div></div></section>
 
-  <section data-at="7" id="contact"><div class="say">
-    <h2><span class="b" data-say="h7a">That's as far</span> <span class="b" data-say="h7b">south as it goes.</span> <span class="b" data-say="h7c">Now, up.</span></h2>
-    <div class="b"><p><a class="btn big" href="mailto:getinspired@digitallyinspiredmedia.com?subject=Take%20us%20south" data-say="go">Take us south</a></p>
+  <section data-at="7" id="contact"><div class="say"><div class="slab">
+    <h2><span class="b">That's as far</span> <span class="b">south as it goes.</span> <span class="b">Now, <span data-say="up">up.</span></span></h2>
+    <div class="b"><p><a class="btn big" href="mailto:getinspired@digitallyinspiredmedia.com?subject=Take%20us%20south">Take us south</a></p>
       <p><a href="mailto:getinspired@digitallyinspiredmedia.com">getinspired@digitallyinspiredmedia.com</a><br><a href="tel:+919840811180">+91 98408 11180</a> <a href="tel:+919677037070">+91 96770 37070</a><br>New No. 7, Dhanammal Street, Chetpet, Chennai 600031</p>
       <p><a href="https://www.instagram.com/digitallyinspiredmedia_/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/digitally-inspired-media" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.youtube.com/user/DigitallyInspiredTV" target="_blank" rel="noopener">YouTube</a></p>
       <a class="studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="A ShopOS studio">A <img src="assets/shopos.svg" alt="ShopOS" width="70" height="17"> studio</a>
       <p class="tiny">Voices: Fish Audio. Sounds: Seed Audio. Both made in Sloosh.</p></div>
-  </div></section>
+  </div></div></section>
 </main>
 
-<div id="booth"><div class="row" role="group" aria-label="Views"><button type="button" data-say="gate">The gate</button><button type="button" data-say="near">Up close</button><button type="button" data-say="lot">The lot</button></div>
-  <div class="row"><button type="button" id="play"><span data-say="pause">Pause</span><span data-say="play">Play</span></button><button type="button" id="dials" aria-expanded="false" aria-controls="knobs" data-say="set">Settings</button></div><p id="shots" role="status"></p>
-  <div id="knobs" hidden><label><span data-say="k1">Samples</span><input type="range" data-k="samples" min="32" max="512" step="32"></label><label><span data-say="k2">Aperture</span><input type="range" data-k="aperture" min="0" max="2.5" step=".05"></label><label><span data-say="k3">Light size</span><input type="range" data-k="size" min="0" max="4" step=".1"></label><label><span data-say="k5">Exposure</span><input type="range" data-k="exposure" min=".5" max="2" step=".05"></label></div></div>
+<div id="booth"><div class="row" role="group" aria-label="Views"><button type="button">The gate</button><button type="button">Up close</button><button type="button">The lot</button></div>
+  <div class="row"><button type="button" id="play"><span class="a">Pause</span><span class="z">Play</span></button><button type="button" id="dials" aria-expanded="false" aria-controls="knobs">Settings</button></div><p id="shots" role="status"></p>
+  <div id="knobs" hidden><label><span>Samples</span><input type="range" data-k="samples" min="32" max="512" step="32"></label><label><span>Aperture</span><input type="range" data-k="aperture" min="0" max="2.5" step=".05"></label><label><span>Light size</span><input type="range" data-k="size" min="0" max="4" step=".1"></label><label><span>Exposure</span><input type="range" data-k="exposure" min=".5" max="2" step=".05"></label></div></div>
 
 <div id="rail" role="navigation" aria-label="Stops"></div>
 
-<div id="hud" aria-hidden="true"><p><i>&darr;</i><span><b id="lat">28.61° N</b><small id="place">Delhi</small></span></p><p class="n"><i>&uarr;</i><span><b id="count">0</b><small data-say="up">stones up</small></span></p></div>
+<div id="hud" aria-hidden="true"><p><i>&darr;</i><span><b id="lat">28.61° N</b><small id="place">Delhi</small></span></p><p class="n"><i>&uarr;</i><span><b id="count">0</b><small id="kind">stones up</small></span></p></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

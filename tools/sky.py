@@ -1,19 +1,20 @@
-"""The two skies, as light (HDRI) and as a picture: python sky.py assets/sky      needs Blender's bpy, numpy, scipy, Pillow
+"""The two skies, as light (HDRI) and as a picture. The site uses photographs: python sky.py assets/sky gold photo.hdr   needs Blender's bpy, numpy, scipy, Pillow
 The air is a physical sky from Blender (sun 4 degrees up, then on the horizon, coastal dust). The clouds are two layers seen in true perspective, lit from the sun's side.
 Writes gold.hdr, dusk.hdr (512 wide: what lights the scene) and gold.webp, dusk.webp (4096 wide, 3 below to 42 degrees above the horizon: what you look at).
 To use a photographed sky instead: python sky.py assets/sky gold photo.hdr   turns it so its sun stands where ours does and writes the same two files."""
 import bpy, math, os, sys, tempfile
 import numpy as np
 from PIL import Image
-from scipy.ndimage import map_coordinates, zoom
+from scipy.ndimage import gaussian_filter1d, map_coordinates
 SUN = {'gold': (-.80, .21, .55), 'dusk': (-.137, .055, -.989)}  # the same two directions as js/world.js
-LOW, HIGH = -3., 42.
+LOW, HIGH = -3., 42.; LEVEL, WARM = {'gold': .30, 'dusk': .20}, {'gold': (1.95, 1.0, .5), 'dusk': (1.25, .92, .78)}
 
 def unit(v): v = np.array(v, float); return v / np.linalg.norm(v)
 def rays(w, el):  # u = atan2(z, x), like the shader
     az = (np.arange(w) + .5) / w * 2 * np.pi - np.pi; a, e = np.meshgrid(az, np.radians(el)); return np.stack([np.cos(e) * np.cos(a), np.sin(e), np.cos(e) * np.sin(a)], -1)
 def load(path): i = bpy.data.images.load(os.path.abspath(path)); w, h = i.size; return np.array(i.pixels[:], np.float32).reshape(h, w, -1)[:, :, :3]  # bottom row first
-def turn(a, sun):  # roll so the brightest column stands at our sun
+def turn(a, sun):  # roll so the brightest part of the low sky (a sun, not a street lamp) stands at our sun
+    h, w = a.shape[:2]; band = gaussian_filter1d(np.minimum(a[h // 2 + h // 180:h // 2 + h // 9], 30.).sum((0, -1)), w / 60, mode='wrap'); return np.roll(a, int(round((math.atan2(sun[2], sun[0]) / (2 * np.pi) + .5) * w - band.argmax())), 1)
     h, w = a.shape[:2]; band = a[h // 2:].sum(-1); x = np.unravel_index(band.argmax(), band.shape)[1]; return np.roll(a, int(round((math.atan2(sun[2], sun[0]) / (2 * np.pi) + .5) * w - x)), 1)
 
 def air(elev, dust):
@@ -41,7 +42,8 @@ def clouds(sky, d, sun, name):
 
 def make(name, photo=None):
     sun = unit(SUN[name]); els = {'look': HIGH - (np.arange(1024) + .5) / 1024 * (HIGH - LOW), 'light': (np.arange(256) + .5) / 256 * 180 - 90}
-    if photo: base = turn(load(photo), sun)
+    if photo:  # as bright as the sky it replaces, a touch warmer, and without the sun's own glare: the scene has a sun of its own
+        base = turn(load(photo), sun); h = base.shape[0]; base = np.minimum(base * (LEVEL[name] / np.minimum(base[h // 2:], 8.).mean()), 9.) * np.array(WARM[name])
     else: base = turn(air(4. if name == 'gold' else .4, 3.2 if name == 'gold' else 4.), sun)
     out = {}
     for part, el in els.items():

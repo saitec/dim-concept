@@ -2,6 +2,15 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Round 10, 25 Dec: easy on the thumb
+
+- **Phones get their own renderer.** One pass, light shadows, cached light, sharp type. Scrolling is the phone's own, the address bar no longer rebuilds the scene, and nothing is prepared mid-scroll.
+- **Awards:** 150 golden kalasams rise in a halo behind the roof, next to the seven named ones. The named wins sit in laurels; on a phone you swipe them.
+- **Brands:** 63 clients, every one with its real logo, on one dark stone tablet.
+- **English again.** One word per headline arrives in Tamil, Telugu, Kannada or Malayalam, then turns back.
+- **Photographed skies** (Poly Haven) replace the painted ones.
+- **Fixed:** the map of India was sunk into the floor. Five client names corrected against their logos.
+
 ## Round 9, 25 Dec: set in stone
 
 - **Words are carved.** Every panel is a slab of black granite with the page's text cut into it and gold leaf in the cut.
