@@ -1,75 +1,102 @@
-// The page: turns the scroll into "how far south", shows the right words, and drives the world.
+// The page. Scroll = how far south you have walked. Each place holds still for a while (its words are up), then you walk to its gate and through it.
 import Lenis from 'lenis';
 import * as D from './data.js';
-import { World } from './world.js';
+import { PLACES } from './places.js';
+import { Film, lerp, clamp, ease } from './film.js';
+import { paint, ready, HEADLINES } from './words.js';
 import { Sound } from './audio.js';
-import { start as gild, arrive } from './tongues.js';
-import { open } from './kolam.js';
 
-const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), body = document.body;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lite = matchMedia('(pointer:coarse)').matches || innerWidth < 760, secs = $$('section[data-at]'), says = secs.map((e) => e.firstElementChild), sound = new Sound();
-const SKY = ['#0a45a8', '#04506e', '#23218a', '#0a3a63', '#5e0d42', '#0c1c5a', '#33104f', '#260d4c']; // the shadow the words stand in, one colour a stop
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], body = document.body, N = PLACES.length;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches, secs = $$('main>section'), says = secs.map((e) => e.firstElementChild), sound = new Sound();
 
-const row = (b, s) => `<b>${b}</b><span>${s}</span>`;
-$('#svc').innerHTML = D.SERVICES.map(([n, t]) => `<li><button type="button">${row(n, t)}</button></li>`).join('');
+$('#svc').innerHTML = D.SERVICES.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
 $('#films').innerHTML = D.FILMS.map(([id, t]) => `<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><b>${t}</b></a></li>`).join('');
-$('#wins').innerHTML = D.WINS.map(([t, s, y]) => `<li><button type="button">${row(t, `${s} ${y}`)}</button></li>`).join('');
+$('#wins').innerHTML = D.WINS.map(([t, s, y]) => `<li><b>${t}</b><span>${s} ${y}</span></li>`).join('');
 $('#shows').textContent = `${D.SHOWS.slice(0, -1).join(', ')} and ${D.SHOWS.at(-1)} know us too.`;
 $('#names').textContent = D.CLIENTS.join(', ') + '.';
-$('#rail').innerHTML = D.PLACES.map(([n, la]) => `<button type="button"><b>${n}<small>${la.toFixed(2)}° N</small></b><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0l1.6 4.6-1 1.6c3.6.5 5.9 2.8 5.9 6 0 2.6-1.6 4.6-3.9 5.5L12 20v2H4v-2l1.4-2.3C3.1 16.8 1.5 14.8 1.5 12.200c0-3.200 2.300-5.500 5.900-6l-1-1.600z"/></svg></button>`).join('');
+$('#hellos').innerHTML = D.HELLOS.map(([w, l, k]) => `<li><button type="button" data-say="${k}" lang="${k}" aria-label="Hear hello in ${l}">${w}</button></li>`).join('');
+$('#rail').innerHTML = PLACES.map((p) => `<button type="button"><b>${p.name} <small>${p.lat.toFixed(2)}° N</small></b><i></i></button>`).join('');
+const rail = $$('#rail button'), films = $$('#films a');
 
-/* where are we: a float stop, 0 (Delhi) to 7 (Kanyakumari) */
-let marks = []; const measure = () => { marks = secs.map((e, i) => i === 7 ? document.documentElement.scrollHeight - innerHeight : e.offsetTop + (i ? (e.offsetHeight - innerHeight) * .5 : 0)); }; measure();
-const read = () => { const y = scrollY; let i = 0; while (i < 6 && y >= marks[i + 1]) i++; return i + clamp((y - marks[i]) / (marks[i + 1] - marks[i])); };
-const lenis = calm || lite ? null : new Lenis({ lerp: .1, wheelMultiplier: .9 }), go = (i) => lenis ? lenis.scrollTo(marks[i], { duration: 2.2 }) : scrollTo({ top: marks[i], behavior: calm ? 'auto' : 'smooth' });
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); go(a.hash === '#top' ? 0 : +$(a.hash).dataset.at); });
-const rail = $$('#rail button'); rail.forEach((b, i) => b.addEventListener('click', () => { sound.play('stone', .4, .1); go(i); }));
+/* where are we: place i, how long we have stood there (q, 0..1), how far along the walk to the next one (t, 0..1) */
+const WALK = 1.7; let marks = [], vh = innerHeight;
+let paper = []; const measure = () => { vh = innerHeight; paper = says.map((e) => innerWidth / innerHeight > .95 ? 0 : e.offsetHeight / vh); let y = 0; marks = PLACES.map((p, i) => { const m = [y, y + p.stay * vh]; y = m[1] + (i < N - 1 ? WALK * vh : 0); secs[i].style.height = `${y - m[0] + (i === N - 1 ? vh : 0)}px`; return m; }); };
+const read = (y) => { let i = 0; while (i < N - 1 && y >= marks[i + 1][0]) i++; const [a, b] = marks[i]; return { i, q: b > a ? clamp((y - a) / (b - a)) : 1, t: i < N - 1 ? clamp((y - b) / (marks[i + 1][0] - b)) : 0 }; };
+const spot = (i) => marks[i][0] + (marks[i][1] - marks[i][0]) * (i && i < N - 1 ? .3 : 0) + (i ? 2 : 0), lenis = calm || touch ? null : new Lenis({ lerp: .09, wheelMultiplier: .9 });
+const go = (i) => lenis ? lenis.scrollTo(spot(i), { duration: 2.6 }) : scrollTo({ top: spot(i), behavior: calm ? 'auto' : 'smooth' });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.hash === '#top' ? 0 : secs.findIndex((s) => '#' + s.id === a.hash)); } }); rail.forEach((b, i) => b.addEventListener('click', () => go(i)));
+measure();
 
-let s = read(), shown = -1, world = null, look = false, t = 0, clack = 0, lastN = 0, rest = 9;
-/** the words come and go with the scroll itself: what you see is where you are, and stopping halfway is fine */
-function words(s) {
-  const k = clamp(Math.round(s), 0, 7); let on = 0; says.forEach((e, i) => { const d = s - i, hold = i === 5 && lite ? .27 : .2, a = clamp(1 - (Math.abs(d) - hold) / .15); if (a !== e.a) { e.a = a; e.style.visibility = a > 0 ? 'visible' : 'hidden'; e.style.opacity = a; } if (a > 0) { e.style.transform = `translate3d(0,${(-Math.sign(d) * (1 - a) * (calm ? 0 : 34)).toFixed(1)}px,0)`; on = Math.max(on, a); } e.inert = a < .5; }); body.style.setProperty('--on', on.toFixed(3));
-  if (k === shown) return; shown = k; body.style.setProperty('--sky', SKY[k]); body.style.setProperty('--lid', k === 5 ? .97 : .62); body.style.setProperty('--deep', `${Math.round(says[k].offsetHeight / innerHeight * 100) - 4}%`); rail.forEach((b, i) => { b.classList.toggle('done', i <= k); if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); const [place, la] = D.PLACES[k]; $('.mark span').textContent = innerWidth / innerHeight < .9 ? `${place}\n${la.toFixed(2)}° N` : 'digitally inspired'; sound.greet(k); arrive(secs[k], calm);
+const plain = (why) => { console.warn('[film] plain page:', why); body.classList.add('plain'); body.classList.remove('loading'); secs.forEach((e, i) => { e.style.height = ''; e.style.setProperty('--photo', `url(../assets/places/${PLACES[i].id}-p.webp)`); }); says.forEach((e) => { e.inert = false; }); };
+
+async function start() {
+  const cv = $('#film'), film = new Film(cv, touch), P = PLACES, wide = () => innerWidth / innerHeight > .95, ptr = [0, 0, 0, 0];
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; film.size(w, h, Math.min(devicePixelRatio, 1.75, Math.sqrt((touch ? 1.4e6 : 4.6e6) / (w * h)))); }; size(); body.style.setProperty('--n', N);
+  const slow = (k) => { film.clear(); film.paper(k); }; slow(0);
+
+  /* load the first place, then the rest in walking order; only the ones near you stay in memory */
+  const busy = new Map(), fetchPlace = (i) => { const p = P[i]; if (!p || p.ready || busy.has(i)) return busy.get(i); const j = film.place(p).then(() => p.setup?.(film, p)).catch((e) => { p.failed = true; console.warn(e.message); }).finally(() => busy.delete(i)); busy.set(i, j); return j; };
+  const near = async (i) => { for (const k of [i, i + 1, i - 1, i + 2]) if (k >= 0 && k < N && !P[k].ready && !P[k].failed && busy.size < 2) fetchPlace(k); P.forEach((p, k) => { if (Math.abs(k - i) > 2) film.drop(p); }); };
+  await Promise.all([ready(), fetchPlace(0)]); if (P[0].failed) throw new Error('no first photo');
+  const art = {}; film.card('assets/clients.webp').then((t) => { art.logos = t; }); D.FILMS.forEach(([id], k) => film.card(`assets/films/${id}.webp`).then((t) => { (art.films ||= [])[k] = t; }));
+
+  /* headlines are painted once per language and stand in the place itself, behind whatever is in front of them */
+  const signs = HEADLINES.map(() => ({ since: -1 })), sign = (n, tongue, gap, mid) => { const g = signs[n], key = `${tongue} ${gap}`; if (g.key !== key) { const [c, r] = paint(n, tongue, gap, mid); g.tex = film.texture(c, { old: g.tex }); g.ratio = r; g.key = key; } return g; };
+  let clock = 0, shown = -1, intro = 0, focus = -1;
+  const tongue = (n, q) => n === 2 ? (calm ? 4 : [0, 1, 2, 3, 4][Math.min(4, Math.floor(q * 5.4))]) : calm ? 4 : clamp(Math.floor((clock - signs[n].since) / .42) - .01 | 0, 0, 4);
+
+  /** how far up place n's paper is, 0..1. It slides like a sheet and the picture follows its edge */
+  const up = (n, i, t) => n === i ? 1 - ease(.03, .2, t) : n === i + 1 ? ease(.82, .98, t) : 0;
+  function words(i, q, t) {
+    const k = t > .5 ? i + 1 : i; says.forEach((e, n) => { const a = up(n, i, t); if (e.a !== a) { e.a = a; e.style.visibility = a > .01 ? 'visible' : 'hidden'; e.inert = a < .5; e.style.setProperty('--up', `${((1 - a) * 101).toFixed(2)}%`); } });
+    if (k !== shown) { shown = k; signs[k].since = clock + (intro < 1 ? 1.2 : .35); rail.forEach((b, n) => { b.classList.toggle('done', n <= k); n === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); body.dataset.place = P[k].id; sound.greet(P[k].hello); }
+  }
+  /** put a place in front of the camera. q: standing there, w: 0..1 walked to the gate, r: 0..1 arriving from the last gate */
+  function stage(p, q, w, r) {
+    const v = wide(), g = p.gate, room = p.door || p.stand, rest = room * (p.step || .05), z0 = calm ? 0 : rest * ease(0, 1, r) * .6 + rest * .4 * q + (p.walk || 0) * q; let eye = [0, 0, z0], aim = (v ? p.aim : p.aimTall) || p.aim, zoom = v ? p.zoom || 1.05 : p.zoomTall || 1.03;
+    if (g && w > 0) { const L = p.lens, end = Math.min(g[2] * 2 * L[0] / (Math.min(L[1], L[0] / (film.w / film.h)) * film.w / film.h), g[3] * 2 * L[1] / Math.min(L[1], L[0] / (film.w / film.h))) * room * zoom * .74, closer = Math.pow((room - z0) / end, w), m = p.legs || 1 /* 1: all walking. Less: part of it is zoom, so people close to you do not stretch */, left = (room - z0) / Math.pow(closer, m), k = (room - left - z0) / (room - z0), c = [(g[0] * 2 - 1) * L[0] * room, (1 - g[1] * 2) * L[1] * room];  eye = [c[0] * k, c[1] * k, room - left]; zoom *= Math.pow(closer, 1 - m); const a = ease(0, .55, w); aim = [lerp(aim[0], g[0], a), lerp(aim[1], g[1], a)]; }
+    const sway = (1 - w) * room * .012 * (p.legs || 1); eye[0] += ptr[0] * sway; eye[1] += ptr[1] * sway * .6; const back = 1 / (2 * p.lens[0] * room); film.low = p.low = paper[P.indexOf(p)] * (p.up ?? 1); film.look(p, eye, [aim[0] - ptr[0] * sway * back, aim[1] + ptr[1] * sway * .6 * back * p.aspect], zoom);
+  }
+  /** a spot on the screen (-1..1, up is +) at some distance, as it was when you arrived */
+  const spotAt = (p, x, y, z) => { const [kx, k, sx, sy] = p.k, see = 1 - (p.low || 0); return [(sx + x * kx) * z, (sy + (1 - see + y * see) * k) * z, z, kx * z, k * z]; };
+  function headline(n, a, q) {
+    const p = P[n], s = wide() ? p.sign : p.signTall, g = sign(n, tongue(n, q), s.gap, s.mid), z = (p.door || p.stand) * s.far, w = Math.min(s.w, s.h ? s.h * g.ratio / (film.w / film.h) : 9), [x, y, , kx] = spotAt(p, s.x + (s.left ? w : 0), s.top ? Math.min(s.y, 1 - 2 * 58 / (film.h * (1 - (p.low || 0)))) /* clear of the header */ : s.y, z), W = w * 2 * kx, foot = y - W / g.ratio * (s.top ? 1 : .5), gl = film.gl, e = s.hold ? p.eye : [0, 0, 0]; gl.depthMask(false); if (s.flip) gl.blendFunc(gl.ONE_MINUS_DST_COLOR, gl.ONE_MINUS_SRC_COLOR); /* white on dark, dark on light */
+    film.stand(p, g.tex, 0, [x + e[0], foot + e[1], z + e[2]], [W, W / g.ratio], [0, 0, 1, 1], [...(s.ink || [1, 1, 1]), a]); gl.depthMask(true); if (s.flip) gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  const tools = { film, art, spotAt, wide, D, get clock() { return clock; }, get focus() { return focus; }, calm };
+  function shot(n, { q = 0, w = 0, r = 1, open = 0, fade = 1, a = 0 }) {
+    const p = P[n], how = { open, fade, time: calm ? 0 : clock, gone: open * ease(.36, .5, w), rush: ease(.04, .4, w) * 2.6 }, say = () => { if (fade === 1 && a > .004) headline(n, a * intro, q); }, behind = (wide() ? p.sign : p.signTall).far > 1; stage(p, q, w, r);
+    film.draw(p, [0], how); if (behind) say(); film.draw(p, [1, 2], how); if (!behind) say(); p.extra?.(tools, p, { q, w, r, a: a * fade });
+  }
+
+  function frame({ i, q, t }) {
+    words(i, q, t); P.forEach((p, n) => { p.up = up(n, i, t); }); const under = t < .03 || i === N - 1 ? paper[i] * .97 : 0; while (i > 0 && !P[i].ready) { i--; q = 1; t = 1; } const next = P[i + 1], on = next?.ready; film.clear();
+    if (calm) { shot(i, { q: 0, a: 1 }); if (t > 0 && on) { film.clear(true); shot(i + 1, { fade: ease(.3, .7, t), a: ease(.8, .95, t) }); } }
+    else {
+      const w = on ? ease(.02, .8, t) : Math.min(.35, ease(.02, .8, t)), open = on ? ease(.07, .24, t) : 0, gone = on ? ease(.76, .84, t) : 0, said = 1 - ease(.02, .2, t);
+      if (open > 0) { if (gone === 0) { stage(P[i], q, w, 1); film.only(film.gate(P[i])); } shot(i + 1, { r: ease(.55, 1, t), a: ease(.84, .97, t) }); film.only(); film.clear(true); } if (gone < 1) { if (under) film.only([0, under, 1, 1]); shot(i, { q, w, open, fade: 1 - gone, a: said }); film.only(); }
+    }
+    if (intro < 1) film.paper(intro);
+  }
+
+  /* the opening */
+  let last = performance.now(), dead = false, was = '', idle = 0; addEventListener('resize', () => { if (touch && cv.clientWidth === film.w) return; size(); measure(); was = ''; });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { ptr[2] = e.clientX / innerWidth * 2 - 1; ptr[3] = 1 - e.clientY / innerHeight * 2; } }, { passive: true });
+  films.forEach((a, k) => { for (const n of ['pointerenter', 'focus']) a.addEventListener(n, () => { focus = k; }); for (const n of ['pointerleave', 'blur']) a.addEventListener(n, () => { focus = -1; }); });
+  $$('#hellos button').forEach((b) => b.addEventListener('click', () => { sound.start(); sb.setAttribute('aria-pressed', true); sound.play(b.dataset.say, .9, 0); }));
+  measure(); /* the real type is here now, so the papers have their real height */ if (calm) intro = 1; near(0); body.classList.remove('loading');
+  window.dim = { film, P, read, get marks() { return marks; }, go, /** tests: stand at place i, q through the stay, t along the walk */ async at(i, q = .5, t = 0) { dim.hold = true; intro = 1; for (const k of [i, i + 1]) while (P[k] && !P[k].ready && !P[k].failed) { await fetchPlace(k); await new Promise((r) => setTimeout(r, 20)); } clock += 9; frame({ i, q, t }); clock += 9; frame({ i, q, t }); } };
+  const pace = []; let slowSpots = 0;
+  function tick(now) {
+    if (dead) return; requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last, dt = Math.min(.05, raw / 1000); last = now; clock += dt; lenis?.raf(now); if (intro < 1) intro = Math.min(1, intro + dt / 2.2);
+    ptr[0] += (ptr[2] - ptr[0]) * Math.min(1, dt * 3); ptr[1] += (ptr[3] - ptr[1]) * Math.min(1, dt * 3); const s = read(scrollY); near(s.t > .5 ? s.i + 1 : s.i); body.classList.toggle('moved', scrollY > 40); frame(s); sound.update(P[s.i].dusk || 0, s.i);
+    // too slow for this machine? Draw fewer pixels
+    if (raw < 200 && intro === 1 && slowSpots < 3 && pace.push(raw) > 60) { const m = pace.sort((a, b) => a - b)[30]; pace.length = 0; if (m > 22 && film.scale > .8) { slowSpots++; film.size(film.w, film.h, Math.max(.8, film.scale * .78)); } }
+  }
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; const again = Date.now() - (+sessionStorage.lost || 0) > 6e4; sessionStorage.lost = Date.now(); if (!again) return plain('graphics lost twice'); const give = setTimeout(() => plain('graphics lost'), 5000); cv.addEventListener('webglcontextrestored', () => { clearTimeout(give); location.reload(); }, { once: true }); });
+  requestAnimationFrame(tick);
 }
 
 /* sound: on from the first touch of the page, off if you say so */
 const sb = $('#sound'), hear = (on) => { on ? sound.start() : sound.stop(); sb.setAttribute('aria-pressed', on); }; let asked = false; sb.addEventListener('click', () => { asked = true; hear(!sound.on); }); addEventListener('pointerup', (e) => { if (!asked && !e.target.closest('#sound')) { asked = true; hear(true); } });
-/* just look: drag to walk round and up, pinch or wheel to step closer. Stand still and the view develops into a photograph */
-const lb = $('#look'), gaze = (on) => { look = on; world.gaze(on); quiet = 0; body.classList.toggle('looking', on); lb.setAttribute('aria-pressed', on); lb.firstElementChild.textContent = on ? 'Back' : 'Just look'; on ? lenis?.stop() : lenis?.start(); }; let quiet = 0; lb.addEventListener('click', () => gaze(!look)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && look) gaze(false); });
-{ const touch = new Map(), cv = $('#world'); let gap = 0; cv.addEventListener('pointerdown', (e) => { if (look) { touch.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); gap = 0; } }); for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, (e) => { touch.delete(e.pointerId); gap = 0; });
-  cv.addEventListener('pointermove', (e) => { const p = touch.get(e.pointerId); if (!look || !p) return; quiet = 0; if (touch.size === 1) world.orbit((e.clientX - p[0]) * .006, (e.clientY - p[1]) * .012); touch.set(e.pointerId, [e.clientX, e.clientY]); if (touch.size === 2) { const [a, b] = [...touch.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) world.orbit(0, 0, gap / g); gap = g; } }); cv.addEventListener('wheel', (e) => { if (look) { e.preventDefault(); quiet = 0; world.orbit(0, 0, Math.exp(e.deltaY * .0012)); } }, { passive: false }); }
-const plain = (why) => { console.warn('[world] plain page:', why); body.classList.add('plain'); body.classList.remove('loading'); says.forEach((e) => { e.inert = false; }); };
-
-function wire() {
-  const p = world.ptr, at = (e) => { p.x = e.clientX / innerWidth * 2 - 1; p.y = 1 - e.clientY / innerHeight * 2; }; addEventListener('pointermove', (e) => { at(e); p.seen = e.pointerType === 'mouse'; p.on = p.seen && !e.target.closest?.('.say>*,header,#rail'); }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { p.on = p.seen = false; });
-  /* tap a stone: it answers. Dolls and pots ring, walls knock, a hello board says hello */
-  let from = [0, 0]; addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; }); addEventListener('click', (e) => { if (Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8 || e.target.closest('a,button,header,#rail,.say>*')) return; at(e); const on = p.on; p.on = true; world.touch(0, t); p.on = on; const q = world.tap(t); if (!q) return; quiet = 0; q[4] === 'plaque' ? sound.play('chisel', .5) : /pot|kuta|kudu/.test(q[4]) ? sound.play('bell', .28, .12) : q[4] === 'hello' ? sound.play(['ta', 'te', 'kn', 'ml'][q[5]], .8, 0) : sound.play('stone', .45, .12); });
-  world.over = (k) => { body.style.cursor = k ? 'pointer' : ''; };
-  const touchy = (q, on, off) => $$(q).forEach((e, k) => { for (const n of ['pointerenter', 'focus']) e.addEventListener(n, () => on(k)); for (const n of ['pointerleave', 'blur']) e.addEventListener(n, () => off?.(k)); });
-  touchy('#svc button', (k) => world.ring(k, t)); touchy('#films a', (k) => { world.focus = k; }, () => { world.focus = -1; }); touchy('#wins button', (k) => { world.hot = k; }, (k) => { if (world.hot === k) world.hot = -1; }); $$('#wins button').forEach((b) => b.addEventListener('click', () => sound.play('bell', .28, .12)));
-}
-async function start() {
-  const door = open($('#loader'), calm); gild(secs); measure();
-  try { world = new World($('#world'), D, { lite, calm }); world.f.r.debug.onShaderError = (gl, p, a, b) => { console.error([a, b].map((x) => gl.getShaderInfoLog(x)).join('\n')); throw new Error('shader'); }; await world.load((k) => door.to(k * .97)); } catch (e) { return plain(e); }
-  const cv = $('#world'), f = world.f; let wide = innerWidth; const fit = () => { world.size(cv.clientWidth, cv.clientHeight); measure(); shown = -1; words(s); }; fit(); await world.warm((k) => door.to(k * .97)); addEventListener('resize', () => { if (lite && innerWidth === wide) return; /* a phone's address bar comes and goes: that is not a new window */ wide = innerWidth; fit(); }); wire();
-  // how strong is this machine? Time a few frames, and choose how many pixels to draw
-  world.jump = true; f.once = true; { const one = new Uint8Array(4), full = f.scale, small = Math.min(full, 480 / Math.max(...f.css)); f.size(...f.css, small); const time = () => { let best = 1e9; const t0 = performance.now(); for (let k = 0; k < 4 && performance.now() - t0 < 200; k++) { const t = performance.now(); world.frame(.016, 0, s); f.r.getContext().readPixels(0, 0, 1, 1, 6408, 5121, one); best = Math.min(best, performance.now() - t); } return best; }; const quick = time() * (full / small) ** 2; f.size(...f.css, full);
-    // already hopeless at stamp size? Then don't make anyone wait for the exact number
-    if (quick > 120) f.size(...f.css, .75); else { time(); const a = time(); f.once = false; time(); const b = time(); f.once = a < b * .97; const ms = Math.min(a, b); if (ms > 11) f.size(...f.css, Math.max(.75, f.scale * Math.sqrt(11 / ms))); } }
-  world.intro = calm || s > .3 ? 1 : 0; world.jump = true; world.frame(.016, 0, s); door.to(1); await door.full; body.classList.remove('loading'); shown = -1; words(s); door.leave(); door.gone.then(() => $('#loader').remove());
-  // tests take the wheel with dim.at(stop)
-  window.dim = { world, D, get s() { return s; }, get marks() { return marks; }, go, async at(v, n = 3) { dim.hold = true; s = v; lenis?.stop(); document.documentElement.classList.remove('lenis', 'lenis-stopped'); const i = Math.min(6, Math.floor(v)); scrollTo(0, marks[i] + (marks[i + 1] - marks[i]) * (v - i)); body.classList.toggle('moved', v > .1); words(v); world.intro = 1; world.jump = true; for (let i = 0; i < n; i++) { world.frame(1 / 60, 3, s); await new Promise((r) => setTimeout(r)); } } };
-  let nap = 0, last = performance.now(), dead = false, was = s; const pace = { t: [], before: 0, from: 0, late: 0, done: false };
-  function tick(now) {
-    if (dead) return; requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last, dt = clamp(raw / 1000, 0, .05); last = now; lenis?.raf(now); s = read(); const still = s === was; was = s; words(s); body.classList.toggle('moved', scrollY > 60); quiet += dt; rest = still ? rest + dt : 0; body.classList.toggle('going', rest < 1.4 && s > .02); t += dt; if (rest > .8 && world.intro === 1 && t > nap) { nap = t + .4; world.fill(); }
-    if (look && world.settled && quiet > .5 && world.intro === 1) { if (f.shots < (lite ? 64 : 160)) world.expose(); return; }
-    world.intro = Math.min(1, world.intro + dt / 2.6); world.frame(dt, t, s); sound.update(world.night, s); { const up = s > 5.4, n = up ? Math.round(world.halo.uB.value * 150) : world.built(); clack += Math.abs(n - lastN) > 2000 ? 0 : Math.abs(n - lastN); lastN = n; if (clack > (up ? 9 : 90)) { clack = 0; sound.play(up ? 'bell' : 'stone', up ? .12 : .3, .1); } }
-    // running late? Draw fewer pixels, but only while the page stands still, so you never see it happen. If that didn't help, pixels were not the problem: give them back and leave it alone
-    if (raw < 250 && !pace.done && pace.t.push(raw) > 50) { const m = pace.t.sort((a, b) => a - b)[25]; pace.t = []; if (pace.before) { if (m > pace.before * .9) { pace.done = true; f.size(...f.css, pace.from); } pace.before = 0; } else if (m > 21) pace.late = m; }
-    if (pace.late && still && f.scale > .75) { pace.before = pace.late; pace.from = f.scale; pace.late = 0; pace.t = []; f.size(...f.css, Math.max(.75, f.scale * .8)); }
-  }
-  // the graphics card can drop a page (sleep, a driver update, too many tabs). Start again at the same spot; twice in a minute means it can't cope, so show the plain page
-  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; const again = Date.now() - (+sessionStorage.lost || 0) > 6e4, give = setTimeout(() => plain('graphics lost'), 5000); if (!again) { clearTimeout(give); return plain('graphics lost twice'); } sessionStorage.lost = Date.now(); cv.addEventListener('webglcontextrestored', () => { clearTimeout(give); location.reload(); }, { once: true }); });
-  requestAnimationFrame(tick);
-}
-if (location.search.includes('plain') || !document.createElement('canvas').getContext('webgl2')) plain('no WebGL 2'); else start();
+if (location.search.includes('plain')) plain('asked for'); else start().catch(plain);

@@ -2,6 +2,15 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 12, 25 Dec: real places
+
+- **The toy temple is gone.** The site is now eight real photographs you walk through. Scroll to a gate, go through it, and you are in the next city: India Gate, Gateway of India, Charminar, Lotus Mahal, Thanjavur, the Kerala backwaters, the Rameswaram corridor, sunrise at Kanyakumari.
+- **No more gradients or house colours.** The photographs do the colour. The page is black on white paper.
+- **Headlines stand in the place,** behind the minarets and in front of the walls, and are set in Anek.
+- **Brands** float towards you on green water. **Awards** are 150 lamps lighting up down a temple corridor. **Films** play on a screen in front of the Lotus Mahal.
+- **Much faster.** Ready in under half a second instead of 12 to 15. Phone frames take about half the time; computers are about the same. Three.js is out.
+- **Out:** the gopuram, map of bricks, painted skies, gold lettering, photograph mode, chisel and stone sounds.
+
 ## Round 11, 25 Dec: colour, and a steady hand
 
 - **Every stop has its own hour.** Blue noon in Delhi to after sunset in Kanyakumari, from three photographed skies. Paint at full strength. Brown and washed-out areas went from 69% of the picture to 12%.

@@ -1,6 +1,5 @@
 // Sound: one switch for everything, and only files (assets/sfx), nothing synthesised in code. Greetings are Fish Audio voices; the rest is Seed Audio. See CREDITS.md.
-const FILES = ['day', 'dusk', 'stone', 'chisel', 'bell', 'hi', 'te', 'ta', 'kn', 'ml'];
-const HELLO = ['hi', null, 'te', 'ta', 'kn', 'ml', 'ta', null]; // what each stop says when you arrive
+const FILES = ['day', 'dusk', 'bell', 'hi', 'te', 'ta', 'kn', 'ml'];
 
 export class Sound {
   on = false; buffers = {}; said = new Set(); rung = false;
@@ -13,9 +12,8 @@ export class Sound {
   }
   /** a one-shot, a touch different every time */
   play(name, volume = .5, drift = .05) { const b = this.buffers[name]; if (!this.on || !b) return; const c = this.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = 1 + (Math.random() * 2 - 1) * drift; g.gain.value = volume; s.connect(g).connect(this.fx); s.start(); }
-  press() { this.play('chisel', .5); }
   /** the city says hello, once */
-  greet(stop) { const n = HELLO[stop]; if (n && this.buffers[n] && !this.said.has(stop)) { this.said.add(stop); this.play(n, .8, 0); } }
+  greet(n) { if (this.on && n && this.buffers[n] && !this.said.has(n)) { this.said.add(n); this.play(n, .8, 0); } }
   /** dusk 0..1, where we are 0..7 */
   update(dusk, s) { if (!this.ctx || !this.on) return; const t = this.ctx.currentTime; this.beds[0].gain.setTargetAtTime(.55 * (1 - dusk), t, .8); this.beds[1].gain.setTargetAtTime(.6 * dusk, t, .8); if (s > 5.8 && !this.rung && this.buffers.bell) { this.rung = true; this.play('bell', .55, 0); } if (s < 5) this.rung = false; }
 }
