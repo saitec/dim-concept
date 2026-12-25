@@ -1,6 +1,17 @@
 # Changelog
 
-All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
+All dates are 2026. Each round followed a round of client feedback.
+
+## Round 11, 25 Dec: colour, and a steady hand
+
+- **Every stop has its own hour.** Blue noon in Delhi to after sunset in Kanyakumari, from three photographed skies. Paint at full strength. Brown and washed-out areas went from 69% of the picture to 12%.
+- **New loader.** A kolam draws itself from top to bottom, fills with colour powder and is swept off.
+- **The wobble is gone.** One slow crane move for the whole trip. The camera used to change its turning direction five times. Now it never does.
+- **More than half the drawing work gone on computers,** and 44% on phones. One renderer now, not four quality levels.
+- **No boxes.** Words stand on the scene in gold. The carved granite panels, the stone counter and the helper lines are out.
+- **Awards:** "150+" is the biggest line on the page. **Brands:** every logo on its own coloured plaque.
+- **Just look** develops into a photograph by itself when you stop moving.
+- **Fixed:** the header button ran off small phones, pale parts of logos faded out, header icons got lost over the brand wall.
 
 ## Round 10, 25 Dec: easy on the thumb
 

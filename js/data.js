@@ -39,15 +39,6 @@ export const WINS = [
   ['Digital Agency of the Year', 'Maddys', 2024],
 ];
 export const SHOWS = ['IMA South', 'Foxglove', 'ABBY', 'Pepper', 'Big Bang', 'LOA'];
-// The awards counter on digitallyinspiredmedia.com counts up to this number
-export const AWARDS_TOTAL = 150;
-
-// ShopOS, the group Digitally Inspired belongs to (lines from the ShopOS voice guide, 21 Dec 2026)
-export const SHOPOS = {
-  line: 'ShopOS acquires creative studios and accelerates them with context and the best of AI.',
-  studios: ['Herd Unherd', 'Content Factory', 'Crafeed', '4Lunches', 'KTLG', 'Sloosh'],
-  url: 'https://shopos.ai',
-};
 
 export const CLIENTS = [
   'Netflix', 'Spotify', 'Pepsi', 'Tinder', 'Flipkart', 'PhonePe', 'Rapido', 'JioHotstar', 'ZEE5',
@@ -59,7 +50,6 @@ export const CLIENTS = [
   'Zee Keralam', 'Star Vijay Music', 'Sun Life', 'Sun Pictures', 'CUMI', 'SABMiller', 'Star Health', 'TVH', 'Vijay Shanthi',
 ];
 
-export const FOUNDED = new Date('2012-05-08T00:00:00+05:30');
 
 // Where each stop stands. Real latitudes, so the number only ever goes down.
 export const PLACES = [['Delhi', 28.61], ['Mumbai', 19.08], ['Hyderabad', 17.39], ['Chennai', 13.08], ['Bengaluru', 12.97], ['Kochi', 9.93], ['Madurai', 9.92], ['Kanyakumari', 8.08]];

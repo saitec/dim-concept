@@ -61,9 +61,9 @@ export function tower(lite) {
   for (const [x, z, h, r] of [[-28, 4, 17, 0], [-34, -6, 21, 1], [29, 2, 19, 2], [35, -9, 23, 3], [-24, -16, 16, 4], [25, -17, 18, 5], [-37, 12, 15, 1.7], [38, 11, 16, .6]]) palm(x, z, h, r);
   put('auto', 15.5, 0, 15.6, { yaw: -.85, s: 1.35, order: -1 }); for (const [x, z, k, yaw] of [[-11, 15, 0, .4], [-13.4, 14.2, 2, .9], [-9, 16.6, 5, -.2], [-17.6, 16.4, 3, .5]]) put(DOLLS[k], x, 0, z, { s: 1.35, order: -1, yaw });
   for (let x = -40; x <= 40; x += 4) for (let r = 0; r < 3; r++) put('stone4', x, -1.6 - r * 1.2, 20.5 + r * 1.0, { c: r % 2 ? 'red' : 'white', order: -1, rough: .4, ao: .9 }); // steps into the temple tank
-  // normalise the build order so every piece above ground lands between 0 and 1
-  for (const L of Object.values(parts)) for (const p of L) if (p.order >= 0 && p.order < .925 && p.y >= 0) p.order = Math.min(.925, p.y / H * .925 + rnd() * .014);
-  const done = (Y) => (Y / H * .925 + .014 + .066) / 1.06; // the build number at which everything below Y has landed
-  return { parts, spots, tiers, top, cy, count: n, done };
+  // when each piece lands: lowest first. The three storeys where the camera stops have a pause after them, so nothing hangs in the air while you read
+  const rests = [tiers[1].y, tiers[2].y, tiers[4].y], PAUSE = .076, order = (Y) => Math.min(.925, Y / H * (.911 - rests.length * PAUSE) + PAUSE * rests.filter((r) => Y > r - .05).length), done = (Y) => (order(Y) - PAUSE + .076) / 1.06;
+  for (const L of Object.values(parts)) for (const p of L) if (p.order >= 0 && p.order < .925) p.order = Math.min(.925, order(p.y) + rnd() * .014);
+  return { parts, spots, tiers, top, cy, count: n, order, done };
 }
 export const colour = (c) => P[c] ?? c;

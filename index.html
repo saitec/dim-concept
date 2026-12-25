@@ -6,76 +6,70 @@
 <title>Go down south. Digitally Inspired Media</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Digitally Inspired Media takes brands down south and sends their numbers north. Chennai, Bengaluru, Kochi.">
-<meta name="theme-color" content="#14110f">
+<meta name="theme-color" content="#0a0e1a">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/words.webp" as="image">
 <link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.min.js", "lenis": "./vendor/lenis.min.js" } }</script>
 </head>
 <body class="loading">
-<div id="loader"><p>Going south</p><i><b></b></i></div>
 <canvas id="world" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
 
 <header>
   <a href="#top" class="mark"><svg viewBox="0 0 40 48" aria-hidden="true"><use href="assets/mark.svg#crystal"/></svg><span>digitally inspired</span></a>
-  <nav><button id="look" type="button"><span class="w">Just look</span></button><button id="sound" type="button" aria-pressed="false"><span class="w">Sound</span></button><a class="btn" href="#contact">Take us south</a></nav>
+  <nav><button id="look" type="button" aria-pressed="false"><span>Just look</span></button><button id="sound" type="button" aria-pressed="false"><span>Sound</span></button><a class="btn" href="#contact">Take us south</a></nav>
 </header>
 
 <main id="top">
-  <section data-at="0"><div class="say"><div class="slab">
-    <h1><span class="b">Go down <span data-say="south">south.</span></span> <span class="b">Send your</span> <span class="b">numbers north.</span></h1>
-    <p class="b">Digitally Inspired Media. The people you call before you land in Chennai.</p>
-  </div><p class="hint" aria-hidden="true">South's this way</p></div></section>
+  <section data-at="0"><div class="say">
+    <h1>Go down south. Send your numbers north.</h1>
+    <p>Digitally Inspired Media. The people you call before you land in Chennai.</p>
+  </div></section>
 
-  <section data-at="1" id="map"><div class="say"><div class="slab">
-    <h2><span class="b">Your map has</span> <span class="b">a bottom <span data-say="half">half.</span></span></h2>
-    <p class="b">So many brands stop at Mumbai. The map doesn't.</p>
-  </div></div></section>
+  <section data-at="1" id="map"><div class="say">
+    <h2>Your map has a bottom half.</h2>
+    <p>So many brands stop at Mumbai. The map doesn't.</p>
+  </div></section>
 
-  <section data-at="2" id="language"><div class="say"><div class="slab">
-    <h2><span class="b"><span data-say="hello">"Hello"</span></span> <span class="b">won't do.</span></h2>
-    <p class="b">Four languages down here. Dub your Hindi ad and they'll know by the second word.</p>
-  </div></div></section>
+  <section data-at="2" id="language"><div class="say">
+    <h2>"Hello" won't do.</h2>
+    <p>Four languages down here. Dub your Hindi ad and they'll know by the second word.</p>
+  </div></section>
 
-  <section data-at="3" id="services"><div class="say"><div class="slab">
-    <h2><span class="b"><span data-say="what">What</span> are we</span> <span class="b">building?</span></h2>
-    <ul class="b list" id="svc"></ul>
-  </div></div></section>
+  <section data-at="3" id="services"><div class="say">
+    <h2>What are we building?</h2>
+    <ul class="list" id="svc"></ul>
+  </div></section>
 
-  <section data-at="4" id="work"><div class="say"><div class="slab">
-    <h2><span class="b">Made in the <span data-say="tongue">language</span></span> <span class="b">of the land.</span></h2>
-    <ul class="b list films" id="films"></ul>
-  </div></div></section>
+  <section data-at="4" id="work"><div class="say">
+    <h2>Films that speak the language.</h2>
+    <ul class="list" id="films"></ul>
+  </div></section>
 
-  <section data-at="5" id="brands"><div class="say"><div class="slab">
-    <h2><span class="b">The top brands</span> <span class="b"><span data-say="came">came along.</span></span></h2>
-    <p class="b">Netflix did. So did Gold Winner. Now it's set in stone.</p><p class="sr" id="names"></p>
-  </div></div></section>
+  <section data-at="5" id="brands"><div class="say">
+    <h2>The top brands came along.</h2>
+    <p>Netflix did. So did Gold Winner. Now it's set in stone.</p><p class="sr" id="names"></p>
+  </div></section>
 
-  <section data-at="6" id="awards"><div class="say"><div class="slab">
-    <h2><span class="b big">150+ <span data-say="wins">awards.</span></span> <span class="b">We ran out of roof.</span></h2>
-    <p class="b">Every gopuram wears its gold on top. Ours got crowded.</p>
-    <ul class="b" id="wins"></ul>
-    <p class="b" id="shows"></p>
-  </div></div></section>
+  <section data-at="6" id="awards"><div class="say">
+    <h2>150+ awards. We ran out of roof.</h2>
+    <ul class="list" id="wins"></ul>
+    <p id="shows"></p>
+  </div></section>
 
-  <section data-at="7" id="contact"><div class="say"><div class="slab">
-    <h2><span class="b">That's as far</span> <span class="b">south as it goes.</span> <span class="b">Now, <span data-say="up">up.</span></span></h2>
-    <div class="b"><p><a class="btn big" href="mailto:getinspired@digitallyinspiredmedia.com?subject=Take%20us%20south">Take us south</a></p>
-      <p><a href="mailto:getinspired@digitallyinspiredmedia.com">getinspired@digitallyinspiredmedia.com</a><br><a href="tel:+919840811180">+91 98408 11180</a> <a href="tel:+919677037070">+91 96770 37070</a><br>New No. 7, Dhanammal Street, Chetpet, Chennai 600031</p>
-      <p><a href="https://www.instagram.com/digitallyinspiredmedia_/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/digitally-inspired-media" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.youtube.com/user/DigitallyInspiredTV" target="_blank" rel="noopener">YouTube</a></p>
-      <a class="studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="A ShopOS studio">A <img src="assets/shopos.svg" alt="ShopOS" width="70" height="17"> studio</a>
-      <p class="tiny">Voices: Fish Audio. Sounds: Seed Audio. Both made in Sloosh.</p></div>
-  </div></div></section>
+  <section data-at="7" id="contact"><div class="say">
+    <h2>That's as far south as it goes. Now, up.</h2>
+    <p><a class="btn big" href="mailto:getinspired@digitallyinspiredmedia.com?subject=Take%20us%20south">Take us south</a></p>
+    <p><a href="mailto:getinspired@digitallyinspiredmedia.com">getinspired@digitallyinspiredmedia.com</a><br><a href="tel:+919840811180">+91 98408 11180</a> <a href="tel:+919677037070">+91 96770 37070</a><br>New No. 7, Dhanammal Street, Chetpet, Chennai 600031</p>
+    <p class="out"><a href="https://www.instagram.com/digitallyinspiredmedia_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/digitally-inspired-media" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/user/DigitallyInspiredTV" target="_blank" rel="noopener">YouTube</a><a class="studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="A ShopOS studio">A <img src="assets/shopos.svg" alt="" width="70" height="17"> studio</a></p>
+  </div></section>
 </main>
 
-<div id="booth"><div class="row" role="group" aria-label="Views"><button type="button">The gate</button><button type="button">Up close</button><button type="button">The lot</button></div>
-  <div class="row"><button type="button" id="play"><span class="a">Pause</span><span class="z">Play</span></button><button type="button" id="dials" aria-expanded="false" aria-controls="knobs">Settings</button></div><p id="shots" role="status"></p>
-  <div id="knobs" hidden><label><span>Samples</span><input type="range" data-k="samples" min="32" max="512" step="32"></label><label><span>Aperture</span><input type="range" data-k="aperture" min="0" max="2.5" step=".05"></label><label><span>Light size</span><input type="range" data-k="size" min="0" max="4" step=".1"></label><label><span>Exposure</span><input type="range" data-k="exposure" min=".5" max="2" step=".05"></label></div></div>
-
 <div id="rail" role="navigation" aria-label="Stops"></div>
-
-<div id="hud" aria-hidden="true"><p><i>&darr;</i><span><b id="lat">28.61° N</b><small id="place">Delhi</small></span></p><p class="n"><i>&uarr;</i><span><b id="count">0</b><small id="kind">stones up</small></span></p></div>
+<div id="down" aria-hidden="true"></div>
+<canvas id="loader" role="img" aria-label="Loading"></canvas>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

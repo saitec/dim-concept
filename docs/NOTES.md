@@ -12,7 +12,7 @@ Services, films, wins, shows, brands and contact details come from digitallyinsp
 Say it out loud first. One thought a stop. Short, a bit cheeky, no agency words, no dashes. Puns on south, down, up and north are the running joke, so use one per stop at most.
 
 ## Languages
-The page is English. One word per headline (marked `data-say` in `index.html`) arrives in Tamil, Telugu, Kannada or Malayalam, waits 1.5 seconds, then turns to English and stays. The next visit takes the next language. The "Hello" stop says all four. Words live in `js/tongues.js`. Screen readers and reduced motion get plain English. **No native reader has checked them yet.**
+The page is English. One word per headline arrives in Tamil, Telugu, Kannada or Malayalam, then turns to English and stays. The next visit takes the next language. Words live in `js/words.js`. After changing one, run `tools/gild.py` to redraw the gold sheet (`assets/words.webp`, `js/atlas.js`). Screen readers and reduced motion get plain English. **No native reader has checked them yet.**
 
 ## Type
 The client's reference is Third Mode (Mega Type), whose free download is for personal use only. So the headlines use our own cut of open fonts. A bought web licence drops in by adding `@font-face{font-family:"Third Mode";...}`; the CSS already asks for it first.
@@ -21,7 +21,7 @@ The client's reference is Third Mode (Mega Type), whose free download is for per
 The tower borrows a temple's shape, so there are **no gods on it**: only musicians, dancers, elephants, peacocks and yalis, after Golu dolls. Brand names stand on their own wall of plaques and never sit on the tower. Worth a look from someone in Chennai before this goes public.
 
 ## Brands
-The copy says top brands, never a count. 63 clients from digitallyinspiredmedia.com stand here, each with its real logo, in one gold. `CLIENTS` in `js/data.js` and the sheet `assets/clients.webp` (7 across, 512 x 294 each) share one order. **Never draw a logo from memory.**
+The copy says top brands, never a count. 63 clients from digitallyinspiredmedia.com stand here, each with its real logo in cream on a coloured plaque. Phones load a half-size sheet, `assets/clients-small.webp`. `CLIENTS` in `js/data.js` and the sheet `assets/clients.webp` (7 across, 512 x 294 each) share one order. **Never draw a logo from memory.**
 
 ## Awards
 The halo holds 150 pots because the agency says 150+ awards. Seven are named (`WINS`), checked against the awards picture on their site.
