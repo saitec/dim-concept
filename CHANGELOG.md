@@ -2,6 +2,17 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 13, 25 Dec: cut paper and real footage
+
+- **Every place is now a stage of paper cut-outs** with real depth: monuments, plants from a 1678 Kerala plant book, birds from an 1847 Madras bird book, clouds, waves.
+- **Real footage you turn by scrolling:** birds, the Mumbai skyline, a train, a Hyderabad street, a Kerala river, a bridge near Kanyakumari, the sunrise.
+- **New opening.** Delhi drops in sheet by sheet, seen from the side, then swings round and snaps into one picture.
+- **You leave through the arch** while the sky tears open on the next city.
+- **Two rides** between places, by train and over a bridge.
+- **Brands** hang on paper flags across the river. **Awards** are still 150 lamps, with flames from a real one.
+- **Much faster:** about 15 times less work a frame on this test computer, on phones and big screens.
+- **Out:** depth maps, bent photographs, the old place tool.
+
 ## Round 12, 25 Dec: real places
 
 - **The toy temple is gone.** The site is now eight real photographs you walk through. Scroll to a gate, go through it, and you are in the next city: India Gate, Gateway of India, Charminar, Lotus Mahal, Thanjavur, the Kerala backwaters, the Rameswaram corridor, sunrise at Kanyakumari.

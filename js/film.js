@@ -1,88 +1,82 @@
-// The film: real photographs you walk through. Each place is one photo, unfolded into 3D by its own depth map, with a gate in it.
-// Scroll walks you to the gate; behind it is the next place. Plain WebGL 2, no library.
-const W = 384, H = 256;
-const PLACE_V = `#version 300 es
-precision highp float; precision highp int;
-uniform highp sampler2D dep; uniform mat4 vp; uniform vec4 lens; uniform int layer; out vec2 uv; out float water, depth;
+// The film: a stage of paper sheets, one behind the other, and a camera that walks through them. Plain WebGL 2, no library.
+// Some sheets are cut from photographs and old plates, some are real footage you turn like a flip book by scrolling.
+export const TAN = .5; // the lens: half the picture's height at distance 1
+const V = `#version 300 es
+precision highp float; uniform mat4 vp; uniform vec3 at; uniform vec2 size, pin, turn; uniform vec4 rect; out vec2 uv, q;
+void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1); uv = rect.xy + vec2(q.x, 1. - q.y) * rect.zw; vec2 p = (q - pin) * size, s = vec2(sin(turn.x), cos(turn.x)); p = vec2(p.x * s.y - p.y * s.x, p.x * s.x + p.y * s.y); gl_Position = vp * vec4(at + vec3(p.x * cos(turn.y), p.y, -p.x * sin(turn.y)), 1); }`;
+const F = `#version 300 es
+precision highp float; precision highp int; uniform sampler2D pic; uniform int kind; uniform float time, alpha, lines; uniform vec2 size, screen; uniform vec4 rect, a, b, hole; uniform vec3 dark, mid, pale; in vec2 uv, q; out vec4 o;
+const vec3 PAPER = vec3(.97, .945, .885);
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+float rag(vec2 p) { return noise(p * 2.3) * .6 + noise(p * 7.) * .26 + noise(p * 24.) * .14; }
+/* a printed picture: strong flat colour, and ruled lines that swell in the dark */
+vec3 print(vec3 c, vec2 p) { float L = dot(c, vec3(.3, .55, .15)), n = lines; vec3 w = L < .5 ? mix(dark, mid, L * 2.) : mix(mid, pale, L * 2. - 1.); c = mix(c, w, a.x);
+  float y = (p.y + sin(p.x * 3.) * .01 + L * .012) * n, f = fwidth(y) * .75, k = abs(fract(y) - .5) * 2.; float ink = smoothstep(-f * 2., f * 2., (.62 - L * .9) - k) * a.y * smoothstep(.9, .35, f); return mix(c, dark, ink) * (.96 + .07 * noise(p * 260.)); }
 void main() {
-  ivec2 g = ivec2(gl_VertexID % ${W}, gl_VertexID / ${W}); vec3 q = texelFetch(dep, g + ivec2(0, layer * ${H}), 0).rgb; uv = vec2(g) / vec2(${W - 1}, ${H - 1}); water = layer == 0 ? q.b : 0.;
-  float z = 1. / mix(1. / lens.w, 1. / lens.z, (q.r * 65280. + q.g * 255.) / 65535.); depth = z; gl_Position = vp * vec4((uv * 2. - 1.) * vec2(1, -1) * lens.xy * z, -z, 1);
-}`;
-/* pic: the photo, its alpha is the wall. back: what is behind things, its alpha is what stands in front */
-const PLACE_F = `#version 300 es
-precision highp float; precision highp int; uniform sampler2D pic, back; uniform float open, fade, time, sky, grip; uniform int layer; uniform vec4 lens; uniform vec3 grade, past; uniform vec4 door; /* past: how much of what lies past the gate is gone, how far you have walked, how fast */ in vec2 uv; in float water, depth; out vec4 o;
-void main() {
-  vec2 p = uv; if (water > .01) { float k = (uv.y - sky) * 3.; p += water * vec2(sin(uv.y * 210. / (.25 + k) + time * 1.7 + sin(uv.x * 31.) * 2.), .35 * cos(uv.x * 90. + time * 1.3)) * .0011 * (.3 + k); }
-  float rush = past.z * smoothstep(.05, .5, distance(uv, door.xy)), a = 1.; vec3 c = texture(pic, p, rush).rgb;
-  if (layer == 0) { vec2 q = abs(uv - door.xy) / max(door.zw, .001);
-    if (depth > lens.w * .8) c = texture(pic, p).rgb; /* the sky is too far away to rush past */
-    c = mix(c, texture(back, p, rush).rgb, smoothstep(.01, .12, max(texture(pic, uv, 4.).a, texture(back, uv, 3.).a)) * mix(1., open, 1. - smoothstep(1.4, 1.8, max(q.x, q.y))) /* gate still shut: no seam */);
-    a = 1. - open * (1. - smoothstep(2.6, 3.1, max(q.x, q.y))); a *= 1. - past.x;
-  } else if (layer == 1) { a = smoothstep(.3, .85, texture(pic, uv).a); c = mix(c, texture(back, p, rush).rgb, smoothstep(.02, .3, texture(back, uv, 3.).a)); }
-  else a = smoothstep(.3, .8, texture(back, uv).a) * smoothstep(grip * .3, grip, (depth - past.y) / depth) /* right by your shoulder: let go of it */;
-  a *= fade; if (a < .01) discard; o = vec4(c * grade * a, a);
-}`;
-const CARD_V = `#version 300 es
-precision highp float; uniform mat4 vp; uniform vec3 at; uniform vec2 size; uniform vec4 rect; out vec2 uv, q;
-void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1); uv = rect.xy + vec2(q.x, 1. - q.y) * rect.zw; gl_Position = vp * vec4(at + vec3((q - vec2(.5, 0)) * size, 0), 1); }`;
-const CARD_F = `#version 300 es
-precision highp float; uniform sampler2D pic; uniform vec4 ink; uniform int kind; uniform float time; in vec2 uv, q; out vec4 o;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void main() {
-  if (kind == 0) { vec4 c = texture(pic, uv); float a = c.a * ink.a; o = vec4(ink.rgb * a, a); } /* words: alpha is the letter */
-  else if (kind == 1) { float a = smoothstep(.42, .58, texture(pic, uv).r) * ink.a; o = vec4(ink.rgb * a, a); } /* logos: white on black */
-  else if (kind == 2) { vec2 u = uv + vec2(sin(q.y * 34. + time * 2.1) * .006, 0); float a = smoothstep(.3, .7, texture(pic, u).r) * ink.a * q.y * (.75 + .25 * sin(q.y * 60. - time * 3.)); o = vec4(ink.rgb * a, a); } /* logos in the water */
-  else if (kind == 3) { vec3 c = texture(pic, uv).rgb; o = vec4(c * ink.rgb * ink.a, ink.a); } /* a film still */
-  else if (kind == 4) { vec2 p = (q - vec2(.5, .3)) * vec2(2., 1.); float f = .5 + .5 * sin(time * 9. + ink.r * 40.) * sin(time * 5.3 + ink.r * 17.), y = p.y + .06, w = .085 * (1. - smoothstep(-.02, .34 + f * .05, y)) * smoothstep(-.06, .06, y); float x = p.x + sin(time * 6. + ink.r * 30.) * y * .12, core = smoothstep(w, w * .25, abs(x)) * step(.001, w), glow = exp(-dot(p, p) * 9.) * (.42 + .08 * f); vec3 c = mix(vec3(1., .42, .08), vec3(1., .93, .7), core) * core * 1.5 + vec3(1., .47, .13) * glow; o = vec4(c * ink.a, core * ink.a); } /* a lamp */
-  else { vec2 g = vec2(q.x * ink.r, (1. - q.y) * ink.g), c = floor(g) + .5; float n = 1. - c.y / ink.g, r = clamp((ink.b * 2.1 - (1. - n) - hash(c) * .22) * 1.35, 0., 1.) * .78, d = length(g - c); float a = smoothstep(r - .07, r + .02, d) * step(r, .77); o = vec4(vec3(ink.a) * a, a); } /* the opening: paper full of dots, growing from the top down */
+  if (kind == 0) { vec4 c = texture(pic, uv); float s = texture(pic, uv - b.zw, 3.2).a * a.w; c.rgb = mix(c.rgb, dark * c.a, a.x); o = vec4(c.rgb, c.a + (1. - c.a) * s) * alpha; if (o.a < .004) discard; return; } /* a cut-out and its shadow */
+  if (kind == 1 || kind == 2) { /* backdrops: 1 real footage, 2 flat colour with rays */
+    vec3 c; if (kind == 1) c = print(texture(pic, uv).rgb, vec2(q.x * size.x / size.y, q.y)); else { vec2 d = (q - b.xy) * vec2(size.x / size.y, 1.); float r = a.x > 0. ? smoothstep(-.02, .02, sin(atan(d.y, d.x) * a.x + time * .02)) * a.y : 0.; c = mix(dark, mid, r) * (.97 + .05 * noise(q * vec2(size.x / size.y, 1.) * 330.)); }
+    float m = 1.; if (hole.z > 0.) { vec2 d = (gl_FragCoord.xy / screen - hole.xy) * vec2(screen.x / screen.y, 1.); float e = length(d) - hole.z * (.72 + .56 * rag(d / (hole.z + .25) * .9 + hole.w)), rim = .012 + .05 * rag(d * 3. + 9.) * min(1., hole.z * 2.5); if (e < 0.) discard; c = mix(PAPER * (.93 + .1 * noise(d * 90.)), c * (1. - .35 * smoothstep(.03, 0., e - rim)), smoothstep(0., .003, e - rim)); m = smoothstep(0., .003, e); }
+    o = vec4(c * m, m) * alpha; return; }
+  if (kind == 3) { /* a logo on a paper flag */ vec2 p = (q - vec2(.5, .5)) * vec2(size.x / size.y, 1.), h = vec2(size.x / size.y * .5, .5) - .06; float cut = abs(p.x) / h.x, d = max(abs(p.x) - h.x, max(p.y - h.y, -p.y - h.y + .13 * (1. - cut))), f = fwidth(d); vec2 g = p + vec2(-.025, .04); float s = max(abs(g.x) - h.x, max(g.y - h.y, -g.y - h.y + .13 * (1. - abs(g.x) / h.x)));
+    float body = smoothstep(f, -f, d), sh = smoothstep(.05, -.03, s) * .38; vec2 u = (q - vec2(.5, .54)) / .74 + .5; float ink = (u.x > 0. && u.x < 1. && u.y > 0. && u.y < 1.) ? smoothstep(.4, .6, texture(pic, rect.xy + vec2(u.x, 1. - u.y) * rect.zw).r) : 0.; vec3 c = mix(mid * (.96 + .06 * noise(q * 60.)), dark, ink); o = vec4(c * body, body + (1. - body) * sh) * alpha; if (o.a < .004) discard; return; }
+  if (kind == 4) { /* rain, ruled like an engraver would */ vec2 p = gl_FragCoord.xy / screen.y; float s = 0.; for (int i = 0; i < 2; i++) { float k = float(i), n = 26. + k * 22.; vec2 g = vec2(p.x * n + p.y * n * .22, p.y * (1.7 + k) + time * (2.6 + k * .9)); float r = hash(vec2(floor(g.x), k)); g.y += r * 9.; float on = step(.45, hash(vec2(floor(g.x), floor(g.y)))); s += on * smoothstep(.09, .03, abs(fract(g.x) - .5)) * step(fract(g.y), .55) * (.75 - k * .3); } o = vec4(pale * s, s) * alpha * .6; return; }
+  if (kind == 5) { /* a strip of real sea, cut along the top like a wave */ float x = q.x * a.z + a.w, w = abs(sin(x * 3.1416)), top = 1. - .24 * (1. - w) - .05 * noise(vec2(x * 3., 1.)), y = q.y * 1.12, e = top - y, r = .035 * (.6 + .8 * noise(vec2(x * 9., 3.))); vec3 c = print(texture(pic, uv).rgb, vec2(q.x * size.x / size.y * .4, q.y * .4)); c = mix(c, PAPER, smoothstep(r + .008, r, e)); float m = smoothstep(0., .008, e), sh = smoothstep(-.09, .0, e) * .4; o = vec4(c * m, m + (1. - m) * sh) * alpha; if (o.a < .004) discard; return; }
+  if (kind == 6) { /* one ring of a corridor: the picture with its middle cut out */ vec2 d = abs(uv - b.xy) / a.xy; float e = (max(d.x, d.y) - 1.) * a.x; if (e < 0.) discard; vec3 c = texture(pic, uv).rgb; c = mix(PAPER, c * (1. - .5 * smoothstep(.03, .004, e)), smoothstep(.0012, .002, e)); c = mix(c * vec3(1.12, .96, .92), dark, a.w); o = vec4(c, 1) * alpha; return; }
+  if (kind == 7) { /* a string between two trees */ float y = 4. * (q.x - .5) * (q.x - .5), d = abs(q.y - y), f = fwidth(q.y - y); float m = smoothstep(f * 1.6, f * .6, d); o = vec4(dark * m, m) * alpha; return; }
+  vec2 d = min(q, 1. - q) * abs(size); float e = min(d.x, d.y), f = fwidth(e); float m = smoothstep(f * 1.8, f * .8, e); o = vec4(PAPER * m, m) * alpha; /* 8: the outline of a sheet */
 }`;
 const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
-const bitmap = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} ${r.status}`); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); };
 export const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} ${r.status}`); return r; };
+
+/** real footage as a flip book: every frame is its own picture, so it turns forward and back as fast as you scroll */
+class Clip {
+  bits = new Map(); busy = new Set(); at = -1; ratio = 16 / 9;
+  constructor(film, url) { this.film = film; this.ready = get(url).then((r) => r.arrayBuffer()).then((b) => { const n = new Uint32Array(b, 0, 1)[0], len = new Uint32Array(b, 4, n); let p = 4 + 4 * n; this.frames = [...len].map((l) => { const x = new Blob([new Uint8Array(b, p, l)], { type: 'image/webp' }); p += l; return x; }); return this.grab(0); }); }
+  async grab(k) { if (this.busy.has(k) || this.bits.has(k) || this.dead) return; this.busy.add(k); try { const b = await createImageBitmap(this.frames[k]); if (this.dead) return b.close(); this.ratio = b.width / b.height; this.bits.set(k, b); } finally { this.busy.delete(k); } }
+  /** the frame for k (0..1): the closest one that is ready, while the ones around it are fetched */
+  show(k) {
+    if (!this.frames) return this.tex; const n = this.frames.length, want = Math.round(clamp(k) * (n - 1)), dir = want >= (this.want ?? 0) ? 1 : -1; this.want = want;
+    for (const d of [0, 1, 2, 3, -1, 4, 5, -2]) { const j = want + d * dir; if (j >= 0 && j < n && this.busy.size < 4) this.grab(j); }
+    let best = -1; for (const j of this.bits.keys()) if (best < 0 || Math.abs(j - want) < Math.abs(best - want)) best = j;
+    if (best >= 0 && best !== this.at) { this.tex = this.film.texture(this.bits.get(best), { mips: false, old: this.tex }); this.at = best; }
+    for (const [j, b] of this.bits) if (Math.abs(j - want) > 7) { b.close(); this.bits.delete(j); } return this.tex;
+  }
+  drop() { this.dead = true; for (const b of this.bits.values()) b.close(); this.bits.clear(); if (this.tex) this.film.gl.deleteTexture(this.tex); }
+}
 
 export class Film {
-  draws = 0;
-  /** light: a phone. Coarser mesh and no extra edge smoothing; the edges are soft in the photos already */
+  draws = 0; k = 1; /* everything drawn is scaled by this from where you stand: from the front it changes nothing */ box = new Map();
+  /** light: a phone. Smaller sheets, and footage cropped for it */
   constructor(cv, light) {
-    const gl = this.gl = cv.getContext('webgl2', { antialias: !light, alpha: false, powerPreference: 'high-performance' }); this.cv = cv; this.step = light ? 2 : 1; if (!gl) throw new Error('no WebGL 2');
-    const program = (v, f) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } gl.useProgram(p); if (u.dep) { gl.uniform1i(u.dep, 1); gl.uniform1i(u.back, 2); } return { p, u }; };
-    this.P = program(PLACE_V, PLACE_F); this.C = program(CARD_V, CARD_F); this.none = gl.createVertexArray(); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const gl = this.gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' }); this.cv = cv; this.light = light; if (!gl) throw new Error('no WebGL 2');
+    const p = gl.createProgram(); [[gl.VERTEX_SHADER, V], [gl.FRAGMENT_SHADER, F]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = this.u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray()); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.blank = this.texture(new ImageData(1, 1), { mips: false });
   }
-  size(w, h, scale) { this.w = w; this.h = h; this.scale = scale; this.cv.width = Math.round(w * scale); this.cv.height = Math.round(h * scale); this.gl.viewport(0, 0, this.cv.width, this.cv.height); }
-  texture(src, { exact = false, mips = true, old } = {}) { const gl = this.gl, t = old || gl.createTexture(), T = gl.TEXTURE_2D; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(T, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(T, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src); if (mips && !exact) gl.generateMipmap(T); if (!old) { gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, exact ? gl.NEAREST : gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, exact ? gl.NEAREST : mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); } return t; }
-  async card(url) { const b = await bitmap(url), t = this.texture(b); b.close(); return t; }
-
-  /** a photograph becomes a place: three skins, back to front */
-  async place(o) {
-    const [a, b, d] = await Promise.all(['', '-b', '-d'].map((s) => bitmap(`assets/places/${o.id}${s}.webp`))), gl = this.gl, n = W * H, c = new OffscreenCanvas(W, H * 3).getContext('2d', { willReadFrequently: true }); c.drawImage(d, 0, 0);
-    const px = c.getImageData(0, 0, W, H * 3).data, z = o.z = new Float32Array(n * 3), has = (l, k) => px[(l * n + k) * 4 + 2] > 0; for (let i = 0; i < z.length; i++) z[i] = 1 / lerp(1 / o.far, 1 / o.near, (px[i * 4] * 256 + px[i * 4 + 1]) / 65535);
-    o.top = new Uint8Array(n).map((_, k) => has(2, k) ? 2 : has(1, k) ? 1 : 0); o.aspect = a.width / a.height; o.lens = [Math.tan(o.fov / 2) * o.aspect, Math.tan(o.fov / 2)]; o.tex = [this.texture(a), this.texture(b), this.texture(d, { exact: true })];
-    o.skins = [0, 1, 2].map((l) => { const s = this.step, I = new Uint32Array((W - 1) * (H - 1) * 6), off = l * n; let m = 0; for (let y = 0; y < H - 1; y += s) for (let x = 0; x < W - 1; x += s) { const k = y * W + x, r = Math.min(s, W - 1 - x), d = Math.min(s, H - 1 - y) * W, q = [k, k + r, k + d, k + d + r]; if (l && !q.some((j) => has(l, j)) && !(s > 1 && (has(l, k + 1) || has(l, k + W) || has(l, k + W + 1)))) continue; if (l === 2) { const v = q.map((j) => z[off + j]); if (Math.max(...v) > (o.tear || 1.5) * Math.min(...v)) continue; } I.set([q[0], q[2], q[1], q[1], q[2], q[3]], m); m += 6; } const v = gl.createVertexArray(), e = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I.subarray(0, m), gl.STATIC_DRAW); gl.bindVertexArray(null); return { v, e, n: m }; });
-    for (const x of [a, b, d]) x.close(); if (o.gate) o.door = z[n + Math.round(o.gate[1] * (H - 1)) * W + Math.round(o.gate[0] * (W - 1))]; o.ready = true; return o;
+  size(w, h, scale) { this.w = w; this.h = h; this.scale = scale; this.cv.width = Math.round(w * scale); this.cv.height = Math.round(h * scale); this.gl.viewport(0, 0, this.cv.width, this.cv.height); this.gl.uniform2f(this.u.screen, this.cv.width, this.cv.height); this.gl.uniform1f(this.u.lines, clamp(this.cv.height / 4.4, 100, 260)); }
+  texture(src, { mips = true, old } = {}) { const gl = this.gl, t = old || gl.createTexture(), T = gl.TEXTURE_2D; gl.bindTexture(T, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !(src instanceof ImageBitmap)); gl.texImage2D(T, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src); if (mips) gl.generateMipmap(T); if (!old) { gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); } return t; }
+  /** a sheet by name ('delhi', 'clip:birds', or a path). Comes back at once, fills in when loaded */
+  sheet(name) {
+    if (this.box.has(name)) return this.box.get(name); let s; if (name.startsWith('clip:')) { s = new Clip(this, `assets/clips/${name.slice(5)}${this.w / this.h < .95 ? '-tall' : ''}.bin`); }
+    else { s = { ratio: 1 }; s.ready = get(name.includes('/') ? name : `assets/sheets/${name}.webp`).then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: 'premultiply' })).then(async (b) => { s.ratio = b.width / b.height; if (this.light && b.width > 700 && !name.includes('/')) { const c = await createImageBitmap(b, { resizeWidth: Math.round(b.width * (name === 'corridor' ? .7 : .6)), resizeQuality: 'high', premultiplyAlpha: 'premultiply' }); b.close(); b = c; } if (!s.dead) s.tex = this.texture(b); b.close(); }); s.show = () => s.tex; s.drop = () => { s.dead = true; if (s.tex) this.gl.deleteTexture(s.tex); }; }
+    this.box.set(name, s); return s;
   }
-  drop(o) { if (!o.ready) return; const gl = this.gl; o.tex.forEach((t) => gl.deleteTexture(t)); o.skins.forEach((s) => { gl.deleteVertexArray(s.v); gl.deleteBuffer(s.e); }); o.ready = false; o.z = o.top = null; }
-  /** the 3D point under a spot of the photo (0..1 across, 0..1 down): [x, y, how far ahead] */
-  at(o, x, y) { const k = clamp(Math.round(y * (H - 1)), 0, H - 1) * W + clamp(Math.round(x * (W - 1)), 0, W - 1), z = o.z[o.top[k] * W * H + k]; return [(x * 2 - 1) * o.lens[0] * z, (1 - y * 2) * o.lens[1] * z, z]; }
-
-  /** eye: where you stand. aim: which spot of the photo sits in the middle of the screen [x,y]. zoom: 1 = the photo just covers the screen */
-  look(o, eye, aim, zoom) {
-    const see = 1 - (o.low || 0), asp = this.w / this.h / see, k0 = Math.min(o.lens[1], o.lens[0] / asp) / zoom, kx = k0 * asp, k = k0 / see, n = .02, f = 9000, room = [Math.max(0, o.lens[0] - kx), Math.max(0, o.lens[1] - k0)], sx = clamp((aim[0] * 2 - 1) * o.lens[0], -room[0], room[0]), sy = clamp((1 - aim[1] * 2) * o.lens[1], -room[1], room[1]) - (k - k0); /* the part of the screen above the paper gets the picture */
-    const P = new Float32Array([1 / kx, 0, 0, 0, 0, 1 / k, 0, 0, sx / kx, sy / k, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]); o.k = [kx, k, sx, sy]; o.eye = eye;
-    return o.vp = mul(P, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -eye[0], -eye[1], eye[2], 1]));
+  /** forget every sheet that is not in this list */
+  keep(names) { for (const [n, s] of this.box) if (!names.has(n)) { s.drop(); this.box.delete(n); } }
+  /** eye: where you stand [x, y, how far in]. low: how much of the screen the paper covers. yaw, tip: look from the side (the opening) */
+  look(eye, low = 0, yaw = 0, tip = 0) {
+    const see = 1 - low, kx = TAN * this.w / (this.h * see), k = TAN / see, sy = -(k - TAN), n = .02, f = 900, cy = Math.cos(yaw), s = Math.sin(yaw), ct = Math.cos(tip), st = Math.sin(tip), P = new Float32Array([1 / kx, 0, 0, 0, 0, 1 / k, 0, 0, 0, sy / k, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]);
+    const R = mul(new Float32Array([1, 0, 0, 0, 0, ct, st, 0, 0, -st, ct, 0, 0, 0, 0, 1]), new Float32Array([cy, 0, s, 0, 0, 1, 0, 0, -s, 0, cy, 0, 0, 0, 0, 1])); this.eye = eye; this.vp = mul(P, mul(R, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -eye[0], -eye[1], eye[2], 1]))); this.gl.uniformMatrix4fv(this.u.vp, false, this.vp);
   }
+  /** where a point lands on the screen, 0..1 from the bottom left */
+  spot([x, y, z]) { const M = this.vp, w = M[3] * x + M[7] * y - M[11] * z + M[15]; return [(M[0] * x + M[4] * y - M[8] * z + M[12]) / w * .5 + .5, (M[1] * x + M[5] * y - M[9] * z + M[13]) / w * .5 + .5]; }
   /** only touch this part of the screen: [left, bottom, right, top], 0..1. Nothing = all of it */
   only(b) { const gl = this.gl, W = this.cv.width, H = this.cv.height; if (!b) return gl.disable(gl.SCISSOR_TEST); const [l, d, r, u] = b.map((x) => clamp(x)); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(l * W), Math.floor(d * H), Math.ceil((r - l) * W) + 1, Math.ceil((u - d) * H) + 1); }
-  /** the part of the screen a place's open gate covers, with its soft edge */
-  gate(o) { const [x, y, w, h] = o.gate, m = 3.2, z = o.door, p = (u, v) => { const X = (u * 2 - 1) * o.lens[0] * z, Y = (1 - v * 2) * o.lens[1] * z, M = o.vp, k = M[3] * X + M[7] * Y - M[11] * z + M[15]; return k < .02 ? null : [(M[0] * X + M[4] * Y - M[8] * z + M[12]) / k * .5 + .5, (M[1] * X + M[5] * Y - M[9] * z + M[13]) / k * .5 + .5]; }, a = p(x - w * m, y + h * m), b = p(x + w * m, y - h * m); return a && b ? [a[0], a[1], b[0], b[1]] : [0, 0, 1, 1]; }
-  clear(z = false) { const gl = this.gl; gl.clearColor(1, 1, 1, 1); gl.clear(z ? gl.DEPTH_BUFFER_BIT : gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (!z) this.draws = 0; }
-  /** back to front: 0 what is behind, 1 the wall, 2 what stands in front */
-  draw(o, layers, { open = 0, fade = 1, time = 0, gone = 0, rush = 0 }) {
-    const { gl, P: { p, u } } = this; gl.useProgram(p); gl.uniformMatrix4fv(u.vp, false, o.vp); gl.uniform4f(u.lens, o.lens[0], o.lens[1], o.near, o.far); gl.uniform1f(u.open, open); gl.uniform1f(u.fade, fade); gl.uniform1f(u.time, time); gl.uniform1f(u.sky, o.water || 0); gl.uniform1f(u.grip, o.grip || .3); gl.uniform3fv(u.grade, o.grade || [1, 1, 1]); gl.uniform3f(u.past, gone, o.eye[2], rush); gl.uniform4f(u.door, ...(o.gate || [.5, .5, 0, 0]));
-    [o.tex[0], o.tex[2], o.tex[1]].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    for (const i of layers) if (o.skins[i].n) { gl.uniform1i(u.layer, i); gl.bindVertexArray(o.skins[i].v); gl.drawElements(gl.TRIANGLES, o.skins[i].n, gl.UNSIGNED_INT, 0); this.draws++; }
+  clear(c = [.97, .945, .885]) { const gl = this.gl; gl.clearColor(...c, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.draws = 0; }
+  /** put one sheet on the stage */
+  draw(kind, tex, { at, size, pin = [.5, .5], turn = 0, face = 0, rect = [0, 0, 1, 1], a = [0, 0, 0, 0], b = [0, 0, 0, 0], ink = [[0, 0, 0], [1, 1, 1], [1, 1, 1]], hole = [0, 0, 0, 0], alpha = 1, time = 0 }) {
+    const { gl, u, k } = this; gl.uniform1i(u.kind, kind); gl.bindTexture(gl.TEXTURE_2D, tex || this.blank); gl.uniform3f(u.at, at[0] * k, at[1] * k, -at[2] * k); gl.uniform2f(u.size, size[0] * k, size[1] * k); gl.uniform2f(u.pin, pin[0], pin[1]); gl.uniform2f(u.turn, turn, face); gl.uniform4fv(u.rect, rect); gl.uniform4fv(u.a, a); gl.uniform4fv(u.b, b); gl.uniform3fv(u.dark, ink[0]); gl.uniform3fv(u.mid, ink[1]); gl.uniform3fv(u.pale, ink[2]); gl.uniform4fv(u.hole, hole); gl.uniform1f(u.alpha, alpha); gl.uniform1f(u.time, time); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); this.draws++;
   }
-  /** something standing in the place: words, a logo, a still, a lamp. at = middle of its foot, y negative size = upside down */
-  stand(o, tex, kind, at, size, rect, ink, time = 0) { const { gl, C: { p, u } } = this; gl.useProgram(p); gl.bindVertexArray(this.none); gl.uniformMatrix4fv(u.vp, false, o.vp); gl.uniform3f(u.at, at[0], at[1], -at[2]); gl.uniform2fv(u.size, size); gl.uniform4fv(u.rect, rect); gl.uniform4fv(u.ink, ink); gl.uniform1i(u.kind, kind); gl.uniform1f(u.time, time); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); this.draws++; }
-  /** the opening: white paper, and the picture coming through it in dots, top to bottom */
-  paper(k) { const gl = this.gl, flat = { vp: new Float32Array([2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1]) }, n = this.w > this.h ? 46 : 22; gl.disable(gl.DEPTH_TEST); this.stand(flat, null, 5, [0, 0, 0], [1, 1], [0, 0, 1, 1], [n, n * this.h / this.w, k, 1]); gl.enable(gl.DEPTH_TEST); }
 }

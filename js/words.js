@@ -21,13 +21,13 @@ export const SAY = {
   'awards.': ['விருதுகள்.', 'అవార్డులు.', 'ಪ್ರಶಸ್ತಿಗಳು.', 'അവാർഡുകൾ.'],
   'up.': ['மேலே.', 'పైకి.', 'ಮೇಲಕ್ಕೆ.', 'മുകളിലേക്ക്.'],
 };
-const PX = 220, LEAD = .92, cv = new OffscreenCanvas(8, 8), c = cv.getContext('2d'), FONT = (px) => `800 ${px}px Head`;
+const PX = 220, LEAD = .96, EDGE = 26, cv = new OffscreenCanvas(8, 8), c = cv.getContext('2d'), FONT = (px) => `800 ${px}px Head`, bare = (l) => l.replace(/[{}]/g, '');
 const pieces = (line) => line.split(/[{}]/).map((t, i) => [t, i % 2 === 1]).filter(([t]) => t);
-/** draws headline n; tongue 0..3 = that language, 4 = English. gap: all on one line, with this much room (in letters) in the middle. Returns [canvas, width over height] */
-export function paint(n, tongue, gap = 0, mid = false) {
-  const lines = gap ? [HEADLINES[n].join(' '.repeat(Math.round(gap * 4.6)))] : HEADLINES[n]; c.font = FONT(PX); const wide = Math.ceil(Math.max(...lines.map((l) => c.measureText(l.replace(/[{}]/g, '')).width))) + 60, high = Math.ceil(lines.length * PX * LEAD + PX * .42);
-  if (cv.width !== wide || cv.height !== high) { cv.width = wide; cv.height = high; } else c.clearRect(0, 0, wide, high); c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
-  lines.forEach((l, i) => { c.font = FONT(PX); let x = mid ? (wide - c.measureText(l.replace(/[{}]/g, '')).width) / 2 : 6; const y = PX * (.86 + i * LEAD); for (const [t, turns] of pieces(l)) { c.font = FONT(PX); const w = c.measureText(t).width; if (turns && tongue < 4) { const say = SAY[t][tongue], k = Math.min(1, (wide - x - 8) / c.measureText(say).width, w * 1.25 / c.measureText(say).width); c.font = FONT(PX * k); c.fillText(say, x, y); } else c.fillText(t, x, y); x += w; } });
-  return [cv, wide / high];
+/** cuts headline n out of paper: coloured letters with a paper rim. tongue 0..3 = that language, 4 = English. gap: all on one line, with this much room (in letters) in the middle. Returns [canvas, width over height] */
+export function paint(n, tongue, { gap = 0, mid = false, ink = '#ef5138', rim = '#f7f1e2' }) {
+  const lines = gap ? [HEADLINES[n].join(' '.repeat(Math.round(gap * 4.6)))] : HEADLINES[n]; c.font = FONT(PX); const size = lines.map((l) => c.measureText(bare(l)).width), wide = Math.ceil(Math.max(...size)) + 90, high = Math.ceil(lines.length * PX * LEAD + PX * .5);
+  cv.width = wide; cv.height = high; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.lineWidth = EDGE * 2; c.strokeStyle = rim; c.fillStyle = ink;
+  const run = (draw) => lines.forEach((l, i) => { let x = mid ? (wide - size[i]) / 2 : 40; const y = PX * (.95 + i * LEAD); for (const [t, turns] of pieces(l)) { c.font = FONT(PX); const w = c.measureText(t).width; if (turns && tongue < 4) { const say = SAY[t][tongue], r = c.measureText(say).width; c.font = FONT(PX * Math.min(1, (wide - x - 40) / r, w * 1.25 / r)); draw(say, x, y); } else draw(t, x, y); x += w; } });
+  run((t, x, y) => c.strokeText(t, x, y)); run((t, x, y) => c.fillText(t, x, y)); return [cv, wide / high];
 }
 export const ready = () => Promise.all(['a', 'த', 'త', 'ಕ', 'മ'].map((t) => document.fonts.load(`800 40px Head`, t)));

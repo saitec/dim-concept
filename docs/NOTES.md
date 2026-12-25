@@ -1,27 +1,28 @@
 # Notes
 
 ## How a place works
-Each place is one real photograph, cut into three layers: what is behind, the wall with a gate in it, and what stands in front. A depth map says how far away every part is, so the browser can bend the layers into 3D and walk you through the gate. The next place is drawn first, only inside the gate, and the current one goes on top.
+A place is a pile of paper sheets standing one behind the other, and a camera that walks through them. Near sheets move more than far ones, so you see real depth. The furthest sheet is real footage: a flip book of 30 to 60 pictures that turns as you scroll, forward or back. To leave, you walk through the monument's own arch while the sky tears open on the next place, which is already standing there.
 
-**Adding or changing a place**
-1. Pick a photo with an opening in the middle and a licence that allows changes. Put the credit in `photos.html` and `CREDITS.md`.
-2. Add it to `tools/places.json` and run `python tools/place.py <photo folder> <depth model.onnx> <id>`. It writes four files to `assets/places/` and a check picture next to the photo.
-3. Add it to `js/places.js`. `legs` is how much of the walk is walking and how much is zoom: use a low number when people stand close, or they stretch.
+The opening is the first place seen from the side. Each sheet drops in when it has loaded, so it is an honest loader, then the camera swings round and the pile becomes one picture.
+
+**Adding or changing a sheet**
+1. Find a photo or plate with a licence that allows changes. Credit it in `photos.html` and `CREDITS.md`.
+2. `tools/matte.py` cuts the subject out, `tools/sheets.py` engraves it and gives it a paper edge. `tools/clips.py` packs footage. They work in a folder of their own with the originals in it. The originals are not in this repo.
+3. Add it to the place in `js/places.js`. The top of that file says what each number does.
 
 ## Colour
-The photographs do all of it. The page itself is black on white paper. No gradients, no tints, no house colour.
+Every place has its own three inks: teal Delhi, storm blue Mumbai, rose Hyderabad, yellow Hampi, orange and purple Thanjavur, river green Kerala, dark plum Rameswaram, sunrise Kanyakumari. Flat ink and ruled lines, no gradients.
 
 ## Speed
 Measured 25 Dec 2026 on a computer with no graphics card, scrolling top to bottom in 15 seconds. Real devices will be far faster. The comparison is what counts.
 
-| | Round 11 | Round 12 |
+| | Round 12 | Round 13 |
 |---|---|---|
-| Ready to look at, computer | 14.9 s | 0.5 s |
-| Ready to look at, phone size | 11.6 s | 0.3 s |
-| Middle frame, computer | 1,150 ms | about 1,000 ms (runs vary, 800 to 1,020) |
-| Middle frame, phone size | 500 ms | 267 ms |
+| Middle frame, computer | about 1,000 ms | 67 ms |
+| Middle frame, phone size | 267 ms | 17 ms |
+| Ready to look at | 0.3 to 0.5 s | 0.3 s |
 
-Phones get a coarser mesh and fewer pixels. Only the places near you stay in memory. If a machine still struggles, the picture gets a bit softer by itself. Reduced motion swaps the walk for a cross-fade. No WebGL gives the plain page.
+It got faster because there are no meshes: 7 to 90 flat sheets a frame. Only the places near you stay in memory, and footage keeps about 15 frames open. If a machine still struggles, the picture gets a bit softer by itself. Reduced motion shows each place standing still. No WebGL gives the plain page.
 
 ## Content
 Services, films, wins, shows, brands and contact details come from digitallyinspiredmedia.com and the DigitallyInspiredTV channel, read 21 Dec 2026. They live in `js/data.js` and `index.html`.
@@ -37,7 +38,7 @@ Say it out loud first. One thought a stop. Short, a bit cheeky, no agency words,
 The page is English. One word per headline arrives in Tamil, Telugu, Kannada or Malayalam, then turns to English. Words live in `js/words.js`; after changing one, run `tools/fonts.py`. Screen readers and reduced motion get plain English. **No native reader has checked them yet.**
 
 ## Respect
-Two photographs are of working temples, Thanjavur and Rameswaram. No brand name goes on either: the logos float on the water in Kerala. Worth a look from someone in Chennai before this goes public.
+Two places are working temples, Thanjavur and Rameswaram. No brand name goes on either: the logos hang on paper flags over the river in Kerala. Worth a look from someone in Chennai before this goes public.
 
 ## Sounds
 Nothing is made by Claude. The greetings are Fish Audio voices. The bell and the two background tracks are Seed Audio. Both through Sloosh. Nobody has listened to the final mix yet.
