@@ -62,3 +62,5 @@ export const FOUNDED = new Date('2012-05-08T00:00:00+05:30');
 
 // Where each stop stands. Real latitudes, so the number only ever goes down.
 export const PLACES = [['Delhi', 28.61], ['Mumbai', 19.08], ['Hyderabad', 17.39], ['Chennai', 13.08], ['Bengaluru', 12.97], ['Kochi', 9.93], ['Madurai', 9.92], ['Kanyakumari', 8.08]];
+/* names cut from the brand's real logo (assets/clients.webp, one cell per client, same order as CLIENTS). Everyone else is lettered until we get their file */
+export const LOGOS = Object.fromEntries(['Netflix', 'Spotify', 'Pepsi', 'Tinder', 'Flipkart', 'PhonePe', 'ZEE5', 'Star Sports', 'Saint-Gobain', 'OM System', 'Zee Tamil', 'The Indian Express', 'Colors', 'Radisson Blu', 'Netmeds', 'TAFE'].map((n) => [n, CLIENTS.indexOf(n)]));

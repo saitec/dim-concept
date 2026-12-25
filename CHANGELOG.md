@@ -2,6 +2,17 @@
 
 All dates are 2026. Each round followed a round of client feedback (quoted in [Decisions](docs/DECISIONS.md)).
 
+## Round 9, 25 Dec: set in stone
+
+- **Words are carved.** Every panel is a slab of black granite with the page's text cut into it and gold leaf in the cut.
+- **The whole page changes language:** Tamil, Telugu, Kannada, Malayalam, English. Hindi is out, since this is about the south.
+- **New surfaces and light.** Granite, plaster, brass and polished stone, a South Indian sunset sky, a soft cool key light, AgX colour.
+- **Photograph mode.** Just look, then Pause: the picture develops into a still with real soft shadows and lens blur.
+- **Brands** stand on a wall of carved plaques, 16 with their real logo. The page says top brands and no longer counts them.
+- **It answers back.** Stones lean, ripple, ring and throw marigolds. Hello boards speak. Pots down the side jump between stops.
+- **All sounds replaced:** Fish Audio and Seed Audio.
+- **Fixed:** panels carved just before they came into view could stay in English.
+
 ## Round 8, 25 Dec: five languages, better light
 
 - **Headlines, logo and city names switch** between Tamil, Telugu, Hindi, Malayalam, Kannada and English.

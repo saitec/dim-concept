@@ -1,29 +1,67 @@
-// Words that keep switching between Tamil, Telugu, Hindi, Malayalam, Kannada and English. Real words only, same meaning in each.
-export const LANGS = ['ta', 'te', 'hi', 'ml', 'kn'];
-export const SAY = {
-  south: ['தெற்கே போங்க.', 'దక్షిణానికి వెళ్ళండి.', 'दक्षिण चलिए।', 'തെക്കോട്ട് പോകൂ.', 'ದಕ್ಷಿಣಕ್ಕೆ ಹೋಗಿ.'],
-  hello: ['வணக்கம்', 'నమస్కారం', 'नमस्ते', 'നമസ്കാരം', 'ನಮಸ್ಕಾರ'],
-  brands: ['54 பிராண்டுகள்', '54 బ్రాండ్లు', '54 ब्रांड', '54 ബ്രാൻഡുകൾ', '54 ಬ್ರ್ಯಾಂಡ್‌ಗಳು'],
-  wins: ['ஏழு வெற்றிகள்.', 'ఏడు విజయాలు.', 'सात जीत।', 'ഏഴ് വിജയങ്ങൾ.', 'ಏಳು ಗೆಲುವುಗಳು.'],
-  up: ['இப்போ, மேலே.', 'ఇప్పుడు, పైకి.', 'अब, ऊपर।', 'ഇനി, മുകളിലേക്ക്.', 'ಈಗ, ಮೇಲಕ್ಕೆ.'],
-  name: ['டிஜிட்டலி இன்ஸ்பயர்டு', 'డిజిటల్లీ ఇన్‌స్పైర్డ్', 'डिजिटली इंस्पायर्ड', 'ഡിജിറ്റലി ഇൻസ്പയേർഡ്', 'ಡಿಜಿಟಲಿ ಇನ್‌ಸ್ಪೈರ್ಡ್'],
+// The whole page speaks five languages. Everything marked data-say switches together: Tamil, Telugu, Kannada, Malayalam and back to English.
+// Written the way people talk, not translated word for word. Names, addresses, film titles and award titles stay as they are.
+import { AWARDS_TOTAL, SHOWS } from './data.js';
+export const LANGS = ['ta', 'te', 'kn', 'ml'];
+const shows = SHOWS.join(', ');
+export const SAY = { // key: [Tamil, Telugu, Kannada, Malayalam]; the English lives in index.html and data.js
+  name: ['டிஜிட்டலி இன்ஸ்பயர்டு', 'డిజిటల్లీ ఇన్‌స్పైర్డ్', 'ಡಿಜಿಟಲಿ ಇನ್‌ಸ್ಪೈರ್ಡ್', 'ഡിജിറ്റലി ഇൻസ്പയേർഡ്'],
+  look: ['சும்மா பாருங்க', 'ఊరికే చూడండి', 'ಸುಮ್ಮನೆ ನೋಡಿ', 'വെറുതെ കാണൂ'],
+  sound: ['சவுண்ட்', 'సౌండ్', 'ಸೌಂಡ್', 'സൗണ്ട്'],
+  go: ['தெற்கே போகலாம்', 'దక్షిణానికి వెళ్దాం', 'ದಕ್ಷಿಣಕ್ಕೆ ಹೋಗೋಣ', 'തെക്കോട്ട് പോകാം'],
+  gate: ['வாசல்', 'గుమ్మం', 'ಬಾಗಿಲು', 'വാതിൽ'], near: ['கிட்ட', 'దగ్గరగా', 'ಹತ್ತಿರ', 'അടുത്ത്'], lot: ['முழுசா', 'మొత్తం', 'ಪೂರ್ತಿ', 'മുഴുവൻ'], pause: ['நிறுத்துங்க', 'ఆపండి', 'ನಿಲ್ಲಿಸಿ', 'നിർത്തൂ'], play: ['பிளே', 'ప్లే', 'ಪ್ಲೇ', 'പ്ലേ'], set: ['செட்டிங்ஸ்', 'సెట్టింగ్స్', 'ಸೆಟ್ಟಿಂಗ್ಸ್', 'സെറ്റിംഗ്സ്'], k1: ['சாம்பிள்', 'శాంపిల్స్', 'ಸ್ಯಾಂಪಲ್', 'സാമ്പിൾ'], k2: ['லென்ஸ்', 'లెన్స్', 'ಲೆನ್ಸ್', 'ലെൻസ്'], k3: ['விளக்கு', 'దీపం', 'ದೀಪ', 'വിളക്ക്'], k5: ['வெளிச்சம்', 'వెలుతురు', 'ಬೆಳಕು', 'വെളിച്ചം'],
+  hint: ['தெற்கு இந்தப் பக்கம்', 'దక్షిణం ఇటువైపు', 'ದಕ್ಷಿಣ ಈ ಕಡೆ', 'തെക്ക് ഈ വഴി'],
+  up: ['கற்கள் ஏறியாச்சு', 'రాళ్ళు పైకి', 'ಕಲ್ಲುಗಳು ಮೇಲಕ್ಕೆ', 'കല്ലുകൾ മുകളിൽ'],
+  h0a: ['தெற்கே போங்க.', 'దక్షిణానికి వెళ్ళండి.', 'ದಕ್ಷಿಣಕ್ಕೆ ಹೋಗಿ.', 'തെക്കോട്ട് പോകൂ.'],
+  h0b: ['உங்க நம்பர்களை', 'మీ నంబర్లను', 'ನಿಮ್ಮ ನಂಬರ್‌ಗಳನ್ನು', 'നിങ്ങളുടെ നമ്പറുകൾ'],
+  h0c: ['மேலே ஏத்துங்க.', 'పైకి పంపండి.', 'ಮೇಲಕ್ಕೆ ಕಳಿಸಿ.', 'മുകളിലേക്ക് അയക്കൂ.'],
+  p0: ['டிஜிட்டலி இன்ஸ்பயர்டு மீடியா. சென்னையில இறங்குறதுக்கு முன்னாடி நீங்க கூப்பிட வேண்டியவங்க.', 'డిజిటల్లీ ఇన్‌స్పైర్డ్ మీడియా. చెన్నైలో దిగే ముందు మీరు ఫోన్ చేయాల్సిన వాళ్ళు.', 'ಡಿಜಿಟಲಿ ಇನ್‌ಸ್ಪೈರ್ಡ್ ಮೀಡಿಯಾ. ಚೆನ್ನೈನಲ್ಲಿ ಇಳಿಯುವ ಮೊದಲು ನೀವು ಕರೆ ಮಾಡಬೇಕಾದವರು.', 'ഡിജിറ്റലി ഇൻസ്പയേർഡ് മീഡിയ. ചെന്നൈയിൽ ഇറങ്ങും മുമ്പ് നിങ്ങൾ വിളിക്കേണ്ടവർ.'],
+  h1a: ['உங்க மேப்புக்கு', 'మీ మ్యాప్‌కి', 'ನಿಮ್ಮ ಮ್ಯಾಪ್‌ಗೆ', 'നിങ്ങളുടെ മാപ്പിന്'],
+  h1b: ['கீழ்ப்பாதியும் இருக்கு.', 'కింది సగం కూడా ఉంది.', 'ಕೆಳಗಿನ ಅರ್ಧವೂ ಇದೆ.', 'താഴത്തെ പകുതിയുമുണ്ട്.'],
+  p1: ['நிறைய பிராண்டுகள் மும்பையோட நின்னுடுது. மேப் நிக்கல.', 'చాలా బ్రాండ్లు ముంబైలోనే ఆగిపోతాయి. మ్యాప్ ఆగదు.', 'ತುಂಬಾ ಬ್ರ್ಯಾಂಡ್‌ಗಳು ಮುಂಬೈನಲ್ಲೇ ನಿಲ್ಲುತ್ತವೆ. ಮ್ಯಾಪ್ ನಿಲ್ಲಲ್ಲ.', 'ഒരുപാട് ബ്രാൻഡുകൾ മുംബൈയിൽ നിൽക്കും. മാപ്പ് നിൽക്കില്ല.'],
+  h2a: ['"ஹலோ"', '"హలో"', '"ಹಲೋ"', '"ഹലോ"'],
+  h2b: ['மட்டும் போதாது.', 'సరిపోదు.', 'ಸಾಕಾಗಲ್ಲ.', 'പോരാ.'],
+  p2: ['இங்க நாலு மொழி. உங்க ஹிந்தி விளம்பரத்தை டப் பண்ணா, ரெண்டாவது வார்த்தையிலயே கண்டுபிடிச்சுடுவாங்க.', 'ఇక్కడ నాలుగు భాషలు. మీ హిందీ యాడ్‌ని డబ్ చేస్తే, రెండో మాటకే పట్టేస్తారు.', 'ಇಲ್ಲಿ ನಾಲ್ಕು ಭಾಷೆಗಳು. ನಿಮ್ಮ ಹಿಂದಿ ಜಾಹೀರಾತನ್ನು ಡಬ್ ಮಾಡಿದರೆ, ಎರಡನೇ ಪದಕ್ಕೇ ಗೊತ್ತಾಗುತ್ತೆ.', 'ഇവിടെ നാല് ഭാഷകൾ. ഹിന്ദി പരസ്യം ഡബ്ബ് ചെയ്താൽ രണ്ടാമത്തെ വാക്കിൽ തന്നെ അവർ പിടിക്കും.'],
+  h3a: ['நாம என்ன', 'మనం ఏం', 'ನಾವು ಏನು', 'നമ്മൾ എന്ത്'],
+  h3b: ['கட்டப் போறோம்?', 'కడదాం?', 'ಕಟ್ಟೋಣ?', 'പണിയണം?'],
+  s0: ['ஸ்ட்ராட்டஜி', 'స్ట్రాటజీ', 'ಸ್ಟ್ರಾಟಜಿ', 'സ്ട്രാറ്റജി'], t0: ['ரிசர்ச், பொசிஷனிங், லான்ச், மீடியா', 'రీసెర్చ్, పొజిషనింగ్, లాంచ్, మీడియా', 'ರಿಸರ್ಚ್, ಪೊಸಿಷನಿಂಗ್, ಲಾಂಚ್, ಮೀಡಿಯಾ', 'റിസർച്ച്, പൊസിഷനിംഗ്, ലോഞ്ച്, മീഡിയ'],
+  s1: ['டிஜிட்டல் மார்க்கெட்டிங்', 'డిజిటల్ మార్కెటింగ్', 'ಡಿಜಿಟಲ್ ಮಾರ್ಕೆಟಿಂಗ್', 'ഡിജിറ്റൽ മാർക്കറ്റിംഗ്'], t1: ['சோஷியல், சர்ச், இன்ஃப்ளூயன்சர்கள், ஆக்டிவேஷன்', 'సోషల్, సెర్చ్, ఇన్‌ఫ్లుయెన్సర్లు, యాక్టివేషన్లు', 'ಸೋಷಿಯಲ್, ಸರ್ಚ್, ಇನ್‌ಫ್ಲುಯೆನ್ಸರ್‌ಗಳು, ಆಕ್ಟಿವೇಶನ್', 'സോഷ്യൽ, സെർച്ച്, ഇൻഫ്ലുവൻസർമാർ, ആക്ടിവേഷൻ'],
+  s2: ['பிராண்டிங் & டிசைன்', 'బ్రాండింగ్ & డిజైన్', 'ಬ್ರ್ಯಾಂಡಿಂಗ್ & ಡಿಸೈನ್', 'ബ്രാൻഡിംഗ് & ഡിസൈൻ'], t2: ['ஐடென்டிட்டி, இல்லஸ்ட்ரேஷன், பிரிண்ட், UI/UX', 'ఐడెంటిటీ, ఇలస్ట్రేషన్, ప్రింట్, UI/UX', 'ಐಡೆಂಟಿಟಿ, ಇಲಸ್ಟ್ರೇಷನ್, ಪ್ರಿಂಟ್, UI/UX', 'ഐഡന്റിറ്റി, ഇല്ലസ്ട്രേഷൻ, പ്രിന്റ്, UI/UX'],
+  s3: ['ஃபிலிம்', 'ఫిల్మ్', 'ಫಿಲ್ಮ್', 'ഫിലിം'], t3: ['டிவி விளம்பரம், டிஜிட்டல், வெர்டிக்கல், அனிமேஷன்', 'టీవీ యాడ్స్, డిజిటల్, వర్టికల్, యానిమేషన్', 'ಟಿವಿ ಜಾಹೀರಾತು, ಡಿಜಿಟಲ್, ವರ್ಟಿಕಲ್, ಅನಿಮೇಷನ್', 'ടിവി പരസ്യം, ഡിജിറ്റൽ, വെർട്ടിക്കൽ, ആനിമേഷൻ'],
+  s4: ['டெவலப்மென்ட்', 'డెవలప్‌మెంట్', 'ಡೆವಲಪ್‌ಮೆಂಟ್', 'ഡെവലപ്മെന്റ്'], t4: ['வெப்சைட், ஆப், லேண்டிங் பேஜ்', 'వెబ్‌సైట్లు, యాప్‌లు, ల్యాండింగ్ పేజీలు', 'ವೆಬ್‌ಸೈಟ್, ಆಪ್, ಲ್ಯಾಂಡಿಂಗ್ ಪೇಜ್', 'വെബ്സൈറ്റ്, ആപ്പ്, ലാൻഡിംഗ് പേജ്'],
+  h4a: ['இந்த மண்ணோட', 'ఈ నేల భాషలో', 'ಈ ನೆಲದ ಭಾಷೆಯಲ್ಲಿ', 'ഈ മണ്ണിന്റെ ഭാഷയിൽ'],
+  h4b: ['மொழியில செஞ்சது.', 'చేసినవి.', 'ಮಾಡಿದ್ದು.', 'ഉണ്ടാക്കിയത്.'],
+  h5a: ['டாப் பிராண்டுகள்', 'టాప్ బ్రాండ్లు', 'ಟಾಪ್ ಬ್ರ್ಯಾಂಡ್‌ಗಳು', 'ടോപ്പ് ബ്രാൻഡുകൾ'],
+  h5b: ['கூட வந்துச்சு.', 'మాతో వచ్చాయి.', 'ಜೊತೆಗೆ ಬಂದವು.', 'കൂടെ വന്നു.'],
+  p5: ['நெட்ஃபிளிக்ஸ் வந்துச்சு. கோல்டு வின்னரும் வந்துச்சு. இப்போ எல்லாரும் கல்வெட்டுல.', 'నెట్‌ఫ్లిక్స్ వచ్చింది. గోల్డ్ విన్నర్ కూడా. ఇప్పుడు అందరూ శిలాశాసనంలో.', 'ನೆಟ್‌ಫ್ಲಿಕ್ಸ್ ಬಂತು. ಗೋಲ್ಡ್ ವಿನ್ನರ್ ಕೂಡ. ಈಗ ಎಲ್ಲರೂ ಶಿಲಾಶಾಸನದಲ್ಲಿ.', 'നെറ്റ്ഫ്ലിക്സ് വന്നു. ഗോൾഡ് വിന്നറും വന്നു. ഇപ്പോൾ എല്ലാവരും ശിലാലിഖിതത്തിൽ.'],
+  h6a: ['ஏழு வெற்றிகள்.', 'ఏడు విజయాలు.', 'ಏಳು ಗೆಲುವುಗಳು.', 'ഏഴ് വിജയങ്ങൾ.'],
+  h6b: ['ஏழு தங்கக் கலசங்கள்.', 'ఏడు బంగారు కలశాలు.', 'ಏಳು ಚಿನ್ನದ ಕಲಶಗಳು.', 'ഏഴ് സ്വർണ്ണ കലശങ്ങൾ.'],
+  p6: ['எல்லா கோபுரத்து உச்சியிலயும் ஒற்றைப்படையில கலசம் இருக்கும். எங்ககிட்ட ஏழு பெருசு இருந்துச்சு.', 'ప్రతి గోపురం పైన బేసి సంఖ్యలో కలశాలు ఉంటాయి. మా దగ్గర ఏడు పెద్దవి ఉన్నాయి.', 'ಪ್ರತಿ ಗೋಪುರದ ಮೇಲೆ ಬೆಸ ಸಂಖ್ಯೆಯ ಕಲಶಗಳಿರುತ್ತವೆ. ನಮ್ಮ ಬಳಿ ಏಳು ದೊಡ್ಡವು ಇದ್ದವು.', 'എല്ലാ ഗോപുരത്തിനും മുകളിൽ ഒറ്റസംഖ്യയിൽ കലശങ്ങളുണ്ടാകും. ഞങ്ങളുടെ കയ്യിൽ ഏഴ് വലിയവ ഉണ്ടായിരുന്നു.'],
+  q6: [`மொத்தம் ${AWARDS_TOTAL}+ விருதுகள். எங்களைத் தெரிஞ்ச மத்தவங்க: ${shows}.`, `మొత్తం ${AWARDS_TOTAL}+ అవార్డులు. మమ్మల్ని ఎరిగిన మిగతావాళ్ళు: ${shows}.`, `ಒಟ್ಟು ${AWARDS_TOTAL}+ ಪ್ರಶಸ್ತಿಗಳು. ನಮ್ಮನ್ನು ಬಲ್ಲ ಇತರರು: ${shows}.`, `ആകെ ${AWARDS_TOTAL}+ അവാർഡുകൾ. ഞങ്ങളെ അറിയുന്ന മറ്റുള്ളവർ: ${shows}.`],
+  h7a: ['இதுக்கு மேல', 'ఇంతకు మించి', 'ಇದಕ್ಕಿಂತ ಮುಂದೆ', 'ഇതിനപ്പുറം'],
+  h7b: ['தெற்கு இல்ல.', 'దక్షిణం లేదు.', 'ದಕ್ಷಿಣ ಇಲ್ಲ.', 'തെക്കില്ല.'],
+  h7c: ['இப்போ, மேலே.', 'ఇప్పుడు, పైకి.', 'ಈಗ, ಮೇಲಕ್ಕೆ.', 'ഇനി, മുകളിലേക്ക്.'],
 };
-/* each stop, written the way that city writes it */
-export const CITY = [['hi', 'दिल्ली'], ['hi', 'मुंबई'], ['te', 'హైదరాబాద్'], ['ta', 'சென்னை'], ['kn', 'ಬೆಂಗಳೂರು'], ['ml', 'കൊച്ചി'], ['ta', 'மதுரை'], ['ta', 'கன்னியாகுமரி']];
+const TOWNS = [['டெல்லி', 'மும்பை', 'ஹைதராபாத்', 'சென்னை', 'பெங்களூரு', 'கொச்சி', 'மதுரை', 'கன்னியாகுமரி'], ['ఢిల్లీ', 'ముంబై', 'హైదరాబాద్', 'చెన్నై', 'బెంగళూరు', 'కొచ్చి', 'మధురై', 'కన్యాకుమారి'], ['ದೆಹಲಿ', 'ಮುಂಬೈ', 'ಹೈದರಾಬಾದ್', 'ಚೆನ್ನೈ', 'ಬೆಂಗಳೂರು', 'ಕೊಚ್ಚಿ', 'ಮಧುರೈ', 'ಕನ್ಯಾಕುಮಾರಿ'], ['ഡൽഹി', 'മുംബൈ', 'ഹൈദരാബാദ്', 'ചെന്നൈ', 'ബെംഗളൂരു', 'കൊച്ചി', 'മധുര', 'കന്യാകുമാരി']];
+export const town = (k, i, en) => k < 0 ? en : TOWNS[k][i];
 
 const all = [];
 class Word {
   constructor(el) {
-    this.el = el; this.en = el.textContent; this.list = SAY[el.dataset.say]; const real = document.createElement('span'); real.className = 'sr'; real.textContent = this.en; /* screen readers get plain English */
-    this.w = document.createElement('span'); this.w.className = 'w'; this.w.setAttribute('aria-hidden', 'true'); this.w.textContent = this.en; this.w.lang = 'en'; el.replaceChildren(real, this.w); this.k = -1;
+    this.el = el; this.en = el.textContent; this.list = SAY[el.dataset.say]; this.home = el.closest('section'); this.k = -1;
+    const real = document.createElement('span'); real.className = 'sr'; real.textContent = this.en; /* screen readers get steady English */
+    const w = this.w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); w.textContent = this.en; el.replaceChildren(real, w);
   }
-  show(k, flip) {
-    if (k === this.k) return; this.k = k; const { el, w } = this, from = el.offsetWidth; const put = () => { w.textContent = k < 0 ? this.en : this.list[k]; w.lang = k < 0 ? 'en' : LANGS[k]; w.style.fontSize = ''; el.style.width = ''; const room = innerWidth - el.getBoundingClientRect().left - 14; if (el.offsetWidth > room) w.style.fontSize = `${.8 * room / el.offsetWidth}em`; return el.offsetWidth; };
-    if (!flip || !from) { put(); return; }
-    w.animate([{ transform: 'none' }, { transform: 'rotateX(90deg)' }], { duration: 90, easing: 'ease-in' }).onfinish = () => { const to = put(); el.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 190, easing: 'cubic-bezier(.3,1.4,.5,1)' }); w.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.3,1.6,.5,1)' }); };
-  }
+  show(k) { if (k === this.k) return; this.k = k; this.w.textContent = k < 0 ? this.en : this.list[k]; if (k < 0) this.w.removeAttribute('lang'); else this.w.lang = LANGS[k]; this.w.style.fontSize = this.fit?.[k + 1] || ''; }
 }
-/* English holds longest, then a quick run through the five */
-export const beat = (t) => { const c = t % 8.6; return c < 3.2 ? -1 : Math.min(4, Math.floor((c - 3.2) / 1.08)); };
 export const start = () => { for (const el of document.querySelectorAll('[data-say]')) all.push(new Word(el)); };
-export const speak = (k, section, flip = true) => { for (const a of all) { const home = a.el.closest('section'); if (!home || home === section) a.show(k, flip); else if (a.k >= 0) a.show(-1, false); } };
+/** give every line room for its longest language, so nothing on the page moves when the words change. Call when the window or the fonts change. */
+export function room() {
+  const was = all.map((a) => a.k); for (const a of all) { a.el.style.minWidth = a.el.style.minHeight = ''; a.fit = ['', '', '', '', '']; a.W = a.H = 0; }
+  for (let k = -1; k < LANGS.length; k++) { for (const a of all) a.show(k); const R = all.map((a) => { const e = a.el.getBoundingClientRect(), w = a.w.getBoundingClientRect(), line = !!a.el.closest('h1,h2'), space = line ? a.el.closest('.say').getBoundingClientRect().right - e.left - (innerWidth / innerHeight < .9 ? 26 : 2) : 1e9; return line && w.width > space ? [space, e.height, space / w.width] : [line ? w.width : e.width, e.height, 1]; });
+    all.forEach((a, i) => { const [w, h, z] = R[i]; if (z < 1) a.fit[k + 1] = `calc(var(--z,1em)*${z.toFixed(3)})`; a.W = Math.max(a.W, w); a.H = Math.max(a.H, h); }); }
+  all.forEach((a, i) => { a.el.style.minWidth = `${Math.ceil(a.W)}px`; a.el.style.minHeight = `${Math.ceil(a.H)}px`; a.k = -2; a.show(was[i]); });
+}
+/** English holds longest, then each language long enough to read a headline */
+const HOLD = 4.6, EACH = 2.1; export const beat = (t) => { const c = t % (HOLD + EACH * LANGS.length); return c < HOLD ? -1 : Math.min(LANGS.length - 1, Math.floor((c - HOLD) / EACH)); };
+/** only the section on screen changes; the others wait in English */
+export const speak = (k, section) => { for (const a of all) a.show(!a.home || a.home === section ? k : -1); };

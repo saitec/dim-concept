@@ -1,5 +1,5 @@
 """Cuts open-licence fonts with "scissors": curves become a few straight snips, corners get a small round, nothing sits quite level.
-Same cut on every script, so English, Tamil, Telugu, Hindi, Malayalam and Kannada read as one typeface.
+Same cut on every script, so English, Tamil, Telugu, Kannada and Malayalam read as one typeface.
 usage: python cut-fonts.py <folder with the source .woff2 files> <out folder>      needs fonttools + brotli"""
 import math, random, sys
 from fontTools.ttLib import TTFont
@@ -74,4 +74,4 @@ def cut(src, out, family, e, wob, r, caps=False, lean=0., widen=1.):
 if __name__ == '__main__':
     A, B = sys.argv[1:3]
     cut(f'{A}/latin.woff2', f'{B}/cut-latin.woff2', 'South Cut Latin', .030, .008, .020, True, .035)
-    for s in ('tamil', 'telugu', 'kannada', 'malayalam', 'devanagari'): cut(f'{A}/{s}.woff2', f'{B}/cut-{s}.woff2', f'South Cut {s.title()}', .017, .0045, .010)
+    for s in ('tamil', 'telugu', 'kannada', 'malayalam'): cut(f'{A}/{s}.woff2', f'{B}/cut-{s}.woff2', f'South Cut {s.title()}', .017, .0045, .010)
