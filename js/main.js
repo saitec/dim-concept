@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import * as D from './data.js';
 import { World } from './world.js';
 import { Sound } from './audio.js';
+import { TIERS } from './render.js';
 
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lite = matchMedia('(pointer:coarse)').matches || innerWidth < 760, body = document.body, secs = $$('section[data-at]'), sound = new Sound();
@@ -38,16 +39,19 @@ async function start() {
   const bar = (k) => { $('#loader b').style.transform = `scaleX(${k})`; return new Promise((r) => setTimeout(r)); };
   try { world = new World($('#world'), D, { lite, calm }); world.f.r.debug.onShaderError = (gl, p, a, b) => { const log = [a, b].map((x) => gl.getShaderInfoLog(x)).join('\n'); console.error(log); throw new Error('shader'); }; await world.load(bar); } catch (e) { return plain(e); }
   const fit = () => { world.size(innerWidth, innerHeight); measure(); }; fit(); addEventListener('resize', fit); wire(); world.intro = calm || s > .3 ? 1 : 0; world.jump = true;
-  let last = performance.now(), slow = 0, fast = 0, n = 0, t = 0, dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.5); world.f.scale = dpr; fit();
+  let last = performance.now(), slow = 0, fast = 0, n = 0, t = 0, dpr = 1; const f = world.f, set = (name) => { f.tier(name); f.scale = dpr = Math.min(devicePixelRatio || 1, f.t.px); fit(); }, ask = new URLSearchParams(location.search);
   const draw = (dt) => { t += dt; world.intro = Math.min(1, world.intro + dt / 2.6); world.frame(dt, t, { s, look }); };
-  world.frame(.016, 0, { s }); body.classList.remove('loading'); $('#loader').classList.add('off'); words(Math.round(s));
+  world.frame(.016, 0, { s });
+  // how strong is this machine? Draw a few frames and time them, then pick a quality
+  if (TIERS[ask.get('tier')]) set(ask.get('tier')); else { const one = new Uint8Array(4), sync = () => f.r.getContext().readPixels(0, 0, 1, 1, 6408, 5121, one); set(lite ? 'medium' : 'high'); world.frame(.016, 0, { s }); sync(); const t0 = performance.now(); let k = 0; while (k < 5 && performance.now() - t0 < 400) { world.frame(.016, 0, { s }); sync(); k++; } const ms = (performance.now() - t0) / k; if (lite) ms > 24 && set('low'); else set(ms < 7 ? 'ultra' : ms < 15 ? 'high' : ms < 30 ? 'medium' : 'low'); }
+  world.jump = true; if (ask.has('debug')) import('./debug.js').then((m) => m.panel(world, set)); body.classList.remove('loading'); $('#loader').classList.add('off'); words(Math.round(s));
   document.fonts.ready.then(measure);
   // tests take the wheel with dim.at(stop): settle, let the anti-aliasing converge, stop the clock
-  window.dim = { world, D, stops, go, async at(v, settle = 6) { dim.hold = true; s = v; lenis?.stop(); document.documentElement.classList.remove('lenis', 'lenis-stopped'); const A = stops(), i = Math.min(6, Math.floor(v)); scrollTo(0, A[i] + (A[i + 1] - A[i]) * (v - i)); body.classList.toggle('moved', v > .1); words(Math.round(v)); world.intro = 1; world.jump = true; for (let i = 0; i < 24; i++) { const f = world.f.frame; if (i < 23 - settle) world.f.frame = () => {}; world.frame(i < 14 ? .4 : 1 / 60, 3, { s, look }); world.f.frame = f; if (i > 22 - settle) await new Promise((r) => setTimeout(r)); } hud(s, world.v[0]); } };
+  window.dim = { world, D, get last() { return s; }, stops, go, async at(v, settle = 6) { dim.hold = true; s = v; lenis?.stop(); document.documentElement.classList.remove('lenis', 'lenis-stopped'); const A = stops(), i = Math.min(6, Math.floor(v)); scrollTo(0, A[i] + (A[i + 1] - A[i]) * (v - i)); body.classList.toggle('moved', v > .1); words(Math.round(v)); world.intro = 1; world.jump = true; for (let i = 0; i < 24; i++) { const f = world.f.frame; if (i < 23 - settle) world.f.frame = () => {}; world.frame(i < 14 ? .4 : 1 / 60, 3, { s, look }); world.f.frame = f; if (i > 22 - settle) await new Promise((r) => setTimeout(r)); } hud(s, world.v[0]); } };
   function tick(now) {
-    requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last, dt = Math.min(.05, raw / 1000); last = now; lenis?.raf(now); const was = s; s = read(); words(clamp(Math.round(s), 0, 7)); body.classList.toggle('moved', scrollY > 60); draw(dt); hud(s, world.v[0]); sound.update(1, Math.abs(s - was) * 14, look ? 1 : 0);
+    requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last; f.ms = f.ms ? f.ms * .95 + raw * .05 : raw; const dt = Math.min(.05, raw / 1000); last = now; lenis?.raf(now); const was = s; s = read(); words(clamp(Math.round(s), 0, 7)); body.classList.toggle('moved', scrollY > 60); draw(dt); hud(s, world.v[0]); sound.update(1, Math.abs(s - was) * 14, look ? 1 : 0);
     // keep it smooth: trade pixels for frames, and give them back only when there is room
-    if (raw < 250 && ++n > 40) { slow = raw > 21 ? slow + 1 : Math.max(0, slow - .5); fast = raw < 14 ? fast + 1 : 0; const f = world.f; if (slow > 24 && f.scale > .55) { f.scale *= .84; fit(); slow = 0; } else if (fast > 420 && f.scale < dpr * .98) { f.scale = Math.min(dpr, f.scale * 1.1); fit(); fast = -600; } }
+    if (raw < 250 && ++n > 40) { slow = raw > 21 ? slow + 1 : Math.max(0, slow - .5); fast = raw < 14 ? fast + 1 : 0; if (slow > 24 && f.scale > .55) { f.scale *= .84; fit(); slow = 0; } else if (fast > 420 && f.scale < dpr * .98) { f.scale = Math.min(dpr, f.scale * 1.1); fit(); fast = -600; } }
   }
   requestAnimationFrame(tick);
 }
