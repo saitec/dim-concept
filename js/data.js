@@ -7,6 +7,14 @@ export const SERVICES = [
   ['Development', 'Websites, apps, landing pages'],
 ];
 
+// Hello, four ways: word, typeface, board, paint
+export const HELLOS = [
+  ['வணக்கம்', 'Tamil', '#d92b26', '#ffc71c'],
+  ['నమస్కారం', 'Telugu', '#ffc71c', '#7a1240'],
+  ['ನಮಸ್ಕಾರ', 'Kannada', '#1f4fc4', '#ffffff'],
+  ['നമസ്കാരം', 'Malayalam', '#14806f', '#fff1c9'],
+];
+
 // Case-study films on the DigitallyInspiredTV YouTube channel. Each still (assets/films) is a real
 // frame from the film itself (YouTube's own mid-film frame), not the thumbnail with its text.
 export const FILMS = [
@@ -51,3 +59,6 @@ export const CLIENTS = [
 ];
 
 export const FOUNDED = new Date('2012-05-08T00:00:00+05:30');
+
+// Where each stop stands. Real latitudes, so the number only ever goes down.
+export const PLACES = [['Delhi', 28.61], ['Mumbai', 19.08], ['Hyderabad', 17.39], ['Chennai', 13.08], ['Bengaluru', 12.97], ['Kochi', 9.93], ['Madurai', 9.92], ['Kanyakumari', 8.08]];

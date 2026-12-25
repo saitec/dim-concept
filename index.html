@@ -3,126 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DIM concept redesign</title>
-<meta name="claude:search" content="An unofficial concept redesign of the Digitally Inspired Media agency website, a ShopOS studio. Scroll sails a small boat, with the brand crystal for a lantern, across a dark 3D lake: a temple tank, a giant filter-coffee tumbler, a lotus, horn-flowers, films, gold laurel arches and 54 sky lanterns wake as it passes, until dawn. Films and brands in liquid-glass carousels, and a dream mode.">
+<title>Go down south. Digitally Inspired Media (concept)</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A 150+ award-winning digital agency from Chennai, Bengaluru and Kochi, and a ShopOS studio. Strategy, digital marketing, branding, film and development.">
-<meta name="theme-color" content="#0b0726">
+<meta name="description" content="Digitally Inspired Media takes brands down south and sends their numbers north. Chennai, Bengaluru, Kochi.">
+<meta name="theme-color" content="#3f86d8">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/GLF-Amara-VF.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">
-{ "imports": { "three": "./vendor/three.min.js", "lenis": "./vendor/lenis.min.js", "gsap": "./vendor/gsap.min.js" } }
-</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.min.js", "lenis": "./vendor/lenis.min.js" } }</script>
 </head>
-<body class="is-loading">
+<body class="loading">
+<div id="loader"><p>Going south</p><i><b></b></i></div>
+<canvas id="world" aria-hidden="true"></canvas>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-</svg>
-
-<div class="loader" id="loader">
-  <svg class="loader__mark" viewBox="0 0 40 48" aria-hidden="true"><use href="assets/mark.svg#crystal"/></svg>
-  <p class="loader__tag">Unofficial concept redesign</p>
-  <p class="loader__pct" aria-hidden="true"><span id="loaderPct">000</span></p>
-  <p class="sr-only" role="status" id="loaderStatus">Loading</p>
-  <div class="loader__enter"><button class="pill" id="enter">Enter</button></div>
-  <i class="loader__bar"><i id="loaderFill"></i></i>
-</div>
-
-<canvas class="world" id="world" aria-hidden="true"></canvas>
-<div class="world-fallback" aria-hidden="true"></div>
-
-<header class="header" id="header">
-  <a href="#top" class="wordmark" aria-label="Digitally Inspired Media, home">
-    <svg viewBox="0 0 40 48" aria-hidden="true"><use href="assets/mark.svg#crystal"/></svg>digitally <em>inspired</em>
-  </a>
-  <nav class="nav" id="nav" aria-label="Sections">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#awards">Awards</a><a href="#studio">ShopOS</a><a href="#contact">Contact</a>
-  </nav>
-  <button class="dream-btn" id="dreamBtn" aria-pressed="false" title="Dream mode"><svg aria-hidden="true"><use href="#moon"/></svg><span>Dream</span></button>
-  <button class="sound" id="soundToggle" aria-pressed="false" aria-label="Sound"><i></i><i></i><i></i><i></i></button>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+<header>
+  <a href="#top" class="mark"><svg viewBox="0 0 40 48" aria-hidden="true"><use href="assets/mark.svg#crystal"/></svg><span data-say="name">digitally inspired</span></a>
+  <nav><button id="look" type="button">Just look</button><button id="sound" type="button" aria-pressed="false">Sound</button><a class="btn" href="#contact">Take us south</a></nav>
 </header>
 
 <main id="top">
-  <section class="story" id="story">
-    <div class="story__sticky">
-      <article class="chapter"><p class="chapter__note">150+ awards · Chennai · Bengaluru · Kochi</p><h1>We craft inspiring stories for the digital age</h1></article>
-      <article class="chapter"><h2>We understand where you stand</h2></article>
-      <article class="chapter"><h2>One part tenacity, one part coffee</h2></article>
-      <article class="chapter"><h2>Every detail, with importance</h2></article>
-      <article class="chapter"><h2>Let’s make a whole lot of noise</h2></article>
-      <p class="story__scroll" aria-hidden="true">Scroll</p>
-    </div>
-  </section>
+  <section data-at="0"><div class="say">
+    <h1><span class="b red" data-say="south">Go down south.</span> <span class="b yellow">Send your</span> <span class="b yellow">numbers north.</span></h1>
+    <p class="b cream">Digitally Inspired Media. The people you call before you land in Chennai.</p>
+  </div><p class="hint" aria-hidden="true">South's this way</p></section>
 
-  <div class="page">
-    <section class="what" id="about">
-      <p class="what__para">A 360-degree approach to your brand, from strategy and social to film, design and code. We understand where you stand, then we tailor the rest.</p>
-      <ol class="services" id="services"></ol>
-      <p class="what__clock">In existence for <span id="clock"></span> <small>(India time)</small></p>
-    </section>
+  <section data-at="1" id="map"><div class="say">
+    <h2><span class="b blue">Your map has</span> <span class="b red">a bottom half.</span></h2>
+    <p class="b cream">So many brands stop at Mumbai. The map doesn't.</p>
+  </div></section>
 
-    <section class="work" id="work">
-      <h2 class="big">Some of our <em>stories</em></h2>
-      <div class="carousel" id="films"></div>
-      <p class="carousel__hint">Drag, or use the arrow keys. Click the middle film to bring it forward.</p>
-    </section>
+  <section data-at="2" id="language"><div class="say">
+    <h2><span class="b yellow" data-say="hello">"Hello"</span> <span class="b pink">won't do.</span></h2>
+    <p class="b cream">Four languages down here. Dub your Hindi ad and they'll know by the second word.</p>
+  </div></section>
 
-    <section class="awards" id="awards">
-      <h2 class="big"><b id="awardCount">0</b>+ awards, <em>and counting</em></h2>
-      <ul class="laurels" id="laurels"></ul>
-      <p class="shows" id="shows"></p>
-    </section>
+  <section data-at="3" id="services"><div class="say">
+    <h2><span class="b teal">What are we</span> <span class="b red">building?</span></h2>
+    <ul class="b cream list" id="svc"></ul>
+  </div></section>
 
-    <section class="studio" id="studio">
-      <iframe class="studio__presence" id="presence" title="The ShopOS mark, glowing" tabindex="-1" aria-hidden="true" inert loading="lazy"></iframe>
-      <img class="studio__logo" src="shopos/wordmark.svg" alt="ShopOS" width="1116" height="261">
-      <div class="studio__copy">
-        <h2 class="big">Digitally Inspired is a ShopOS studio.</h2>
-        <p class="studio__line" id="shoposLine"></p>
-        <p class="studio__sisters" id="shoposSisters"></p>
-        <a class="pill pill--white" id="shoposLink" target="_blank" rel="noopener">Meet ShopOS <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </section>
+  <section data-at="4" id="work"><div class="say">
+    <h2><span class="b pink">Made in the language</span> <span class="b blue">of the land.</span></h2>
+    <ul class="b cream list films" id="films"></ul>
+  </div></section>
 
-    <section class="clients" id="clients">
-      <h2 class="big">We work with the biggest brands <em>in the world</em></h2>
-      <div class="carousel" id="brands"></div>
-      <p class="brands__note"><span id="brandCount">54</span> brands. Each picture is an illustration made for this concept, not a client campaign.</p>
-    </section>
+  <section data-at="5" id="brands"><div class="say">
+    <h2><span class="b yellow" data-say="brands">54 brands</span> <span class="b red">came along.</span></h2>
+    <details class="b cream"><summary>Netflix did. So did Gold Winner. See everyone</summary><p id="names"></p></details>
+  </div></section>
 
-    <footer class="footer" id="contact">
-      <h2 class="big">Let’s push boundaries <em>together</em></h2>
-      <a class="pill" href="mailto:getinspired@digitallyinspiredmedia.com?subject=Let%E2%80%99s%20create%20stuff">Start a project</a>
-      <div class="footer__grid">
-        <div><h3>Write</h3>
-          <button class="copy" data-copy="getinspired@digitallyinspiredmedia.com">getinspired@digitallyinspiredmedia.com</button>
-          <button class="copy" data-copy="careers@digitallyinspiredmedia.com">careers@digitallyinspiredmedia.com</button></div>
-        <div><h3>Call</h3><a href="tel:+919840811180">+91 98408 11180</a><a href="tel:+919677037070">+91 96770 37070</a></div>
-        <div><h3>Visit</h3><p>New No. 7, Dhanammal Street,<br>Chetpet, Chennai 600031</p></div>
-        <div><h3>Follow</h3>
-          <a href="https://www.instagram.com/digitallyinspiredmedia_/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.linkedin.com/company/digitally-inspired-media" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.youtube.com/user/DigitallyInspiredTV" target="_blank" rel="noopener">YouTube</a></div>
-      </div>
-      <p class="footer__bar">Unofficial concept redesign. Content from digitallyinspiredmedia.com. Film stills are frames from the films. Brand tiles are illustrations made for this concept. Carousel after “Liquid Glass Carousel” on 21st.dev. ShopOS presence shader from the ShopOS design system. Sounds: Wyzowl SFX kit (CC0) and Oculus Audio Pack (CC BY 4.0).</p>
-    </footer>
-  </div>
+  <section data-at="6" id="awards"><div class="say">
+    <h2><span class="b red" data-say="wins">Seven wins.</span> <span class="b gold">Seven pots of gold.</span></h2>
+    <div class="b cream"><p>Every gopuram wears an odd number of kalasams on top. We had seven big ones to put somewhere.</p><ul class="list" id="wins"></ul><p id="shows"></p></div>
+  </div></section>
 
-  <section class="reveal" id="reveal">
-    <a href="#top" class="pill">Inspire me again</a>
-  </section>
+  <section data-at="7" id="contact"><div class="say">
+    <h2><span class="b blue">That's as far</span> <span class="b blue">south as it goes.</span> <span class="b yellow" data-say="up">Now, up.</span></h2>
+    <div class="b cream"><p><a class="btn big" href="mailto:getinspired@digitallyinspiredmedia.com?subject=Take%20us%20south">Take us south</a></p>
+      <p><a href="mailto:getinspired@digitallyinspiredmedia.com">getinspired@digitallyinspiredmedia.com</a><br><a href="tel:+919840811180">+91 98408 11180</a> <a href="tel:+919677037070">+91 96770 37070</a><br>New No. 7, Dhanammal Street, Chetpet, Chennai 600031</p>
+      <p><a href="https://www.instagram.com/digitallyinspiredmedia_/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/digitally-inspired-media" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.youtube.com/user/DigitallyInspiredTV" target="_blank" rel="noopener">YouTube</a></p>
+      <a class="studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="A ShopOS studio">A <img src="assets/shopos.svg" alt="ShopOS" width="70" height="17"> studio</a>
+      <p class="tiny">Sounds: Wyzowl (CC0) and Oculus Audio Pack (CC BY 4.0).</p></div>
+  </div></section>
 </main>
 
-<div class="dream" id="dream" aria-hidden="true">
-  <p class="dream__caption">Dream mode. Drift with the camera.</p>
-  <button class="pill pill--glass" id="wake">Wake up</button>
-</div>
-
+<div id="hud" aria-hidden="true"><p><i>&darr;</i><span><b id="lat">28.61° N</b><small id="place">Delhi</small></span></p><p class="n"><i>&uarr;</i><span><b id="count">0</b><small>bricks up</small></span></p></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
