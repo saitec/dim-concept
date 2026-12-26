@@ -22,7 +22,7 @@ def piece(k,H,foot=None,grow=.35,wipe=(),**o):
 B=dict(  # name: height, straight cut at the foot, inks
  delhi=(1300,.915,dict(ink=(66,28,58),tint=(84,112,238),sat=1.3,light=1.75,lines=.55,hatch=.8)),
  mumbai=(1400,.925,dict(ink=(78,46,18),tint=(84,178,244),sat=1.5,light=1.35)),
- hyderabad=(1400,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4)),
+ hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9)),
  hampi=(1200,.94,dict(ink=(66,42,20),tint=(70,150,250),sat=1.3,light=1.35)),
  thanjavur=(1500,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.4,light=2.5,lines=.6)),
  boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7)),
@@ -31,7 +31,7 @@ for k,(H,f,o) in B.items():
     if not need(k): continue
     if k=='auto':
         c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
-    c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(c,**o),m))
+    c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
 if need('statue'):
     c=cv2.imread('com/full/kan15.jpg'); H,W=c.shape[:2]; c=c[int(.18*H):int(.402*H),int(.38*W):int(.86*W)]; g=cv2.GaussianBlur(cv2.cvtColor(c,cv2.COLOR_BGR2GRAY),(0,0),1.5); m=(g<62).astype('u1'); n,l,st,_=cv2.connectedComponentsWithStats(m); i=1+st[1:,4].argmax(); m=(l==i).astype('f4'); c=cv2.resize(c,None,fx=1.25,fy=1.25); m=np.clip((cv2.GaussianBlur(cv2.resize(m,c.shape[1::-1]),(0,0),2)-.4)*5,0,1); h,w=m.shape
     k=m.astype('f4'); k=k/k.max(); vol=sum(cv2.GaussianBlur(k,(0,0),q)*g for q,g in ((3,.2),(9,.35),(26,.45))); lit=-cv2.Sobel(vol,cv2.CV_32F,1,0,ksize=3); lit=lit/(np.percentile(np.abs(lit[k>.5]),97)+1e-6); rock=cv2.GaussianBlur(np.random.default_rng(4).random(k.shape).astype('f4'),(0,0),5); rock=(rock-rock.mean())/rock.std()*.05; tone=(.3-.62*lit+rock).clip(0,1); yy,xx=np.mgrid[0:h,0:w].astype('f4'); line=np.abs(((yy+8*vol*6+3*np.sin(xx/60))/7)%1-.5)*2; on=(line<1.05-tone*1.05)[...,None]; ink=np.where(on,np.array((58,18,44)),np.array((70,104,214))+np.array((60,90,40))*(tone[...,None]-.4).clip(0,1)).clip(0,255).astype(c.dtype); save('statue',rim(ink,m,r=4))

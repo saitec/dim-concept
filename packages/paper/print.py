@@ -4,12 +4,12 @@ def grain(h,w,s):  # soft blotches, like watercolour on rag paper
     n=rng.random((max(2,h//s),max(2,w//s))).astype('f4'); return cv2.resize(n,(w,h),interpolation=cv2.INTER_CUBIC)
 def xdog(g,s=1.0,k=1.6,p=18,e=.62,phi=9):
     a=cv2.GaussianBlur(g,(0,0),s); b=cv2.GaussianBlur(g,(0,0),s*k); d=(1+p)*a-p*b; return np.where(d>e,1,1+np.tanh(phi*(d-e)))
-def engrave(im,ink=(74,46,22),paper=(214,236,246),gap=7.,sat=1.5,light=1.,tint=None,hatch=1.,lines=1.):
+def engrave(im,ink=(74,46,22),paper=(214,236,246),gap=7.,sat=1.5,light=1.,tint=None,hatch=1.,lines=1.,span=None):
     """a photo as a hand-coloured engraving. im BGR u8 -> BGR u8"""
     H,W=im.shape[:2]; x=im
     for _ in range(3): x=cv2.bilateralFilter(x,9,28,7)
     lab=cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype('f4'); L=lab[...,0]/255
-    lo,hi=np.percentile(L,2),np.percentile(L,98); L=np.clip((L-lo)/(hi-lo+1e-5),0,1)**(.8/light)
+    lo,hi=span or (np.percentile(L,2),np.percentile(L,98)); L=np.clip((L-lo)/(hi-lo+1e-5),0,1)**(.8/light)
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype('f4')/255; g=np.clip((g-lo)/(hi-lo+1e-5),0,1)**(.8/light)
     e=xdog(cv2.createCLAHE(2.2,(8,8)).apply((g*255).astype('u1')).astype('f4')/255)
     # the wash: few flat tones, strong colour, cream lights
