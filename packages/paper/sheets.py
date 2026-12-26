@@ -27,10 +27,6 @@ def one(m):
 def piece(k,H,foot=None,grow=.35,wipe=(),**o):
     c=cv2.imread(f'cut/{k}-c.png'); m=cv2.imread(f'cut/{k}-m.png',0); 
     if k=='mumbai': c[600:650,1911:1921]=c[600:650,1925:1935] # the plaque says George V: the joint in the stone beside it printed as an I
-    if k=='auto': # somebody in a white shirt leans in behind the driver, and the two printed as one blot: only shade there now, and more light on the man himself
-        h,w=c.shape[:2]; P=lambda q:np.int32([(345+x/2.521,47+y/2.521) for x,y in q]); back=np.zeros((h,w),'u1'); cv2.fillPoly(back,[P([(388,98),(500,98),(520,190),(532,330),(534,520),(484,508),(404,482),(396,446),(452,452),(474,424),(462,396),(424,352),(376,296),(344,226),(336,216),(376,176),(392,140)])],255)
-        man=np.zeros((h,w),'u1'); cv2.fillPoly(man,[P([(225,150),(262,100),(390,98),(392,140),(376,176),(340,220),(376,296),(424,352),(478,410),(474,444),(396,452),(420,482),(540,530),(566,620),(560,830),(440,830),(430,590),(150,600),(116,400),(150,220)])],255); a=cv2.GaussianBlur(man,(0,0),1.2)[...,None]/255.
-        c=(c*(1-a)+a*255*np.power(c/255.,.52)*(.93,1.0,1.02)).clip(0,255); b_=cv2.GaussianBlur(back,(0,0),.8)[...,None]/255.; c=(c*(1-b_)+b_*np.array((44,34,26))).astype('u1')
     if foot: m[int(foot*m.shape[0]):]=0
     for a,b,c1,d in wipe: h,w=m.shape; m[int(b*h):int(d*h),int(a*w):int(c1*w)]=0
     y,x=np.where(m>90); b=6; s=slice(max(0,y.min()-b),y.max()+b),slice(max(0,x.min()-b),x.max()+b); c,m=c[s],m[s]; f=H/c.shape[0]; it=cv2.INTER_AREA if f<1 else cv2.INTER_CUBIC; c=cv2.resize(c,None,fx=f,fy=f,interpolation=it)
@@ -42,15 +38,12 @@ B=dict(  # name: height, straight cut at the foot, inks
  hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9,burin=.34)),
  hampi=(1200,.94,dict(ink=(66,42,40),tint=(70,150,250),sat=1.4,light=2.2,lines=.72,hatch=.85,burin=.3)),
  thanjavur=(1900,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.5,light=2.75,lines=.6,hatch=.82,burin=.3)),
- boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7)),
- auto=(760,None,dict(ink=(40,40,20),sat=1.6,light=1.9,gap=6)))
+ boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7))) # the rickshaw is built in auto.py, the pillar in pillar.py
 for k,(H,f,o) in B.items():
     if not need(k): continue
     if k=='thanjavur': # drawn again over the photograph: see tower.py
         import tower,wear; m0=cv2.imread('cut/thanjavur-m.png',0); m0[int(f*m0.shape[0]):]=0; y,x=np.where(m0>90); at=(max(0,x.min()-6),max(0,y.min()-6)); fz=H/(y.max()+6-at[1]); c,m,o=piece(k,H,f,**o); save(k,wear.wear(rim(tower.draw(engrave(c,**o),m,at,fz),m,r=5),**wear.SET[k]),q=74); continue
-    if k=='auto':
-        c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
-    c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
+    c,m,o=piece(k,H,f,**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
 # you walk right through two of the gates, so the stone round the gate has a second plate, cut three times finer. Prints where it sits on its sheet
 for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.9,dict(gap=13,burin=.26)),('delhi',(.26,.38,.74,1),1.7,dict(gap=11,lines=.8,hatch=.9))):
     if not need(k+'-near'): continue
