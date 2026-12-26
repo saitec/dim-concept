@@ -32,6 +32,14 @@ for k,(H,f,o) in B.items():
     if k=='auto':
         c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
     c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
+# you walk right through two of the gates, so the stone round the gate has a second plate, cut three times finer. Prints where it sits on its sheet
+for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.1,dict(gap=11,burin=.26)),('delhi',(.26,.38,.74,1),1.7,dict(gap=11,lines=.8,hatch=.9))):
+    if not need(k+'-near'): continue
+    H,f,o=B[k]; c,m,o=piece(k,H,f,**o); r=6 if H>2000 else 4; a=rim(c,m,r=r)[...,3]; y,x=np.where(a>8); W_,H_=x.max()+1-x.min()+42,y.max()+1-y.min()+42; X,Y=x.min()-18-r*3,y.min()-18-r*3 # the sheet's own corner, in pixels of c
+    q=[int(v) for v in (X+x0*W_,Y+y0*H_,X+x1*W_,min(c.shape[0],Y+y1*H_))]; c,m=c[q[1]:q[3],q[0]:q[2]],m[q[1]:q[3],q[0]:q[2]]; c=cv2.resize(c,None,fx=z,fy=z,interpolation=cv2.INTER_CUBIC); m=cv2.GaussianBlur(cv2.resize(m,c.shape[1::-1],interpolation=cv2.INTER_CUBIC),(0,0),z*1.6); m=np.clip((m-.5)*3+.5,0,1)
+    for _ in range(4): c=cv2.bilateralFilter(c,11,26,7)
+    e=rim(engrave(c,**(o|ov)),m,r=int(r*z)); p=int(r*z)*3; e=e[p:-p,p:-p]; h,w=e.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4'); e[...,3]=(e[...,3]*np.clip(np.minimum(np.minimum(xx,w-1-xx),yy)/90,0,1)).astype('u1')
+    cv2.imwrite(f'out/{k}-near.webp',e,[64,34]); print(k+'-near',e.shape,os.path.getsize(f'out/{k}-near.webp')//1024,'KB  near:',[round(v,4) for v in ((q[0]-X)/W_,1-(q[3]-Y)/H_,(q[2]-X)/W_,1-(q[1]-Y)/H_)])
 if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
     yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')

@@ -4,7 +4,7 @@ const NONE = [0, 0, 1, 1], out = (x) => 1 - Math.pow(1 - clamp(x), 3);
 
 /** the numbers for this screen: a sheet may ask for something else on a tall one */
 const fit = (s, tall) => tall && s.tall ? (s.fit ||= { ...s, ...s.tall }) : s;
-export const names = (p) => [...(p.sheets.flatMap((s) => s.clip ? 'clip:' + s.clip : s.n || [])), ...(p.also || [])];
+export const names = (p) => [...(p.sheets.flatMap((s) => s.clip ? 'clip:' + s.clip : s.near ? [s.n, s.n + '-near'] : s.n || [])), ...(p.also || [])];
 
 /** go: how far into the place you are { q: standing there, w: walking to the gate, r: arriving (1 = all in), said: the headline is up, clip: 0..1 through the footage, hole: how far the backdrop is torn open } */
 export function play(T, p, go) {
@@ -30,6 +30,7 @@ export function play(T, p, go) {
     let tex = t?.tex, ratio = t?.ratio; if (s.words) { const m = T.sign(p, s, tall); tex = m.tex; ratio = m.ratio; if (go.said !== undefined) y += (1 - go.said) * by * 2.2; const lid = (1 - 2 * T.head / (film.h * (1 - low0))) * by; y += tall ? lid - (s.y + .035) * by : Math.min(0, lid - s.y * by - big(s, ratio) / 2); /* never under the header. Phones: hangs right below it */ } if (!tex) return;
     const H = big(s, ratio), sway = calm || !s.sway ? 0 : Math.sin(clock * .7 + i * 2) * s.sway, W = H * ratio * (s.flip ? -1 : 1), pin = s.words && tall ? [.5, 1] : s.pin || [.5, .5];
     if (s.drive) x += s.drive(put) * bx; film.draw(0, tex, { at: [x + (s.hold ? eye[0] : 0), y, Z], size: [W, H], pin: s.flip ? [1 - pin[0], pin[1]] : pin, turn: (s.turn || 0) + sway, a: [s.haze || 0, 0, 0, (s.shade ?? .42) * clamp((ahead - 2) / 4)] /* the shadow goes as you come close: it lies on what is behind */, b: [0, 0, (s.flip ? -1 : 1) * .012 / Math.max(1, ratio), .014], ink: [s.air || p.air || [0, 0, 0], [1, 1, 1], [1, 1, 1]], alpha: near });
+    if (s.near && !exploded) { const c = ease(.62, .4, ahead / s.z), n = w > 0 && film.sheet(s.n + '-near').tex, [l, d, rr, u] = s.near; if (c && n) film.draw(0, n, { at: [x, y, Z], size: [W * (rr - l), H * (u - d)], pin: [(pin[0] - l) / (rr - l), (pin[1] - d) / (u - d)], alpha: near * c }); } /* walking into the gate: a plate of just the archway, cut finer, takes over */
     if (exploded) film.draw(8, null, { at: [x, y, s.z], size: [W, H], pin: s.flip ? [1 - pin[0], pin[1]] : pin, turn: s.turn || 0, alpha: exploded * near });
   }); film.k = 1;
 }
@@ -53,7 +54,7 @@ export function cinema({ film, T, tall, q, w, r, calm, box }, s, x, y) {
 /** the corridor: paper pillars down both sides, and 150 lamps, one for each award */
 export function corridor({ film, tall, asp, q, r, calm, clock, eye }) {
   const pic = film.sheet('ceiling').tex, lamp = film.sheet('diya'), post = film.sheet('pillar'); if (!pic) return; const S = 1.62, far = eye[2] + 20, lit = calm ? 1 : clamp(q * 1.6 + .25) * (r < 1 ? r : 1), near = (z) => clamp((z - eye[2] - .12) / .35), show = calm ? 150 : clamp(q * 1.12) * 150 * (r < 1 ? 0 : 1), ink = [[.1, .035, .17], [.5, .13, .16], [1, .62, .24]], side0 = tall ? .82 : 1.24, bench = tall ? .56 : .92;
-  film.draw(6, pic, { at: [eye[0], eye[1], eye[2] + 1], size: [TAN * 2 * asp * 1.9, TAN * 2 * 2.6], a: [lit, 0, 0, 0], b: [eye[0] / S, eye[1] / S + .05, eye[2] / S, 0], ink, alpha: clamp(r * 1.6), time: calm ? 0 : clock });
+  film.draw(6, pic, { at: [eye[0], eye[1], eye[2] + 1], size: [TAN * 2 * asp * 1.9, TAN * 2 * 2.6], a: [lit, side0 + .8, 0, 0], b: [eye[0] / S, eye[1] / S + .05, eye[2] / S, 0], ink, alpha: clamp(r * 1.6), time: calm ? 0 : clock });
   const lamps = (from, to) => { for (let k = 149; k >= 0; k--) { const z = 2.2 + Math.floor(k / 2) * .34; if (z >= to || z < from || z - eye[2] < .5) continue; const on = ease(0, 1.6, show - k); if (!on) continue; const side = k % 2 ? 1 : -1, h = .3 * (1 + .5 * Math.sin(on * 3.14)), f = calm ? 0 : Math.floor(clock * 7 + k * 1.7) % 4; film.draw(0, lamp.tex, { at: [side * bench + .04, -.9 - (1 - on) * .5, z], size: [h * 1.079, h], pin: [.5, 0], rect: [f / 4, 0, .25, 1], a: [0, 0, 0, .3], b: [0, 0, .006, .02], alpha: near(z) * on }); } };
   let back = 1e9; for (let k = Math.floor((far - 3) / 2.1); k >= 0; k--) { const z = 3 + k * 2.1; lamps(z, back); back = z; if (z - eye[2] < .3 || !post.tex) continue; const h = 3.5, w = h * post.ratio, haze = Math.min(.97, 1 - Math.exp(-Math.max(0, z - eye[2] - 2.4) * .3) * (.62 + .38 * lit)); for (const s of [-1, 1]) film.draw(0, post.tex, { at: [s * side0, -1.02, z], size: [w * s, h], pin: [0, 0], a: [clamp(haze), 0, 0, .4], ink, alpha: clamp((z - eye[2] - .3) / .5) * clamp(r * 1.6) }); }
   lamps(0, back);

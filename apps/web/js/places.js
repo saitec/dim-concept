@@ -1,5 +1,6 @@
 // The journey, north to south. Each place is a list of paper sheets, back to front. Where every sheet comes from is in THIRD-PARTY.md.
 // z: how far away. x, y: where on the screen (-1..1). h: height, w: the most width it may take (both: 1 = the whole screen). pin: the point of the sheet that sits there. tall: other numbers for phones.
+// near: this sheet has a second plate (name-near) of just its archway, cut finer; where that sits on it: left, bottom, right, top.
 // gate: the real opening in the monument you walk through, as a point on its sheet (0..1 from the bottom left). clip: real footage, turned by scrolling. ink: [dark, middle, light] it is printed in.
 import { flags, cinema, corridor } from './stage.js';
 const FOOT = [.5, 0], rush = (side, from, to) => ({ q }) => side * (1.6 * Math.pow(Math.max(0, (q - from) / (to - from)), 2) + Math.max(0, from - q) * 3); /* flies past the window: in from the side, then out again */
@@ -9,7 +10,7 @@ export const PLACES = [
     { n: 'sky_delhi', back: true, z: 60, ink: [[.05, .3, .34], [.13, .56, .6], [.8, .9, .8]] }, { clip: 'birds', over: .3, sky: .56, z: 50, ink: [.03, .16, .2] },
     { n: 'hills', z: 15, x: -.66, y: -1.12, h: .62, w: 1.1, pin: FOOT, haze: .16, tall: { h: .36, w: 1.1 } }, { n: 'hills', z: 14, x: .74, y: -1.2, h: .6, w: 1.2, pin: FOOT, flip: true, tall: { h: .32, w: 1.1 } },
     { words: true, gap: 8.5, z: 11.4, x: -.015, y: .12, h: .5, w: .94, ink: '#ef5138', tall: { gap: 0, z: 9, y: .62, w: .84, h: .5, mid: true } },
-    { n: 'delhi', z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .86 } },
+    { n: 'delhi', near: [.2597, .0078, .7396, .6202], z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .86 } },
     { n: 'auto', z: 9, x: .7, y: -1, h: .3, w: .5, pin: FOOT, drive: ({ q, w }) => -1.1 * q - w * 1.2, tall: { h: .2, w: .5, x: .7 } },
     { n: 'jungle', only: 'front', z: 7.4, x: -1.04, y: -1.12, h: 0.92, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.42, w: .5 } }, { n: 'jungle', only: 'front', z: 7, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.3, w: .5, x: 1.3 } },
     { n: 'p_holigarna', z: 6.6, x: -.98, y: -.62, h: .62, w: .5, sway: .012, flip: true, pin: [.55, .5], tall: { h: .36, w: .7, y: -.78 } }, { n: 'p_hibiscus', only: 'front', z: 5.6, x: 1.12, y: -.84, h: .42, w: .5, sway: .014, tall: { h: .28, w: .6, x: 1.3, y: -.98 } },
@@ -31,7 +32,7 @@ export const PLACES = [
   { id: 'hyderabad', name: 'Hyderabad', lat: 17.36, hello: 'te', stay: 1.1, air: [.95, .7, .6], seed: 2, sheets: [
     { n: 'sky_hyderabad', back: true, z: 60, ink: [[.93, .5, .44], [.95, .5, .42], [1, .87, .62]] },
     { words: true, z: 18, x: 0, y: .5, h: .5, w: .94, gap: 7.6, ink: '#0b5560', tall: { gap: 0, z: 9.4, y: .77, h: .36, w: .8, mid: true } },
-    { n: 'hyderabad', z: 12, gate: [.5, .1], y: -1.1, h: .96, w: .6, pin: FOOT, tall: { h: .77, w: .82 } },
+    { n: 'hyderabad', near: [.1698, .0108, .8296, .4], z: 12, gate: [.5, .1], y: -1.1, h: .96, w: .6, pin: FOOT, tall: { h: .77, w: .82 } },
     { n: 'auto', z: 8, x: -1.5, y: -1, h: .34, w: .55, pin: FOOT, drive: ({ q, w }) => 2.9 * q + w * 2, tall: { h: .24, w: .6 } },
     { n: 'jungle', z: 6.6, x: -1.04, y: -1.12, h: 0.7, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.34, w: .5 } }, { n: 'jungle', z: 6.2, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.4, w: .5 } },
     { n: 'p_hibiscus', z: 5.4, x: 1.02, y: -.98, h: .5, w: .55, sway: .012, tall: { h: .4, w: .8, y: -.9 } }, { n: 'b_parakeet', z: 4.6, x: .8, y: -.3, h: .64, w: .4, sway: .02, tall: { h: .34, x: .94, y: -.02 } } ] },
@@ -58,7 +59,7 @@ export const PLACES = [
     { n: 'p_talipot', z: 22, x: -.86, y: -1.1, h: 1.02, w: .5, pin: FOOT }, { n: 'p_talipot', z: 18, x: .9, y: -1.2, h: 1.1, w: .5, pin: FOOT, flip: true },
     { wave: .42, z: 13, y: -1.02, h: .56, cut: .15, ink: [[0, .13, .17], [.03, .32, .34], [.8, .92, .74]] }, { wave: -.5, z: 9, y: -1.36, h: .62, cut: .3, ink: [[0, .1, .14], [.02, .24, .28], [.74, .9, .74]] },
     { fn: flags, z: 5.6, papers: [[.97, .945, .885], [1, .8, .28], [.97, .945, .885], [.98, .6, .5], [.97, .945, .885], [.62, .86, .78]] },
-    { n: 'boat', z: 4.6, x: -.1, y: -1.53, h: .5, w: 1.3, pin: FOOT, tall: { h: .5, w: 1.7, x: 0, y: -1.36 } },
+    { n: 'boat', z: 4.6, x: .0, y: -1.62, h: .5, w: 1.3, pin: FOOT, tall: { h: .5, w: 1.7, x: 0, y: -1.36 } },
     { words: true, z: 3.2, x: 0, y: .7, h: .22, w: .7, gap: .3, ink: '#ffc93c', rim: '#062f2b', tall: { gap: 0, x: 0, y: .8, h: .3, w: .9 } } ] },
   { id: 'rameswaram', name: 'Rameswaram', lat: 9.29, stay: 3, step: 5, dusk: .6, air: [.07, .03, .16], seed: 6, also: ['ceiling', 'pillar', 'diya'], sheets: [
     { back: true, z: 90, ink: [[.07, .03, .16], [.1, .05, .2], [1, 1, 1]] }, { fn: corridor, z: 30 },
@@ -67,7 +68,7 @@ export const PLACES = [
     { n: 'sky_hampi', back: true, z: 60, duo: .9, ink: [[.36, .62, .66], [.66, .84, .78], [1, .95, .8]] }, { clip: 'birds', over: .3, sky: .6, z: 50, ink: [.05, .16, .26] },
     ...[[.3, 30, -.42, .66], [-.36, 25, -.86, 1.0], [.42, 20, -1.1, .88]].map(([wave, z, y, h], k) => ({ wave, z, y, h, cut: k * .12, ink: [[[.05, .3, .42], [.2, .62, .66], [.95, .97, .86]], [[.03, .22, .36], [.12, .5, .58], [.9, .95, .86]], [[.02, .16, .3], [.07, .4, .52], [.86, .94, .86]]][k] })),
     { n: 'pamban', z: 14, x: 0, y: -1.1, h: 2, w: 1.08, pin: FOOT, drive: ({ q }) => .1 - q * .14, tall: { h: .6, w: 5, y: -.8, drive: ({ q }) => 2.1 - q * 2.8 } },
-    { wave: .5, z: 13, y: -1.2, h: .74, tall: { h: .74 }, ink: [[.02, .1, .24], [.05, .32, .46], [.86, .94, .86]] }, { wave: -.45, z: 6.8, y: -1.4, h: .5, tall: { h: .42 }, cut: .3, ink: [[.02, .08, .2], [.04, .24, .38], [.8, .92, .86]] },
+    { wave: .5, z: 13, y: -1.2, h: .74, tall: { h: .74, y: -1.02 }, ink: [[.02, .1, .24], [.05, .32, .46], [.86, .94, .86]] }, { wave: -.45, z: 6.8, y: -1.4, h: .5, tall: { h: .42 }, cut: .3, ink: [[.02, .08, .2], [.04, .24, .38], [.8, .92, .86]] },
     { n: 'p_talipot', z: 8, x: -1.06, y: -1.15, h: .8, w: .8, pin: FOOT, sway: .006, drive: rush(-1, .15, 1.1), tall: { h: .5, x: -1 } }, { n: 'jungle', z: 7, x: 1.04, y: -1.12, h: .62, w: .5, pin: [1, 0], sway: .004, drive: rush(1, .2, 1.2), tall: { h: .4 } },
     { n: 'p_fan', z: 6.4, x: -1.04, y: -1.24, h: .4, w: .6, pin: FOOT, flip: true, sway: .008, drive: rush(-1, .2, 1.1), tall: { h: .34 } } ] },
   { id: 'kanyakumari', name: 'Kanyakumari', lat: 8.08, hello: 'ta', stay: 1, dusk: .1, air: [.95, .45, .2], seed: 0, also: ['clip:sea'], sheets: [
