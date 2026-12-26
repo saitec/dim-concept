@@ -7,14 +7,14 @@ const FOOT = [.5, 0], rush = (side, from, to) => ({ q }) => side * (1.6 * Math.p
 const train = ({ q }) => 2.3 * Math.pow(Math.max(0, 1 - q / .5), 1.6) - Math.max(0, q - .5) * .12; /* the engine rolls onto the bridge */
 export const PLACES = [
   { id: 'delhi', name: 'Delhi', lat: 28.61, hello: 'hi', stay: .5, air: [.16, .5, .54], seed: 1, sheets: [
-    { n: 'sky_hyderabad', back: true, z: 60, ink: [[.02, .17, .2], [.1, .52, .55], [.86, .93, .84]] }, { n: 'kites', kites: [[-.45, .74, .34, 0, -.66, .2], [.5, .6, .2, 1, .04, .24], [-.56, .46, .15, 2, -.32, .25], [.22, .9, .15, 2, 3, .22]], z: 40, haze: .12 },
+    { n: 'sky_hyderabad', back: true, z: 60, ink: [[.02, .17, .2], [.1, .52, .55], [.86, .93, .84]] }, { n: 'kites', kites: [[-.45, .74, .34, 0, -.66, .2], [.5, .6, .2, 1, .16, .22], [-.56, .46, .15, 2, -.24, .3], [.22, .9, .15, 2, 3, .22]], z: 40, haze: .12 },
     { n: 'hills', z: 15, x: -.66, y: -1.12, h: .62, w: 1.1, pin: FOOT, haze: .16, tall: { h: .36, w: 1.1 } }, { n: 'hills', z: 14, x: .74, y: -1.2, h: .6, w: 1.2, pin: FOOT, flip: true, tall: { h: .32, w: 1.1 } },
     { words: true, gap: 8.5, z: 11.4, x: -.015, y: .12, h: .5, w: .94, ink: '#ef5138', tall: { gap: 0, z: 9, y: .67, w: .78, h: .5, mid: true } },
     { n: 'delhi', near: [.2597, .0078, .7396, .6202], z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .82 } },
     { n: 'auto', z: 9, x: .7, y: -1, h: .3, w: .5, up: .2, pin: FOOT, drive: ({ q, w }) => -1.1 * q - w * 1.2, tall: { h: .2, w: .5, x: .7, up: 0 } },
     { n: 'jungle', only: 'front', z: 7.4, x: -1.04, y: -1.12, h: 0.92, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.42, w: .5 } }, { n: 'jungle', only: 'front', z: 7, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.3, w: .5, x: 1.3 } },
     { n: 'p_holigarna', z: 6.6, x: -.98, y: -.62, h: .62, w: .5, sway: .012, flip: true, pin: [.55, .5], tall: { h: .36, w: .7, y: -.78 } }, { n: 'p_hibiscus', only: 'front', z: 5.6, x: 1.12, y: -.84, h: .42, w: .5, sway: .014, tall: { h: .28, w: .6, x: 1.3, y: -.98 } },
-    { n: 'p_butea', z: 4, x: -1.12, y: .92, h: .74, w: .5, turn: .3, sway: .016, up: .42, tall: { h: .36, w: .7, x: -1.1, y: .98, up: 0 } }, { n: 'b_leaf', z: 4.6, x: .84, y: .58, h: .34, w: .4, sway: .02, up: .74, tall: { h: .24, w: .5, x: .7, y: .06, up: 1.78 } } ] },
+    { n: 'p_butea', z: 4, x: -1.12, y: .92, h: .74, w: .5, turn: .3, sway: .016, up: .42, tall: { h: .36, w: .7, x: -1.1, y: .98, up: 0 } }, { n: 'b_leaf', z: 4.6, x: .94, y: .6, h: .34, w: .4, sway: .02, up: 2, tall: { h: .24, w: .5, x: .74, y: .06, up: 3 } } ] },
   { id: 'mumbai', name: 'Mumbai', lat: 18.92, stay: .7, air: [.4, .48, .56], seed: 4, also: ['clip:sea'], sheets: [
     { n: 'sky_mumbai', back: true, z: 60, pan: .62, ink: [[.06, .09, .17], [.3, .4, .52], [.9, .9, .82]] },
     { words: true, z: 18, x: 0, y: .66, h: .36, w: .8, gap: .25, ink: '#ffc629', rim: '#141c30', tall: { gap: 0, z: 9, y: .74, h: .5, w: .88 } },
