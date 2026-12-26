@@ -19,7 +19,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **Skies are printed on your own screen.** The file only holds the soft shapes of a painter's clouds. The site cuts the edge and rules the lines itself, once per sky, so they are sharp at any size. Before, the lines were part of a picture, and stretching it made them blurry.
 - **The opening starts nearly put together**, so you see the gate and not loose pieces. The gate stands on the edge of the screen, and the birds sit in the sky.
 - **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
-- **The steel bridge lies level** over the sea instead of running uphill, the muddled hut at its near end is gone, and phones see its tower. Each phone number has its own line.
+- **The steel bridge lies level** over the sea instead of running uphill, the muddled hut at its near end is gone, and phones see its tower, big. Each phone number has its own line.
 - **On phones** the parakeet keeps its head.
 - **Cards sit on different paper**: rain grey, sand, marigold or plain cream.
 - **The Gateway plaque says George V again.** A joint in the stone had printed as an extra I.
