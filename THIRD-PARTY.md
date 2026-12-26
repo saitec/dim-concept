@@ -14,7 +14,7 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) (what the drawn bridge was checked against) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Big Temple, Thanjavur](https://commons.wikimedia.org/wiki/File%3A%22A_Royal_View_of_The_Big_Temple%22.JPG) | Thamizhpparithi Maari | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram (the ceiling is drawn in code after this photo) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Thiruvalluvar Statue, Kanyakumari](https://commons.wikimedia.org/wiki/File%3AThiruvalluvar_Statue%2C_Kanyakumari_2014_%285%29.jpg) | Vinayaraj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 

@@ -18,6 +18,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The engine has a track**: rail, sleepers and stones, all the way along the viaduct. "Take us south" sits in the middle of its button.
 - **Cleaner headlines**: no more lines through the letters, and the flecks of missing ink are flecks, not squares.
 - **Birds on the phone lists**: an owl minds the films, two leafbirds sit under the services.
+- **A drawn ceiling** over the lamps, in place of a smeared photo. **The whole engine** fits on a laptop screen.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.

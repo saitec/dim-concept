@@ -76,10 +76,27 @@ if need('statue'): # Thiruvalluvar on his rock. The floodlight towers are cut aw
     c=cv2.imread('cut/valluvar-c.png'); m=np.clip((cv2.imread('cut/valluvar-m.png',0)/255.-.35)*3.3,0,1).astype('f4'); H,W=m.shape; m[int(.69*H):]=0; m[int(.66*H):,:int(.31*W)]=0; m[int(.66*H):,int(.555*W):]=0; m[:int(.088*H)]=0; m=one(m); y,x=np.where(m>.4); q=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); c,m=c[q],m[q]; f=1500/c.shape[0]; c,m=(cv2.resize(k,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for k in (c,m))
     save('statue',rim(engrave(c,ink=(66,24,48),tint=(96,150,246),sat=1.2,light=2.5,gap=7,lines=.8),m,r=4),q=78)
 # the pillar of the same hall is carved in pillar.py
-if need('ceiling'): # one painted wheel of the ceiling, pulled flat. x: across the hall, y: along it
-    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; h,w=768,1024; z=(4.42+(np.arange(h)+.5)/h*1.0)[:,None]; x=((np.arange(w)+.5)/w*2-1)[None]*.74
-    def look(z): return cv2.remap(c,(.5045*W+x/z*W).astype('f4'),np.repeat((.632*H-1.9/z*W),w,1).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype('f4')
-    t=(np.arange(h)+.5)/h; m=np.clip(t/.14,0,1)[:,None,None]; a=look(z)*m+look(z+1.0)*(1-m); a=(a/(1+np.maximum(a.min(-1,keepdims=True)-90,0)/110)).clip(0,255).astype('u1'); a=engrave(a,ink=(70,24,40),sat=1.8,light=1.2,gap=7,lines=.7); cv2.imwrite('out/ceiling.webp',a,[64,76]); print('ceiling',a.shape,os.path.getsize('out/ceiling.webp')//1024)
+if need('ceiling'): # one painted wheel of the ceiling, drawn flat after the photograph (it smeared when it was pulled out of it). x: across the hall, y: along it
+    h,w=768,1024; k=3; c=np.full((h*k,w*k,3),(92,48,26),'u1'); ink=(52,20,34); gold,red,teal,cream,rose=(70,176,240),(44,52,176),(150,150,60),(196,228,248),(120,120,226); X,Y=w*k//2,h*k//2; e=5*k; ry=1.0*h/w*1.64/1.3 # a circle in the hall is not a circle on the sheet
+    P=lambda r,a:(int(X+r*k*np.cos(a)),int(Y+r*k*ry*np.sin(a))); disc=lambda r,col:(cv2.ellipse(c,(X,Y),(int(r*k),int(r*k*ry)),0,0,360,col,-1,cv2.LINE_AA),cv2.ellipse(c,(X,Y),(int(r*k),int(r*k*ry)),0,0,360,ink,e,cv2.LINE_AA))
+    def leaf(r0,r1,a,wd,col): q=np.linspace(0,1,24); r=r0+(r1-r0)*q; s_=wd*np.sin(np.pi*q**.8); n=np.int32([P(u,a+v) for u,v in zip(r,s_)]+[P(u,a-v) for u,v in zip(r[::-1],s_[::-1])]); cv2.fillPoly(c,[n],col,cv2.LINE_AA); cv2.polylines(c,[n],True,ink,e,cv2.LINE_AA)
+    for sx in (-1,1): # bands along both sides, and a flower in every corner
+        for u0,u1,col in ((.80,1.0,red),(.74,.80,gold),(.68,.74,teal),(.655,.68,cream)): a,b=sorted((int(X+sx*u0*X),int(X+sx*u1*X))); cv2.rectangle(c,(a,-20),(b,h*k+20),col,-1); cv2.rectangle(c,(a,-20),(b,h*k+20),ink,e)
+        for q in range(8):
+            y=int((q+.5)*h*k/8); x=int(X+sx*.9*X); n=np.int32([(x-.075*X,y),(x,y-h*k/19),(x+.075*X,y),(x,y+h*k/19)]); cv2.fillPoly(c,[n],gold if q%2 else teal,cv2.LINE_AA); cv2.polylines(c,[n],True,ink,e,cv2.LINE_AA); cv2.circle(c,(x,y),9*k,cream,-1,cv2.LINE_AA); cv2.circle(c,(x,y),9*k,ink,e//2,cv2.LINE_AA)
+    x0=X-int(.655*X); x1=X+int(.655*X)
+    for cx in (x0,x1):
+        for cy in (0,h*k):
+            for rr,col in ((118,gold),(98,red),(62,cream),(30,teal)): cv2.ellipse(c,(cx,cy),(rr*k,int(rr*k*ry)),0,-90 if cx==x0 else 90,90 if cx==x0 else 270,col,-1,cv2.LINE_AA); cv2.ellipse(c,(cx,cy),(rr*k,int(rr*k*ry)),0,-90 if cx==x0 else 90,90 if cx==x0 else 270,ink,e,cv2.LINE_AA)
+    disc(308,gold); disc(290,cream)
+    for q in range(24): leaf(236,288,q*np.pi/12,.1,red if q%2 else teal)
+    disc(236,red)
+    for q in range(16): leaf(120,232,q*np.pi/8+np.pi/16,.17,gold)
+    for q in range(16): leaf(118,226,q*np.pi/8,.17,cream)
+    for q in range(16): leaf(130,196,q*np.pi/8,.08,rose)
+    disc(124,teal)
+    for q in range(12): leaf(48,116,q*np.pi/6,.2,cream)
+    disc(50,gold); disc(26,red); c=cv2.resize(c,(w,h),interpolation=cv2.INTER_AREA); cv2.imwrite('out/ceiling.webp',c,[64,80]); print('ceiling',c.shape,os.path.getsize('out/ceiling.webp')//1024)
 if need('diya'):
     t=[]
     for i in range(4):

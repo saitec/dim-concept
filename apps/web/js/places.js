@@ -26,7 +26,7 @@ export const PLACES = [
     { n: 'sky_train', back: true, z: 60, ink: [[.7, .3, .22], [.98, .62, .34], [1, .95, .8]] },
     { n: 'hills', z: 30, x: -.5, y: -1.1, h: 1.0, w: 2.2, pin: FOOT, haze: .2, air: [.8, .82, .6], tall: { h: .62, w: 3.4, y: -.72 } }, { n: 'hills', z: 26, x: .46, y: -1.2, h: .86, w: 2.2, pin: FOOT, flip: true, haze: .07, air: [.8, .82, .6], tall: { h: .54, w: 3.4, y: -.86 } }, { n: 'hills', z: 21, x: -.1, y: -1.5, h: .84, w: 2.4, pin: FOOT, tall: { h: .5, w: 3.6, y: -1.05 } },
     { n: 'puff1', z: 17, x: .62, y: .62, h: .4, w: .7, drive: train, tall: { h: .22, w: 1.1, x: 1.1, y: .42 } }, { n: 'puff1', z: 16.5, x: .98, y: .82, h: .52, w: .9, flip: true, drive: train, tall: { h: .28, w: 1.4, x: 1.9, y: .56 } },
-    { n: 'loco', z: 16, x: .24, y: -.125, h: .52, w: 1.3, pin: [.5, .012], drive: train, tall: { h: .27, w: 3, x: .5, y: -.035 } },
+    { n: 'loco', z: 16, x: .12, y: -.125, h: .43, w: 1.1, pin: [.5, .012], drive: train, tall: { h: .27, w: 3, x: .5, y: -.035 } },
     { n: 'viaduct', z: 15, x: 0, y: -.14, h: 1.05, w: 1.35, pin: [.5, .927], tall: { h: .78, w: 5, y: -.05, pin: [.56, .927] } },
     { n: 'rails', z: 14.9, x: 0, y: -.14, h: .058, w: 9, pin: FOOT, tall: { h: .03, w: 9, y: -.042 } },
     { n: 'jungle', z: 8, x: -1.04, y: -1.12, h: 1.1, w: .5, pin: [1, 0], flip: true, sway: .004, drive: rush(-1, 0, .7), tall: { h: 0.6, w: .5 } }, { n: 'jungle', z: 7.6, x: 1.04, y: -1.12, h: 1.0, w: .5, pin: [1, 0], sway: .004, drive: rush(1, 0, .6), tall: { h: 0.5, w: .5 } },
