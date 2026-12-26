@@ -20,6 +20,8 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening starts nearly put together**, so you see the gate and not loose pieces. The gate stands on the edge of the screen, and the birds sit in the sky.
 - **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
+- **The awards hall is lit by its own lamps.** The pillars glow at the foot and go dark above.
+- **The brands scene has room**: flags hang higher, the houseboat sits clear below them.
 - **Real kites in the sky**, drawn feather by feather. They beat, glide and stay off the words and the monuments. The old birds were cut from video and came out torn.
 - **The whole Pamban Bridge**, drawn bar by bar and rivet by rivet, standing on stone piers in the sea. Both lifting towers are in the picture. It replaces a cut-out photo that had no feet.
 - **Clouds drawn puff by puff**: bright crests with ruled shade behind them, sharp at any size, in place of the soft shapes. The bridge's cut end is off the screen too.
