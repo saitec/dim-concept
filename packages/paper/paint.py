@@ -35,6 +35,19 @@ def crest(land,k=61):
     b=mf(y,k); y=np.where(np.abs(y-b)>7,b,y); taper=lambda v: v+(H-v)*np.clip(1-np.minimum(np.arange(W),W-1-np.arange(W))/(.2*W),0,1)**1.7; fine=np.array([land[max(0,int(v)-14):int(v)+6,x].argmax()+max(0,int(v)-14) if land[max(0,int(v)-14):int(v)+6,x].any() else int(v) for x,v in enumerate(y)],'f4'); return (np.arange(H)[:,None]>=taper(fine)[None]).astype('f4')
 SKY=dict( # painting, a part of it that is only sky (x, y, width, height or 0 for 16:9), how much its blue counts, where cloud begins
  delhi=('111470',.4,.012,.59,0,.6,.45),mumbai=('147017',.25,.012,.56,0,.15,.36),hyderabad=('143602',.5,.012,.49,0,.4,.5),train=('143602',.33,.012,.45,0,.4,.42),hampi=('111470',.012,.012,.5,0,.6,.5),thanjavur=('141639',.03,.02,.6,0,.75,.5),kerala=('143602',0,.012,.56,0,.4,.44),kanya=('147017',.02,.012,.5,0,.15,.5))
+def billow(m):
+    """pile a painter's cloud up again from round puffs, big ones inside and small ones along the rim, each lit from the top left. The place and size of every cloud stay as they were painted"""
+    H,W=m.shape; dt=cv2.distanceTransform(np.pad(m,220,mode='edge'),cv2.DIST_L2,5)[220:-220,220:-220]; rs=np.random.RandomState(7); out=np.zeros((H,W),'u1'); form=np.full((H,W),.5,'f4'); P=[]
+    for lo,hi,step in ((120,150,.8),(70,95,.75),(38,55,.7),(24,32,.8)):
+        ys,xs=np.where((dt>lo*.62)&(dt<lo*2.6)); o=rs.permutation(len(ys)); kept=np.zeros((0,2))
+        for i in o[:9000]:
+            q=np.array([xs[i],ys[i]],'f4')
+            if len(kept)==0 or ((kept-q)**2).sum(1).min()>(lo*step*1.25)**2: kept=np.vstack([kept,q]); P.append((q[0],q[1],rs.uniform(lo,hi)))
+    P.sort(key=lambda p:p[1]+p[2]*.55)
+    for x,y,r in P: # the lower ones stand in front
+        a,b,c,e=max(0,int(y-r)),min(H,int(y+r)+1),max(0,int(x-r)),min(W,int(x+r)+1); yy,xx=np.mgrid[a:b,c:e]; u,v=(xx-x)/r,(yy-y)/r; k=u*u+v*v; z=np.sqrt(np.clip(1-k,0,1)); L=np.clip(.36+.42*(-.45*u-.8*v)+.34*z,0,1); w=np.clip((1-np.sqrt(k))*r/3,0,1); fade=np.clip(1.25-(v+1)*.42,0,1)*w
+        form[a:b,c:e]=form[a:b,c:e]*(1-fade)+L*fade; out[a:b,c:e][k<1]=1
+    keep=m&(dt>60).astype('u1'); return np.maximum(out,keep),cv2.GaussianBlur(form,(0,0),1.6)
 def cloud(im,blue=.5,cut=.42):
     """only the shape of a sky, no colour and no line: film.js prints it, sharp at any size. Three soft grey maps, one under the other: light, edge of the cloud, form"""
     im=cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),2),9,26,7); lab=cv2.cvtColor(im,cv2.COLOR_BGR2LAB).astype('f4'); norm=lambda v:(lambda a,b:np.clip((v-a)/(b-a),0,1))(np.percentile(v,1.5),np.percentile(v,98.5)); blur=lambda v,r:cv2.GaussianBlur(v.astype('f4'),(0,0),r)
@@ -45,7 +58,9 @@ def cloud(im,blue=.5,cut=.42):
     for up in (1,0): n,l,st,_=cv2.connectedComponentsWithStats(m if up else 1-m); m[np.isin(l,1+np.where(st[1:,4]<16000)[0])]=1-up
     o=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27)); m=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_OPEN,o),cv2.MORPH_CLOSE,o) # no slivers: scissors can't cut them
     for up in (1,0): n,l,st,_=cv2.connectedComponentsWithStats(m if up else 1-m); m[np.isin(l,1+np.where(st[1:,4]<16000)[0])]=1-up
-    d=cv2.distanceTransform(m,cv2.DIST_L2,5)-cv2.distanceTransform(1-m,cv2.DIST_L2,5); r=np.sort(D[m>0][::17]); D=.35*D+.65*np.interp(D,r,np.linspace(.02,1,len(r))).astype('f4')
+    w=np.pad(m,200,mode='edge'); o=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(171,171)); w=cv2.morphologyEx(cv2.morphologyEx(w,cv2.MORPH_OPEN,o),cv2.MORPH_CLOSE,cv2.resize(o,(121,121),interpolation=cv2.INTER_NEAREST)); m,puffs=billow(w[200:-200,200:-200].copy()) # nothing thinner than a cloud
+    for up in (1,0): n,l,st,_=cv2.connectedComponentsWithStats(m if up else 1-m); m[np.isin(l,1+np.where(st[1:,4]<90000)[0])]=1-up
+    D=.45*D+.55*puffs; d=cv2.distanceTransform(m,cv2.DIST_L2,5)-cv2.distanceTransform(1-m,cv2.DIST_L2,5); r=np.sort(D[m>0][::17]); D=.35*D+.65*np.interp(D,r,np.linspace(.02,1,len(r))).astype('f4')
     maps=[blur(D,2.4),np.clip(.5+blur(d,2.2)/80,0,1),norm(blur(D,18))]; return (np.vstack([cv2.resize(v.astype('f4'),(1200,675),interpolation=cv2.INTER_AREA) for v in maps])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,tl,bl,cu) in SKY.items():
     if not need('sky_'+k): continue

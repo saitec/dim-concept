@@ -17,6 +17,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.
 - **Skies are printed on your own screen.** The file only holds the soft shapes of a painter's clouds. The site cuts the edge and rules the lines itself, once per sky, so they are sharp at any size. Before, the lines were part of a picture, and stretching it made them blurry.
+- **Clouds look like clouds.** Each one keeps the place its painter gave it, but it's piled up from round puffs, and every puff has its own light side.
 - **The boat** no longer covers the bottom row of brands.
 - **On phones** three strings of brands show at once, and the statue at the end is bigger, in front of a cloud.
 - **The opening fills the screen on a laptop too**, and the pillars in the hall stand on the floor.

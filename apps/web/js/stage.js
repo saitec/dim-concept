@@ -22,7 +22,7 @@ export function play(T, p, go) {
     if (exploded) { const f = go.drop ? go.drop(i, order, !t || t.tex || t.bits?.size || t.lost, s) : 1; y += (1 - f) * by * 5; if (f <= 0) return; }
     if (exploded > .05 && s.only === 'front') return;
     if (s.fn) return s.fn(put, s, x, y);
-    if (s.back) { const big = 1.12 + 1.5 * exploded, need = [bx * 2 * Math.max(1, (film.w / film.h) / asp) * big, by * 2 * big], ra = s.n ? 16 / 9 : t?.ratio || 1.78, W = Math.max(need[0], need[1] * (t ? ra : 1)), H = t ? Math.max(need[1], W / ra) : need[1], at = [tall ? (s.pan || 0) * (W - need[0]) / 2 : 0, 0, s.z], h = hole ? [...door, p.seed || 0] : undefined;
+    if (s.back) { const big = 1.12 + 2.1 * exploded, need = [bx * 2 * Math.max(1, (film.w / film.h) / asp) * big, by * 2 * big], ra = s.n ? 16 / 9 : t?.ratio || 1.78, W = Math.max(need[0], need[1] * (t ? ra : 1)), H = t ? Math.max(need[1], W / ra) : need[1], at = [tall ? (s.pan || 0) * (W - need[0]) / 2 : 0, 0, s.z], h = hole ? [...door, p.seed || 0] : undefined;
       film.draw(t && !t.lost ? 1 : 2, t && !t.lost && s.n ? t.tex && film.print(t, s.ink) : t ? t.show(go.clip ?? 0) : null, { at, size: [W, H], rect: s.n && !t?.lost ? [0, 1, 1, -1] : undefined, a: t?.lost ? [1, 1, 0, 0] : s.n ? [0, 0, 0, 1] : s.clip ? [s.duo ?? 0, s.rule ?? .6, .12, 0] : [s.rays || 0, 1, 0, 0], b: [...(s.sun || [.5, .4]), 0, 0], ink: s.ink, hole: h, time: calm ? 0 : clock }); if (exploded) film.draw(8, null, { at, size: [W, H], alpha: exploded }); return; }
     if (s.over) { const ra = t.ratio || 1.78, H = Math.max(by * 2.2, bx * 2.2 / ra); return film.draw(9, t.show(go.clip ?? 0), { at: [x, y, s.z], size: [H * ra, H], ink: [s.ink, s.ink, s.ink], a: [s.over, s.twig || 0, tall ? s.sky || 0 : 0, 0] /* sky: no birds under this, so none sits on a roof like a fin. twig: a branch in the top left corner of the footage, left out */, alpha: near * (t.tex ? 1 : 0) }); }
     if (s.rain) return film.draw(4, null, { at: [eye[0], eye[1], s.z], size: [bx * 4, by * 4], ink: [[0, 0, 0], [0, 0, 0], s.rain], alpha: r * (1 - ease(.3, .6, w)), time: calm ? 3 : clock });
@@ -31,7 +31,7 @@ export function play(T, p, go) {
     const H = big(s, ratio) * (s.words && tall ? 1 + .45 * exploded : 1), sway = calm || !s.sway ? 0 : Math.sin(clock * .7 + i * 2) * s.sway, W = H * ratio * (s.flip ? -1 : 1), pin = s.words && tall ? [.5, 1] : s.pin || [.5, .5];
     if (s.drive) x += s.drive(put) * bx; film.draw(0, tex, { at: [x + (s.hold ? eye[0] : 0), y, Z], size: [W, H], pin: s.flip ? [1 - pin[0], pin[1]] : pin, turn: (s.turn || 0) + sway, a: [s.haze || 0, 0, 0, (s.shade ?? .42) * clamp((ahead - 2) / 4)] /* the shadow goes as you come close: it lies on what is behind */, b: [0, 0, (s.flip ? -1 : 1) * .012 / Math.max(1, ratio), .014], ink: [s.air || p.air || [0, 0, 0], [1, 1, 1], [1, 1, 1]], alpha: near });
     if (s.near && !exploded) { const c = ease(.62, .4, ahead / s.z), n = w > 0 && film.sheet(s.n + '-near').tex, [l, d, rr, u] = s.near; if (c && n) film.draw(0, n, { at: [x, y, Z], size: [W * (rr - l), H * (u - d)], pin: [(pin[0] - l) / (rr - l), (pin[1] - d) / (u - d)], alpha: near * c }); } /* walking into the gate: a plate of just the archway, cut finer, takes over */
-    if (exploded) film.draw(8, null, { at: [x, y, s.z], size: [W, H], pin: s.flip ? [1 - pin[0], pin[1]] : pin, turn: s.turn || 0, alpha: exploded * near * .35 });
+    if (exploded) film.draw(8, null, { at: [x, y, s.z], size: [W, H], pin: s.flip ? [1 - pin[0], pin[1]] : pin, turn: s.turn || 0, alpha: exploded * near * .12 });
   }); film.k = 1;
 }
 
