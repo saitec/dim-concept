@@ -11,7 +11,7 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Gateway of India](https://commons.wikimedia.org/wiki/File%3AGateway_of_India_2013-09-23_04-20-39.jpg) | Pracheta.mishra | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Charminar](https://commons.wikimedia.org/wiki/File%3AChar_Minar_1.jpg) | Rangan Datta Wiki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Lotus Mahal, Hampi](https://commons.wikimedia.org/wiki/File%3AFlat_elevation_of_Lotus_Mahal%2C_Hampi_%28Closeup%29.jpg) | iMahesh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) (what the drawn bridge was checked against) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Big Temple, Thanjavur](https://commons.wikimedia.org/wiki/File%3A%22A_Royal_View_of_The_Big_Temple%22.JPG) | Thamizhpparithi Maari | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
