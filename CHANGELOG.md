@@ -2,6 +2,17 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 14, 26 Dec: painted skies
+
+- **Skies, hills and jungle** now come out of old paintings from the Cleveland Museum of Art, printed in each city's colours. The flat sun rays and egg clouds are gone.
+- **The awards corridor is a real hall now.** The painted pillars from the photograph run all the way down as you walk.
+- **Up close it stays sharp:** the engraving gets finer as you come near.
+- **A whole engraved talipot palm** from the 1678 plant book.
+- **Headlines** make room for the monuments, and look printed.
+- **Films** are printed too, with a play mark. **Flags** are bigger on a phone.
+- **`npm run shots`** also takes the still pictures people see when 3D is off.
+- **Out:** the Mumbai skyline and Hyderabad street clips.
+
 ## Going live, 25 Dec
 
 - **New folders.** The site is in `apps/web`, the tools are in `packages`. The site itself did not change.

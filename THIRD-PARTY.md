@@ -18,16 +18,28 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 
 The two door pillars in Thanjavur come from the Thanjavur photograph.
 
+## Paintings
+From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/). `packages/paper/paint.py` takes a piece of each and prints it in the colours of the place.
+
+| Painting | Used for |
+|---|---|
+| [Henri Rousseau, Outskirts of Paris, c. 1897 to 1905](https://clevelandart.org/art/1929.951) | `sky_delhi`, `puff1` |
+| [John Constable, Branch Hill Pond, Hampstead, 1828](https://clevelandart.org/art/1972.48) | `sky_mumbai` |
+| [Gustave Courbet, Panoramic View of the Alps, 1877](https://clevelandart.org/art/1964.420) | `sky_hyderabad` |
+| [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hampi` |
+| [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur` |
+| [Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908](https://clevelandart.org/art/1949.186) | `jungle` |
+| [Alexandre Pau de St. Martin, View of Saint-Cloud, 1809](https://clevelandart.org/art/1977.121) | `hills` |
+| [Thomas Cole, View of Schroon Mountain, 1838](https://clevelandart.org/art/1917.1335) | `mountain` |
+
 ## Footage
 From Pexels, under the Pexels licence.
 
 | Clip | By |
 |---|---|
 | [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/) | Nitesh Kamboj |
-| [Mumbai skyline](https://www.pexels.com/video/20689035/) | Puneet Singh Rawat |
 | [Sea](https://www.pexels.com/video/drone-view-of-big-waves-rushing-to-the-shore-3571264/) | Enrique |
 | [Train](https://www.pexels.com/video/a-view-from-the-moving-train-4027449/) | Sanjeeth Nayak |
-| [Hyderabad street](https://www.pexels.com/video/5301175/) | Mustafa Ikram Ali |
 | [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/) | name not found, check the page |
 | [Kerala river](https://www.pexels.com/video/6203545/) | LAMRATH CA |
 | [Bridge near Kanyakumari](https://www.pexels.com/video/drone-footage-of-manakudy-bridge-in-kanyakumari-india-16591303/) | Aeronaut Pilot |
@@ -47,7 +59,7 @@ Hortus Malabaricus, Amsterdam 1678 to 1693, made in Kerala. Wellcome Collection,
 - [Malabar nutmeg](https://commons.wikimedia.org/wiki/File%3AA_plant_%28Myristica_malabarica%29%3B_branch_with_fruit%2C_kernels%2C_Wellcome_V0042600.jpg), `p_nutmeg`
 - [Dolichandrone](https://commons.wikimedia.org/wiki/File%3ACittwodi%2C_Hawar_or_Manchingi_%28Dolichandrone_falcata_Seem.%29%3B_Wellcome_V0042661.jpg), `p_pods`
 - [Talipot leaves](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Table_1%2C_Hortus_Indicus_Malabaricus_Wellcome_L0075646.jpg), `p_fan`
-- [Talipot palm](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Tab._2%2C_Vol._3_Hortus_Indicus_Malabaricus_Wellcome_L0075645.jpg), `p_talipot`
+- [Talipot palm](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Tab._3%2C_Vol._3_Hortus_Indicus_Malabaricus_Wellcome_L0075644.jpg), `p_talipot`
 
 ## Birds
 T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.

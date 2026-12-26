@@ -19,7 +19,7 @@ def lift(k,keep=.02,bird=False,H=1300):
         if st[i,4]<400: m[l==i]=0
     y,x=np.where(m); s=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); m=m[s]; c=n[s].clip(0,1)
     hsv=cv2.cvtColor((c*255).astype('u1'),cv2.COLOR_BGR2HSV).astype('f4'); hsv[...,1]=(hsv[...,1]*1.35).clip(0,255); hsv[...,2]=255*((hsv[...,2]/255).clip(0,1)**1.12); c=cv2.cvtColor(hsv.clip(0,255).astype('u1'),cv2.COLOR_HSV2BGR)
-    o=rim(c,cv2.GaussianBlur(m.astype('f4'),(0,0),1.2),r=7); cv2.imwrite(f'cut/{k}.png',o); return o
+    o=rim(c,cv2.GaussianBlur(m.astype('f4'),(0,0),1.2),r=3); cv2.imwrite(f'cut/{k}.png',o); return o
 if __name__=='__main__':
     t=[]
     for k in sys.argv[1:]:

@@ -25,7 +25,7 @@ def engrave(im,ink=(74,46,22),paper=(214,236,246),gap=7.,sat=1.5,light=1.,tint=N
     h=np.maximum(h,np.clip((np.clip(D*1.5-.82,0,.55)-rule(-.9,gap))*gap*.55+.5,0,1))
     k=np.maximum((1-e)*lines,h*.8*hatch)[...,None]; I=np.array(ink,'f4')/255
     return ((wash*(1-k)+I*k).clip(0,1)*255).astype('u1')
-def rim(bgr,m,r=9,cream=(222,240,248),foot=None):
+def rim(bgr,m,r=4,cream=(222,240,248),foot=None):
     """scissors: a paper edge round the piece, cut a little loosely"""
     p=r*3; bgr=cv2.copyMakeBorder(bgr,p,p,p,p,cv2.BORDER_REPLICATE); m=cv2.copyMakeBorder(m.astype('f4'),p,p,p,p,cv2.BORDER_CONSTANT,value=0)
     if foot: m[p+int(foot):]=0
