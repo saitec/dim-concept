@@ -7,6 +7,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The Pamban Bridge is the real one**, cut from a photograph by colour, so you see the sea through every gap in the steel. The drawn one is gone.
 - **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
 - **The two gates you walk through have a close-up plate.** Before, the Charminar was blown up four times and its lines turned to worms. Now a finer cut of just the archway takes over as you walk in.
+- **Sound is a speaker** now. The crossed-out word looked like a mistake.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.
 - **Skies are two colours and a line.** One for the air, one for the cloud, and every shade between them is made by the engraver's line. No more camouflage.

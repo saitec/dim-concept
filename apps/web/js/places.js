@@ -35,7 +35,7 @@ export const PLACES = [
     { n: 'hyderabad', near: [.1698, .0108, .8296, .4], z: 12, gate: [.5, .1], y: -1.1, h: .96, w: .6, pin: FOOT, tall: { h: .77, w: .82 } },
     { n: 'auto', z: 8, x: -1.5, y: -1, h: .34, w: .55, pin: FOOT, drive: ({ q, w }) => 2.9 * q + w * 2, tall: { h: .24, w: .6 } },
     { n: 'jungle', z: 6.6, x: -1.04, y: -1.12, h: 0.7, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.34, w: .5 } }, { n: 'jungle', z: 6.2, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.4, w: .5 } },
-    { n: 'p_hibiscus', z: 5.4, x: 1.02, y: -.98, h: .5, w: .55, sway: .012, tall: { h: .4, w: .8, y: -.9 } }, { n: 'b_parakeet', z: 4.6, x: .8, y: -.3, h: .64, w: .4, sway: .02, tall: { h: .34, x: .94, y: -.02 } } ] },
+    { n: 'p_hibiscus', z: 5.4, x: 1.02, y: -.98, h: .5, w: .55, sway: .012, tall: { h: .4, w: .8, y: -.9 } }, { n: 'b_parakeet', z: 4.6, x: .62, y: -.36, h: .5, w: .4, sway: .02, tall: { h: .34, x: .94, y: -.02 } } ] },
   { id: 'hampi', name: 'Hampi', lat: 15.32, stay: 2.2, air: [.35, .66, .56], seed: 5, sheets: [
     { n: 'sky_hampi', back: true, z: 60, ink: [[.93, .7, .32], [.99, .84, .42], [1, 1, 1]] },
     { n: 'mountain', z: 24, x: -.55, y: -1.1, h: .86, w: 1, pin: FOOT, haze: .1, tall: { h: .5, w: 1.6 } }, { n: 'hills', z: 22, x: .6, y: -1.2, h: .62, w: 1.4, pin: FOOT, flip: true, haze: .1, tall: { h: .36, w: 1.8 } },
