@@ -2,6 +2,111 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 20, 26 Dec: one hand
+
+- **The Pamban Bridge is the real one**, cut from a photograph by colour, so you see the sea through every gap in the steel. The drawn one is gone.
+- **The bridge is red now**, with paper round the outside only. Before, every strut had a white edge and it turned to mush, and dark steel got lost in the sea.
+- **The dog in the tuxedo is up sooner** at Hampi, with the play button off its nose.
+- **The dots on the right sit on a paper strip**, so leaves don't swallow them. On phones the birds are whole.
+- **Tears are one clean line** with a thin paper lip. No more loose islands of paper.
+- **The temple stands alone.** The two pale door posts beside it are gone.
+- **More to see:** the engine shows its wheels, the boat shows its prow, and a phone gets a longer piece of the bridge.
+- **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
+- **The two gates you walk through have a close-up plate.** Before, the Charminar was blown up four times and its lines turned to worms. Now a finer cut of just the archway takes over as you walk in.
+- **Sound is a speaker** now. The crossed-out word looked like a mistake.
+- **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
+- **Birds and plants went through the same press** as the monuments: same ink, same lines.
+- **Skies are printed on your own screen.** The file only holds the soft shapes of a painter's clouds. The site cuts the edge and rules the lines itself, once per sky, so they are sharp at any size. Before, the lines were part of a picture, and stretching it made them blurry.
+- **The opening starts nearly put together**, so you see the gate and not loose pieces. The gate stands on the edge of the screen, and the birds sit in the sky.
+- **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
+- **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
+- **The awards hall is lit by its own lamps.** The pillars glow at the foot and go dark above.
+- **The brands scene has room**: flags hang higher, the houseboat sits clear below them.
+- **Real kites in the sky**, drawn feather by feather. They beat, glide and stay off the words and the monuments. The old birds were cut from video and came out torn.
+- **The whole Pamban Bridge**, drawn bar by bar and rivet by rivet, standing on stone piers in the sea. Both lifting towers are in the picture. It replaces a cut-out photo that had no feet.
+- **Clouds drawn puff by puff**: bright crests with ruled shade behind them, sharp at any size, in place of the soft shapes. The bridge's cut end is off the screen too.
+- **A whole houseboat at Alappuzha**: a kettuvallam with a stitched hull and a woven roof sails under the brand flags, where there used to be the tip of a boat.
+- **The gates hold up when you walk into them**: the wall round the Charminar's arch and the stones of India Gate are drawn clean, measured from the photographs (`packages/paper/surround.py`). Enlarged, the photographs went to lumps.
+- **One engraver for everything**: every cut-out, whether it came from a photograph, a painting or a plate, now gets the same few tones and the same ruled shade. The flags are held by pegs.
+- **The opening on a phone has air**: the headline stands clear of the gate.
+- **A blue flycatcher** sits in front of the steel bridge, where there was only water.
+- **The steel bridge lies level** over the sea instead of running uphill, the muddled hut at its near end is gone, and phones see its tower, big. Each phone number has its own line.
+- **On phones** the parakeet keeps its head.
+- **Cards sit on different paper**: rain grey, sand, marigold or plain cream.
+- **The Gateway plaque says George V again.** A joint in the stone had printed as an extra I.
+- **The Gateway is a third bigger on phones**, so there is less empty cloud over it.
+- **The steel bridge** has no paper scraps between its beams, and its far pier stands in the water.
+- **No birds on the last headline**, the brand strings run off both edges of the screen, and more of the boat shows.
+- **The railway bridge is cleaner**: solid shadows and clear joints, where the stone used to be speckled all over.
+- **The hills in the opening have a torn edge** in place of a ruler-straight one, and birds fly over the last stop.
+- **Clouds look like clouds.** Each one keeps the place its painter gave it, but it's piled up from round puffs, and every puff has its own light side.
+- **Tidied:** the brands keep off the edges of a phone when the boat sways, the box lines in the opening are gone, and so is a scrap of sky above the statue.
+- **The boat** no longer covers the bottom row of brands.
+- **On phones** three strings of brands show at once, and the statue at the end is bigger, in front of a cloud.
+- **The opening fills the screen on a laptop too**, and the pillars in the hall stand on the floor.
+- **The Charminar's gate opens along its front edge**, so the next city fills the whole arch as you walk in. Before, most of it was a dark wall.
+- **Slow computers get fewer pixels sooner.** The old check skipped the slowest frames, so the machines that needed it most never got it.
+- **The sea is drawn in line.** The footage under it only tints it now.
+- **Quicker to draw:** each kind of sheet has its own small program, so a sheet only runs its own part.
+- **Phones:** the opening fills the screen, and Mumbai shows its storm.
+
+## Round 19, 26 Dec: skies ruled with a straight edge
+
+- **The skies are engraved, not mapped.** Before, their lines bent round the clouds and it looked like a contour map. Now it's straight ruled lines, thick in the dark and gone where a cloud is lit, over the painter's own clouds.
+- **The awards headline hangs in the middle of the hall**, over the lamps. The Gateway stands in the sea on phones, and the birds on the right show their whole selves.
+- **The end is bigger.** The statue at Kanyakumari grew and moved in from the edge.
+- **Flags stay inside the phone**, and the two rows on a laptop don't overlap.
+- **Proper quote marks** in the headlines, the place dots sit on a strip of paper, and the hall behind the awards headline is darker.
+
+## Round 18, 26 Dec: one printing press
+
+- **The whole picture goes through one press.** One ink for every dark, one key line round every edge, one sheet of paper. Before this, a train from a photo and a bird from a 300 year old plate looked like they came from two books. The press is a last small shader in `film.js`.
+
+- **Every sky is an engraving now.** Five flat tones with cut edges, and lines that bend round the clouds. They were blurred paintings with stripes on top.
+- **The Pamban Bridge is drawn, beam by beam,** and stands on stone piers in the sea. The filtered photo is gone.
+- **The opening** is closer and clearer. The hibiscus no longer buries the auto.
+- **The corridor** has a floor right up to the pillars, so they stand on something.
+- **Netflix and Gold Winner** hang on the first row, which waits for you. The card names them, so you should see them.
+- **Charminar and Thanjavur** sit lower on phones, clear of the headline.
+
+## Round 17, 26 Dec: one engraver
+
+- **Hills, mountains, clouds and skies** now go through the same engraver as the monuments. They used to be soft paint next to sharp ink.
+- **The viaduct is drawn, block by block.** No photo in it. The arches are real holes and you see the valley through them.
+- **Walking through the Charminar,** the dark of the arch has scraped lines instead of flat purple.
+- **India Gate** is cut larger, so it stays sharp when you walk into it.
+- **The Pamban Bridge** stands in the water. **The rain** falls behind the headline. **The dots** on the right lost their slab.
+
+## Round 16, 26 Dec: a proper ending
+
+- **Thiruvalluvar has a face now.** The statue at the tip of India is cut from a close photo, and he is big.
+- **Kerala is one stack of paper:** a painted rain sky, cut waves, and the boat you sit in. The sunrise is painted too. Two videos are gone.
+- **Logos with small print** hang last. The sharp ones come first.
+- **The viaduct** lost its speckle, and the hills run on behind the train.
+- **The way through a monument** opens sooner.
+
+## Round 15, 26 Dec: cut and layered, no filters
+
+- **The train is a real one.** A Nilgiri steam engine rolls onto a Ghats bridge, cut out of paper and driven by your scroll.
+- **The Pamban Bridge** stands over rows of paper sea. Both used to be filtered video.
+- **Torn edges** look torn. Cards, holes and flags too.
+- **River and sunrise** went through the engraver again, without the blocky patches.
+- **Botanical cut-outs** lost the white bits between the leaves.
+- **Thanjavur's sky** is brick, not red.
+- **Out:** the train and road bridge clips.
+
+## Round 14, 26 Dec: painted skies
+
+- **Skies, hills and jungle** now come out of old paintings from the Cleveland Museum of Art, printed in each city's colours. The flat sun rays and egg clouds are gone.
+- **The awards corridor is paper too.** Painted pillars with lions, cut from the photograph, stand down both sides.
+- **Client logos are clean.** Small print no longer breaks up.
+- **Up close it stays sharp:** the engraving gets finer as you come near.
+- **A whole engraved talipot palm** from the 1678 plant book.
+- **Headlines** make room for the monuments, and look printed.
+- **Films** are printed too, with a play mark. **Flags** are bigger on a phone.
+- **`npm run shots`** also takes the still pictures people see when 3D is off.
+- **Out:** the Mumbai skyline and Hyderabad street clips.
+
 ## Going live, 25 Dec
 
 - **New folders.** The site is in `apps/web`, the tools are in `packages`. The site itself did not change.

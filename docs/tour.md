@@ -22,7 +22,7 @@ The sky tears open on Mumbai.
 
 ## Mumbai
 
-Rain, paper waves, the real skyline.
+Rain, paper waves, a kingfisher, and a storm off an old oil painting.
 
 <img src="screenshots/04-mumbai-laptop.jpg" alt="Mumbai on a laptop" width="72%"> <img src="screenshots/04-mumbai-phone.jpg" alt="Mumbai on a phone" width="19%">
 

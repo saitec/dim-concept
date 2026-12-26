@@ -11,27 +11,34 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Gateway of India](https://commons.wikimedia.org/wiki/File%3AGateway_of_India_2013-09-23_04-20-39.jpg) | Pracheta.mishra | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Charminar](https://commons.wikimedia.org/wiki/File%3AChar_Minar_1.jpg) | Rangan Datta Wiki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Lotus Mahal, Hampi](https://commons.wikimedia.org/wiki/File%3AFlat_elevation_of_Lotus_Mahal%2C_Hampi_%28Closeup%29.jpg) | iMahesh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) (what the drawn bridge was checked against) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Big Temple, Thanjavur](https://commons.wikimedia.org/wiki/File%3A%22A_Royal_View_of_The_Big_Temple%22.JPG) | Thamizhpparithi Maari | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| [Kanyakumari statue and rock](https://commons.wikimedia.org/wiki/File%3AKanyakumari_Sunrise.jpg) | Gopinath Sivanesan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Thiruvalluvar Statue, Kanyakumari](https://commons.wikimedia.org/wiki/File%3AThiruvalluvar_Statue%2C_Kanyakumari_2014_%285%29.jpg) | Vinayaraj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-The two door pillars in Thanjavur come from the Thanjavur photograph.
+## Paintings
+From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/). `packages/paper/paint.py` takes a piece of each and prints it in the colours of the place.
+
+| Painting | Used for |
+|---|---|
+| [Henri Rousseau, Outskirts of Paris, c. 1897 to 1905](https://clevelandart.org/art/1929.951) | `sky_hampi`, `puff1` |
+| [John Constable, Branch Hill Pond, Hampstead, 1828](https://clevelandart.org/art/1972.48) | `sky_mumbai`, `sky_kanya` |
+| [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hyderabad`, `sky_train`, `sky_kerala` |
+| [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur` |
+| [Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908](https://clevelandart.org/art/1949.186) | `jungle` |
+| [Alexandre Pau de St. Martin, View of Saint-Cloud, 1809](https://clevelandart.org/art/1977.121) | `hills` |
+| [Thomas Cole, View of Schroon Mountain, 1838](https://clevelandart.org/art/1917.1335) | `mountain` |
 
 ## Footage
 From Pexels, under the Pexels licence.
 
 | Clip | By |
 |---|---|
-| [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/) | Nitesh Kamboj |
-| [Mumbai skyline](https://www.pexels.com/video/20689035/) | Puneet Singh Rawat |
+| [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/), no longer shown: the kites are drawn now | Nitesh Kamboj |
 | [Sea](https://www.pexels.com/video/drone-view-of-big-waves-rushing-to-the-shore-3571264/) | Enrique |
-| [Train](https://www.pexels.com/video/a-view-from-the-moving-train-4027449/) | Sanjeeth Nayak |
-| [Hyderabad street](https://www.pexels.com/video/5301175/) | Mustafa Ikram Ali |
-| [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/) | name not found, check the page |
-| [Kerala river](https://www.pexels.com/video/6203545/) | LAMRATH CA |
-| [Bridge near Kanyakumari](https://www.pexels.com/video/drone-footage-of-manakudy-bridge-in-kanyakumari-india-16591303/) | Aeronaut Pilot |
-| [Sunrise](https://www.pexels.com/video/4731823/) | Anna Zacharewicz |
+| [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/), no longer shown | name not found, check the page |
 | [Auto rickshaw](https://www.pexels.com/video/india-gate-from-across-the-road-in-new-delhi-india-20794146/) | In Old News LLC |
 | [Lamp](https://www.pexels.com/video/close-up-shot-of-a-lighted-diya-3903611/) | Jyoti Pur |
 
@@ -45,9 +52,8 @@ Hortus Malabaricus, Amsterdam 1678 to 1693, made in Kerala. Wellcome Collection,
 - [Connarus](https://commons.wikimedia.org/wiki/File%3AConnarus_pinnatus_Lam.%3B_branch_with_flowers_and_fruit_and_se_Wellcome_V0042656.jpg), `p_kino`
 - [Thottea](https://commons.wikimedia.org/wiki/File%3AA_species_of_Thottea%3B_branch_with_flowers_and_pods_and_separ_Wellcome_V0042660.jpg), `p_long`
 - [Malabar nutmeg](https://commons.wikimedia.org/wiki/File%3AA_plant_%28Myristica_malabarica%29%3B_branch_with_fruit%2C_kernels%2C_Wellcome_V0042600.jpg), `p_nutmeg`
-- [Dolichandrone](https://commons.wikimedia.org/wiki/File%3ACittwodi%2C_Hawar_or_Manchingi_%28Dolichandrone_falcata_Seem.%29%3B_Wellcome_V0042661.jpg), `p_pods`
 - [Talipot leaves](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Table_1%2C_Hortus_Indicus_Malabaricus_Wellcome_L0075646.jpg), `p_fan`
-- [Talipot palm](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Tab._2%2C_Vol._3_Hortus_Indicus_Malabaricus_Wellcome_L0075645.jpg), `p_talipot`
+- [Talipot palm](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Tab._3%2C_Vol._3_Hortus_Indicus_Malabaricus_Wellcome_L0075644.jpg), `p_talipot`
 
 ## Birds
 T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
@@ -59,7 +65,11 @@ T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
 - [Owl](https://commons.wikimedia.org/wiki/File%3AScopsTuniaJerdon.jpg), `b_owl`, drawn by Miller
 - [Paradise flycatcher](https://commons.wikimedia.org/wiki/File%3ATerpsiphoneParadisiJerdon.jpg), `b_flycatcher`
 
-Clouds, waves, rain, torn paper and sun rays are drawn by code.
+The houseboat at Alappuzha is drawn in code (`packages/paper/houseboat.py`), no photograph behind it. The boat photo credited above is still in the folder but no longer on screen.
+
+The railway viaduct is built and lit in Blender (`packages/paper/viaduct.py`) and faced with two scanned stones from Poly Haven, [Castle Wall Slates](https://polyhaven.com/a/castle_wall_slates) and [Large Sandstone Blocks 01](https://polyhaven.com/a/large_sandstone_blocks_01), CC0.
+
+Waves, rain, torn paper and sun rays are drawn by code.
 
 ## The rest
 - **Cutting out:** subjects were lifted from photographs with BiRefNet lite, MIT. The model is not in this repo. No picture or clip on this site was made by an image or video generator.
