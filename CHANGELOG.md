@@ -2,6 +2,13 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 19, 26 Dec: skies ruled with a straight edge
+
+- **The skies are engraved, not mapped.** Before, their lines bent round the clouds and it looked like a contour map. Now it's straight ruled lines, thick in the dark and gone where a cloud is lit, over the painter's own clouds.
+- **The end is bigger.** The statue at Kanyakumari grew and moved in from the edge.
+- **Flags stay inside the phone**, and the two rows on a laptop don't overlap.
+- **Proper quote marks** in the headlines, the place dots sit on a strip of paper, and the hall behind the awards headline is darker.
+
 ## Round 18, 26 Dec: one printing press
 
 - **The whole picture goes through one press.** One ink for every dark, one key line round every edge, one sheet of paper. Before this, a train from a photo and a bird from a 300 year old plate looked like they came from two books. The press is a last small shader in `film.js`.

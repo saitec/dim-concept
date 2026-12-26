@@ -3,18 +3,18 @@
 export const HEADLINES = [
   ['Go down', '{south.}'],
   ['Your map has a', 'bottom {half.}'],
-  ['{"Hello"}', "won't do."],
+  ['{“Hello”}', 'won’t do.'],
   ['Films that speak', 'the {language.}'],
   ['{What} are we', 'building?'],
   ['The top brands', '{came along.}'],
   ['150+ {awards.}', 'One lamp each.'],
-  ["That's as far south", 'as it goes. Now, {up.}'],
+  ['That’s as far south', 'as it goes. Now, {up.}'],
 ];
 // Tamil, Telugu, Kannada, Malayalam, the way people say it
 export const SAY = {
   'south.': ['தெற்கே.', 'దక్షిణానికి.', 'ದಕ್ಷಿಣಕ್ಕೆ.', 'തെക്കോട്ട്.'],
   'half.': ['பாதி.', 'సగం.', 'ಅರ್ಧ.', 'പാതി.'],
-  '"Hello"': ['"வணக்கம்"', '"నమస్కారం"', '"ನಮಸ್ಕಾರ"', '"നമസ്കാരം"'],
+  '“Hello”': ['“வணக்கம்”', '“నమస్కారం”', '“ನಮಸ್ಕಾರ”', '“നമസ്കാരം”'],
   'What': ['என்ன', 'ఏం', 'ಏನು', 'എന്ത്'],
   'language.': ['மொழி.', 'భాష.', 'ಭಾಷೆ.', 'ഭാഷ.'],
   'came along.': ['வந்தாச்சு.', 'వచ్చేశాయి.', 'ಬಂದವು.', 'വന്നു.'],
