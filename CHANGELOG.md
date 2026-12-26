@@ -22,6 +22,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
 - **The palace and the big temple are cut again** with lighter ink, so you can see the building.
 - **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **The temple at Thanjavur is drawn again**, storey by storey, over its own photo. It used to print as mush.
 - **You can see the rickshaw driver now.** Somebody stood behind him in the photo and the two printed as one blot.
 - **The Charminar's ledge is drawn again**, so it stays sharp when you're right under it.
 - **Brand flags are real paper**: torn, folded and pegged to a thicker rope.

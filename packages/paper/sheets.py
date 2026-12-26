@@ -41,11 +41,13 @@ B=dict(  # name: height, straight cut at the foot, inks
  mumbai=(1400,.925,dict(ink=(78,46,18),tint=(84,178,244),sat=1.5,light=1.35,burin=.26)),
  hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9,burin=.34)),
  hampi=(1200,.94,dict(ink=(66,42,40),tint=(70,150,250),sat=1.4,light=2.2,lines=.72,hatch=.85,burin=.3)),
- thanjavur=(1500,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.5,light=2.75,lines=.6,hatch=.82,burin=.3)),
+ thanjavur=(1900,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.5,light=2.75,lines=.6,hatch=.82,burin=.3)),
  boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7)),
  auto=(760,None,dict(ink=(40,40,20),sat=1.6,light=1.9,gap=6)))
 for k,(H,f,o) in B.items():
     if not need(k): continue
+    if k=='thanjavur': # drawn again over the photograph: see tower.py
+        import tower; m0=cv2.imread('cut/thanjavur-m.png',0); m0[int(f*m0.shape[0]):]=0; y,x=np.where(m0>90); at=(max(0,x.min()-6),max(0,y.min()-6)); fz=H/(y.max()+6-at[1]); c,m,o=piece(k,H,f,**o); save(k,rim(tower.draw(engrave(c,**o),m,at,fz),m,r=5),q=74); continue
     if k=='auto':
         c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
     c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
