@@ -36,15 +36,14 @@ B=dict(  # name: height, straight cut at the foot, inks
  delhi=(1900,.915,dict(ink=(66,28,58),tint=(84,112,238),sat=1.3,light=1.75,lines=.55,hatch=.8)),
  mumbai=(1400,.925,dict(ink=(78,46,18),tint=(84,178,244),sat=1.5,light=1.35,burin=.26)),
  hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9,burin=.34)),
- hampi=(1200,.94,dict(ink=(66,42,20),tint=(70,150,250),sat=1.3,light=1.35)),
- thanjavur=(1500,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.4,light=2.5,lines=.6)),
- boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7)),
- auto=(760,None,dict(ink=(40,40,20),sat=1.6,light=1.9,gap=6)))
+ hampi=(1200,.94,dict(ink=(66,42,40),tint=(70,150,250),sat=1.4,light=2.2,lines=.72,hatch=.85,burin=.3)),
+ thanjavur=(1900,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.5,light=2.75,lines=.6,hatch=.82,burin=.3)),
+ boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7))) # the rickshaw is built in auto.py, the pillar in pillar.py
 for k,(H,f,o) in B.items():
     if not need(k): continue
-    if k=='auto':
-        c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
-    c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
+    if k=='thanjavur': # drawn again over the photograph: see tower.py
+        import tower,wear; m0=cv2.imread('cut/thanjavur-m.png',0); m0[int(f*m0.shape[0]):]=0; y,x=np.where(m0>90); at=(max(0,x.min()-6),max(0,y.min()-6)); fz=H/(y.max()+6-at[1]); c,m,o=piece(k,H,f,**o); save(k,wear.wear(rim(tower.draw(engrave(c,**o),m,at,fz),m,r=5),**wear.SET[k]),q=74); continue
+    c,m,o=piece(k,H,f,**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
 # you walk right through two of the gates, so the stone round the gate has a second plate, cut three times finer. Prints where it sits on its sheet
 for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.9,dict(gap=13,burin=.26)),('delhi',(.26,.38,.74,1),1.7,dict(gap=11,lines=.8,hatch=.9))):
     if not need(k+'-near'): continue
@@ -55,21 +54,49 @@ for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.9,dict(gap=13,burin=.
     e=rim(engrave(c,**(o|ov)),m,r=int(r*z)); p=int(r*z)*3; e=e[p:-p,p:-p]; h,w=e.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4'); e[...,3]=(e[...,3]*np.clip(np.minimum(np.minimum(xx,w-1-xx),yy)/90,0,1)).astype('u1')
     e=arch(redraw(e,ARCH)) if k=='hyderabad' else stone(e)
     cv2.imwrite(f'out/{k}-near.webp',e,[64,34]); print(k+'-near',e.shape,os.path.getsize(f'out/{k}-near.webp')//1024,'KB  near:',[round(v,4) for v in ((q[0]-X)/W_,1-(q[3]-Y)/H_,(q[2]-X)/W_,1-(q[1]-Y)/H_)])
+if need('road'): # something for the rickshaw to drive on: tar, a painted kerb and a dashed line, drawn here
+    H,W=400,3300; yy,xx=np.mgrid[0:H,0:W].astype('f4'); g=lambda s: cv2.GaussianBlur(np.random.default_rng(int(s)).random((H,W)).astype('f4'),(0,0),s); n=lambda s: (lambda q:(q-q.mean())/(q.std()+1e-6))(g(s)); wob=n(26)*1.6
+    c=np.empty((H,W,3),'f4'); c[:]=(92,70,66); c+=n(2)[...,None]*4; y=yy+wob; l=np.abs(((y+xx*.02+n(9)*1.2)/7.5)%1-.5)*2; c=np.where(((l>.72+.1*n(14))&(y>62))[...,None],c*.62,c); k=y<44; c=np.where(k[...,None],np.where(((xx+yy*.35)//92%2>0)[...,None],np.float32((44,40,46)),np.float32((206,232,242))),c)
+    c=np.where(((y>44)&(y<56))[...,None],np.float32((40,28,34)),c); face=(y>30)&(y<44); c=np.where(face[...,None],c*.72,c); dash=(np.abs(y-150-n(20)*1.2)<9)&(((xx-yy*.5)%300)<170); c=np.where(dash[...,None],np.float32((196,226,238))+n(3)[...,None]*6,c)
+    m=((yy>6+n(40)*1.5)).astype('f4'); save('road',rim(c.clip(0,255).astype('u1'),m,r=5),q=80)
+if need('rails'): # a rail on sleepers on a bed of stones, so the engine stands on a track and not on a wall
+    H,W=78,4000; R=np.random.default_rng(4); c=np.full((H,W,3),(48,34,44),'u1'); m=np.zeros((H,W),'f4'); yy,xx=np.mgrid[0:H,0:W]
+    for _ in range(4200): # the stones
+        x,y,s=R.integers(0,W),int(R.uniform(48,H+3)),R.uniform(6,11); a=np.sort(R.uniform(0,6.28,6)); q=np.int32(np.c_[x+np.cos(a)*s*1.25,y+np.sin(a)*s*.8]); t=R.uniform(.72,1.1); cv2.fillPoly(c,[q],tuple(min(255.,v*t) for v in (168,206,224)),cv2.LINE_AA); cv2.polylines(c,[q],True,(48,34,44),2,cv2.LINE_AA)
+    m[yy>46+4*np.sin(xx/37.)+2*np.sin(xx/11.)]=1
+    for x in range(-20,W,96): cv2.rectangle(c,(x,32),(x+58,54),(58,96,168),-1); cv2.rectangle(c,(x,32),(x+58,54),(48,34,44),4); m[30:56,max(0,x-2):x+61]=1
+    c[4:34]=(88,66,72); c[4:13]=(214,234,242); c[13:16]=(48,34,44); c[30:34]=(48,34,44); m[3:34]=1
+    save('rails',rim(c,m,r=3),q=80)
 if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
-    yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')
-    y,x=np.where(m>.4); c,m=c[y.min():y.max()+1,x.min():],m[y.min():y.max()+1,x.min():]; f=2300/c.shape[1]; c,m=(cv2.resize(q,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for q in (c,m)); save('loco',rim(engrave(c,ink=(66,30,24),sat=1.7,light=1.9,gap=6,lines=.9),one(m),r=5),q=76)
+    yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; was=m.copy(); m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')
+    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(95,95)); low=cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,k)/255.; m=np.where(yy>.6*H,low,m).astype('f4'); f=cv2.GaussianBlur(np.clip(was*2,0,1).astype('f4'),(0,0),2)[...,None]; c=np.where((yy>.6*H)[...,None],c*f+np.array((44,30,38))*(1-f),c).clip(0,255).astype('u1') # under the engine is one dark shape: the gaps between rods and wheels came out as scraps of white paper
+    y,x=np.where(m>.4); c,m=c[y.min():y.max()+1,x.min():],m[y.min():y.max()+1,x.min():]; f=2300/c.shape[1]; c,m=(cv2.resize(q,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for q in (c,m)); save('loco',rim(engrave(c,ink=(66,30,24),sat=1.3,light=1.9,gap=6,lines=.9),one(m),r=5),q=76)
 if need('statue'): # Thiruvalluvar on his rock. The floodlight towers are cut away; the waves cover his feet
     c=cv2.imread('cut/valluvar-c.png'); m=np.clip((cv2.imread('cut/valluvar-m.png',0)/255.-.35)*3.3,0,1).astype('f4'); H,W=m.shape; m[int(.69*H):]=0; m[int(.66*H):,:int(.31*W)]=0; m[int(.66*H):,int(.555*W):]=0; m[:int(.088*H)]=0; m=one(m); y,x=np.where(m>.4); q=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); c,m=c[q],m[q]; f=1500/c.shape[0]; c,m=(cv2.resize(k,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for k in (c,m))
     save('statue',rim(engrave(c,ink=(66,24,48),tint=(96,150,246),sat=1.2,light=2.5,gap=7,lines=.8),m,r=4),q=78)
-if need('pillar'): # the nearest pillar on the right of the corridor, with its lion
-    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; X,Y=int(.7*W),0; c=c[:int(.72*H),X:]; k=.45
-    p=[(598,72),(602,48),(624,34),(655,26),(692,26),(716,44),(727,62),(732,40),(748,22),(770,28),(790,36),(826,48),(842,74),(846,120),(838,150),(868,158),(905,157),(1000,154),(1019,166),(1012,240),(1010,325),(988,328),(988,400),(1027,402),(1030,497),(1004,502),(1008,580),(1036,584),(1036,897),(791,894),(789,746),(822,738),(828,706),(822,640),(818,552),(816,470),(756,404),(758,384),(742,368),(748,340),(722,324),(704,288),(688,278),(682,250),(684,196),(700,176),(684,164),(652,186),(648,140),(620,142),(606,104)]
-    m=np.zeros(c.shape[:2],'u1'); cv2.fillPoly(m,[np.array([((x-518)/k,y/k) for x,y in p],'i4')],1); e=cv2.convertScaleAbs(c,alpha=1.25,beta=8); e=engrave(e,ink=(70,24,40),sat=1.7,light=1.3,gap=8,lines=.7); save('pillar',rim(e,cv2.GaussianBlur(m.astype('f4'),(0,0),2),r=7),h=1500,q=74)
-if need('ceiling'): # one painted wheel of the ceiling, pulled flat. x: across the hall, y: along it
-    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; h,w=768,1024; z=(4.42+(np.arange(h)+.5)/h*1.0)[:,None]; x=((np.arange(w)+.5)/w*2-1)[None]*.74
-    def look(z): return cv2.remap(c,(.5045*W+x/z*W).astype('f4'),np.repeat((.632*H-1.9/z*W),w,1).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype('f4')
-    t=(np.arange(h)+.5)/h; m=np.clip(t/.14,0,1)[:,None,None]; a=look(z)*m+look(z+1.0)*(1-m); a=(a/(1+np.maximum(a.min(-1,keepdims=True)-90,0)/110)).clip(0,255).astype('u1'); a=engrave(a,ink=(70,24,40),sat=1.8,light=1.2,gap=7,lines=.7); cv2.imwrite('out/ceiling.webp',a,[64,76]); print('ceiling',a.shape,os.path.getsize('out/ceiling.webp')//1024)
+# the pillar of the same hall is carved in pillar.py
+if need('ceiling'): # one painted wheel of the ceiling, drawn flat after the photograph (it smeared when it was pulled out of it). x: across the hall, y: along it
+    h,w=768,1024; k=3; c=np.full((h*k,w*k,3),(92,48,26),'u1'); ink=(52,20,34); gold,red,teal,cream,rose=(70,176,240),(44,52,176),(150,150,60),(196,228,248),(120,120,226); X,Y=w*k//2,h*k//2; e=5*k; ry=1.0*h/w*1.64/1.3 # a circle in the hall is not a circle on the sheet
+    P=lambda r,a:(int(X+r*k*np.cos(a)),int(Y+r*k*ry*np.sin(a))); disc=lambda r,col:(cv2.ellipse(c,(X,Y),(int(r*k),int(r*k*ry)),0,0,360,col,-1,cv2.LINE_AA),cv2.ellipse(c,(X,Y),(int(r*k),int(r*k*ry)),0,0,360,ink,e,cv2.LINE_AA))
+    def leaf(r0,r1,a,wd,col): q=np.linspace(0,1,24); r=r0+(r1-r0)*q; s_=wd*np.sin(np.pi*q**.8); n=np.int32([P(u,a+v) for u,v in zip(r,s_)]+[P(u,a-v) for u,v in zip(r[::-1],s_[::-1])]); cv2.fillPoly(c,[n],col,cv2.LINE_AA); cv2.polylines(c,[n],True,ink,e,cv2.LINE_AA)
+    for sx in (-1,1): # bands along both sides, and a flower in every corner
+        for u0,u1,col in ((.80,1.0,red),(.74,.80,gold),(.68,.74,teal),(.655,.68,cream)): a,b=sorted((int(X+sx*u0*X),int(X+sx*u1*X))); cv2.rectangle(c,(a,-20),(b,h*k+20),col,-1); cv2.rectangle(c,(a,-20),(b,h*k+20),ink,e)
+        for q in range(8):
+            y=int((q+.5)*h*k/8); x=int(X+sx*.9*X); n=np.int32([(x-.075*X,y),(x,y-h*k/19),(x+.075*X,y),(x,y+h*k/19)]); cv2.fillPoly(c,[n],gold if q%2 else teal,cv2.LINE_AA); cv2.polylines(c,[n],True,ink,e,cv2.LINE_AA); cv2.circle(c,(x,y),9*k,cream,-1,cv2.LINE_AA); cv2.circle(c,(x,y),9*k,ink,e//2,cv2.LINE_AA)
+    x0=X-int(.655*X); x1=X+int(.655*X)
+    for cx in (x0,x1):
+        for cy in (0,h*k):
+            for rr,col in ((118,gold),(98,red),(62,cream),(30,teal)): cv2.ellipse(c,(cx,cy),(rr*k,int(rr*k*ry)),0,-90 if cx==x0 else 90,90 if cx==x0 else 270,col,-1,cv2.LINE_AA); cv2.ellipse(c,(cx,cy),(rr*k,int(rr*k*ry)),0,-90 if cx==x0 else 90,90 if cx==x0 else 270,ink,e,cv2.LINE_AA)
+    disc(308,gold); disc(290,cream)
+    for q in range(24): leaf(236,288,q*np.pi/12,.1,red if q%2 else teal)
+    disc(236,red)
+    for q in range(16): leaf(120,232,q*np.pi/8+np.pi/16,.17,gold)
+    for q in range(16): leaf(118,226,q*np.pi/8,.17,cream)
+    for q in range(16): leaf(130,196,q*np.pi/8,.08,rose)
+    disc(124,teal)
+    for q in range(12): leaf(48,116,q*np.pi/6,.2,cream)
+    disc(50,gold); disc(26,red); c=cv2.resize(c,(w,h),interpolation=cv2.INTER_AREA); cv2.imwrite('out/ceiling.webp',c,[64,80]); print('ceiling',c.shape,os.path.getsize('out/ceiling.webp')//1024)
 if need('diya'):
     t=[]
     for i in range(4):
@@ -102,7 +129,7 @@ for k,w in P.items():
         o[...,3][cut>0]=0; o[(cut>-3.5)&(cut<=0)&(o[...,3]>60)]=(222,240,248,255)
     if k!='p_fan': # the same plate and the same ink as the monuments, so a bird and a gateway look cut by one hand
         if k[0]=='p': h=cv2.cvtColor(o[...,:3],cv2.COLOR_BGR2HSV); g=np.clip((62-h[...,1].astype('f4'))/40,0,1)[...,None]*np.clip((235-h[...,2:].astype('f4'))/25,0,1); o[...,:3]=(o[...,:3]*(1-g*(1-np.array((.62,.86,.66))))).astype('u1') # a leaf the old plate left grey gets a green wash
-        m=o[...,3:]/255.; o[...,:3]=engrave((o[...,:3]*m+np.array((214,236,246))*(1-m)).astype('u1'),ink=(58,24,40),gap=6.5,sat=1.75 if k[0]=='b' else 1.6,light=2. if k[0]=='b' else 1.8,lines=.85,hatch=.9 if k[0]=='b' else .6,steps=.8)
+        m=o[...,3:]/255.; o[...,:3]=engrave((o[...,:3]*m+np.array((214,236,246))*(1-m)).astype('u1'),ink=(58,24,40),gap=6.5,sat=1.75 if k[0]=='b' else 1.6,light=3.6 if k=='b_blue' else 2. if k[0]=='b' else 1.8,lines=.85,hatch=.9 if k[0]=='b' else .6,steps=.8)
     save(k,o,h=min(1050 if k[0]=="b" else 960,o.shape[0]),q=62 if k[0]=="b" else 48)
 if need('p_talipot'): # the whole tree from the same book, plate 3
     c=cv2.imread('com/full/p_palm.jpg'); H,W=c.shape[:2]; c=c[int(.09*H):int(.906*H),int(.568*W):int(.868*W)]; h,w=c.shape[:2]; g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY).astype('f4'); g=(g/cv2.GaussianBlur(cv2.dilate(g,np.ones((25,25))),(0,0),30)).clip(0,1); yy,xx=np.mgrid[0:h,0:w].astype('f4')

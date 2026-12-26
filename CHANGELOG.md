@@ -13,6 +13,12 @@ All dates are 2026. Each round followed a round of client feedback.
 - **More to see:** the engine shows its wheels, the boat shows its prow, and a phone gets a longer piece of the bridge.
 - **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
 - **The two gates you walk through have a close-up plate.** Before, the Charminar was blown up four times and its lines turned to worms. Now a finer cut of just the archway takes over as you walk in.
+- **The first picture is sharp.** In the opening the sky was blown up to three times its size, so the clouds went soft. Now it's only as big as what you see of it, and there's a cloud on the right too.
+- **The rickshaw has a road**, with a black and white kerb. Before, it floated in the treetops. The kingfisher in Mumbai has its beak off the stonework.
+- **The engine has a track**: rail, sleepers and stones, all the way along the viaduct. "Take us south" sits in the middle of its button.
+- **Cleaner headlines**: no more lines through the letters, and the flecks of missing ink are flecks, not squares.
+- **Birds on the phone lists**: an owl minds the films, two leafbirds sit under the services.
+- **A drawn ceiling** over the lamps, in place of a smeared photo. **The whole engine** fits on a laptop screen.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.
@@ -20,6 +26,30 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening starts nearly put together**, so you see the gate and not loose pieces. The gate stands on the edge of the screen, and the birds sit in the sky.
 - **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
+- **The palace and the big temple are cut again** with lighter ink, so you can see the building.
+- **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **A new rickshaw**: built from scratch with a canvas roof, a fringe and marigolds on the screen, in place of a blotchy photo.
+- **The awards hall has real pillars**: carved after our photograph of the corridor, with plinths, flowers and corbels, in place of one jagged cutout.
+- **The temple tower has weather on it**: a dark side, pits and worn ink, so it sits with the engravings that began as photographs.
+- **The brickwork you walk through at India Gate** is cut finer, with worn edges and pits, so it matches the gateway behind it.
+- **The railway bridge is laid stone by stone**, and the engine runs on a real rail. No leaves over its front.
+- **A nutmeg branch opens the trip** in place of the patchy leaf, and the opening clouds are engraved finer.
+- **The brand flags hang square to their rope**, so every peg is on it.
+- **On phones the palace and the bridge tower are whole**, and no longer cut at the side.
+- **The train is printed in softer ink**, and the paper scraps under it are gone.
+- **The opening sky is ruled finer**, and the letters are cleaner.
+- **Bigger brand flags on phones**, with whole palms behind them.
+- **The clouds are engraved all the way through.** They used to fade into blank white patches.
+- **The bridge is bigger on phones**, standing on its piers, with less empty sea under it. The houseboat fits the screen now.
+- **The opening headline is one big line** sitting on India Gate. The gate used to split it in two. On phones it sits higher, clear of the cloud.
+- **You can see all the lamps** at the awards. The card moved up.
+- **The temple at Thanjavur is drawn again**, storey by storey, over its own photo. It used to print as mush.
+- **You can see the rickshaw driver now.** Somebody stood behind him in the photo and the two printed as one blot.
+- **The Charminar's ledge is drawn again**, so it stays sharp when you're right under it.
+- **Brand flags are real paper**: torn, folded and pegged to a thicker rope.
+- **The blue bird** has feathers instead of a black body, and the films stop has more room.
+- **The bridge has more room** on phones.
+- **Kites keep off the headlines** on phones, and the green birds arrive after the opening instead of floating in the sky.
 - **The awards hall is lit by its own lamps.** The pillars glow at the foot and go dark above.
 - **The brands scene has room**: flags hang higher, the houseboat sits clear below them.
 - **Real kites in the sky**, drawn feather by feather. They beat, glide and stay off the words and the monuments. The old birds were cut from video and came out torn.
