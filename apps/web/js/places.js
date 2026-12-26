@@ -18,9 +18,9 @@ export const PLACES = [
   { id: 'mumbai', name: 'Mumbai', lat: 18.92, stay: .7, air: [.4, .48, .56], seed: 4, also: ['clip:sea'], sheets: [
     { n: 'sky_mumbai', back: true, z: 60, pan: .62, ink: [[.06, .09, .17], [.3, .4, .52], [.9, .9, .82]] },
     { words: true, z: 18, x: 0, y: .66, h: .36, w: .8, gap: .25, ink: '#ffc629', rim: '#141c30', tall: { gap: 0, z: 9, y: .74, h: .5, w: .88 } },
-    { n: 'mumbai', z: 12, gate: [.5, .2], y: -.98, h: .74, w: .7, pin: FOOT, tall: { h: .8, w: 1.32, y: -.94 } },
+    { n: 'mumbai', z: 12, gate: [.5, .2], y: -.98, h: .74, w: .7, pin: FOOT, tall: { h: 1.05, w: 1.72, y: -.92 } },
     { wave: .5, z: 9, y: -1.2, h: .52, ink: [[.02, .13, .2], [.08, .42, .5], [.82, .92, .86]] }, { wave: -.42, z: 7, y: -1.32, h: .5, cut: .3, ink: [[.02, .12, .22], [.05, .34, .46], [.8, .92, .88]] }, { wave: .6, z: 5.2, y: -1.42, h: .5, cut: .15, ink: [[.02, .08, .18], [.04, .25, .38], [.72, .88, .88]] },
-    { n: 'b_kingfisher', z: 4.4, x: .7, y: -.3, h: .62, w: .42, sway: .01, pin: [.4, .5], flip: true, tall: { h: .36, w: .62, x: .56, y: -.62 } }, { n: 'p_long', z: 3.8, x: -1.04, y: .36, h: .74, w: .5, turn: .5, sway: .018, tall: { h: .3, w: .7, x: -1.1, y: .98 } }, { rain: [.86, .92, .95], z: 19 } ] },
+    { n: 'b_kingfisher', z: 4.4, x: .7, y: -.3, h: .62, w: .42, sway: .01, pin: [.4, .5], flip: true, tall: { h: .36, w: .62, x: .6, y: -.66 } }, { n: 'p_long', z: 3.8, x: -1.04, y: .36, h: .74, w: .5, turn: .5, sway: .018, tall: { h: .3, w: .7, x: -1.1, y: .98 } }, { rain: [.86, .92, .95], z: 19 } ] },
   { id: 'train', ride: true, stay: 2.2, seed: 7, sheets: [
     { n: 'sky_train', back: true, z: 60, ink: [[.7, .3, .22], [.98, .62, .34], [1, .95, .8]] },
     { n: 'hills', z: 30, x: -.5, y: -1.1, h: 1.0, w: 2.2, pin: FOOT, haze: .34, air: [.8, .82, .6], tall: { h: .62, w: 3.4, y: -.72 } }, { n: 'hills', z: 26, x: .46, y: -1.2, h: .86, w: 2.2, pin: FOOT, flip: true, haze: .14, air: [.8, .82, .6], tall: { h: .54, w: 3.4, y: -.86 } }, { n: 'hills', z: 21, x: -.1, y: -1.5, h: .84, w: 2.4, pin: FOOT, tall: { h: .5, w: 3.6, y: -1.05 } },
