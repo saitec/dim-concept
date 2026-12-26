@@ -22,6 +22,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
 - **The palace and the big temple are cut again** with lighter ink, so you can see the building.
 - **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **A nutmeg branch opens the trip** in place of the patchy leaf, and the opening clouds are engraved finer.
 - **The brand flags hang square to their rope**, so every peg is on it.
 - **On phones the palace and the bridge tower are whole**, and no longer cut at the side.
 - **The train is printed in softer ink**, and the paper scraps under it are gone.
