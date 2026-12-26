@@ -22,6 +22,10 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
 - **The palace and the big temple are cut again** with lighter ink, so you can see the building.
 - **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **You can see the rickshaw driver now.** Somebody stood behind him in the photo and the two printed as one blot.
+- **The Charminar's ledge is drawn again**, so it stays sharp when you're right under it.
+- **Brand flags are real paper**: torn, folded and pegged to a thicker rope.
+- **The blue bird** has feathers instead of a black body, and the films stop has more room.
 - **The bridge has more room** on phones.
 - **Kites keep off the headlines** on phones, and the green birds arrive after the opening instead of floating in the sky.
 - **The awards hall is lit by its own lamps.** The pillars glow at the foot and go dark above.

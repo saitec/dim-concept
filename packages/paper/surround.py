@@ -42,7 +42,15 @@ def redraw(im,arch):
     line(np.where(body&(by<16),bx,99),2.5); line(np.where(body,by-17,99),6)
     add(body*(by>18)*soft(.32,.2,np.abs((by/8.5)%1-.5))*.9); add((neck&~body)*soft(.34,.22,np.abs((Y2/9)%1-.5)))
     paper[v]=(150,196,244)
-    m=soft(0,14,X-lx(Y)+158)*soft(0,14,rx(Y)+158-X)*soft(594,602,Y); m=m[...,None]; o=im.astype('f4'); new=paper*(1-ink[...,None])+INK*ink[...,None]
+    # the ledge above it: a railing of leaves, beads, and stone brackets with a drop on each, deep shade behind them
+    t=Y<598; T=94.; U=X2-APEX[0]; ink[t]=0; paper[t]=(172,214,250)
+    for y_,w_ in ((300,9),(312,4),(366,7),(376,3),(412,8),(424,4),(452,9),(596,8)): line(np.where(t,Y2-y_,99),w_)
+    u=(U/42.)%1-.5; v=(Y2-339)/22.; add(t*(np.abs(v)<1.02)*soft(.92,1.06,np.hypot(u*2.3,v))); add(t*(np.abs(v)<.8)*soft(.05,.02,np.abs(u))*.9)   # leaves
+    b=np.hypot(((U/21.)%1-.5)*21,Y2-394); add(t*(np.abs(Y2-394)<14)*soft(7.6,9.2,b)); g=(U/11.)%1; add(t*(Y2>427)*(Y2<449)*soft(.3,.18,np.abs(g-.5)))   # beads, then teeth
+    u=((U/T)%1-.5)*T; q=Y2-456; wid=np.interp(q,(0,18,30,52,60,72,86),(46,46,30,17,8,13,.1)); dark=t*(q>0)*(Y2<594); body=(np.abs(u)<wid)&(q<86)&(q>=0); add(dark*(1-body)*(.8+.2*soft(.3,.2,np.abs((Y2/9.)%1-.5))))
+    line(np.where(t&(q>4)&(q<90),np.abs(u)-wid+7,99),2.4,.9); line(np.where(t&body&(q<58),np.abs(u),99),2.6); add(t*body*(q<30)*soft(.3,.2,np.abs((np.abs(u)/7.)%1-.5))*(np.abs(u)>12)*.7)
+    ledge=soft(296,304,Y)*soft(604,596,Y)*soft(360,470,X)*soft(2780,2670,X)
+    m=np.maximum(soft(0,14,X-lx(Y)+158)*soft(0,14,rx(Y)+158-X)*soft(594,602,Y),ledge); m=m[...,None]; o=im.astype('f4'); new=paper*(1-ink[...,None])+INK*ink[...,None]
     o[...,:3]=o[...,:3]*(1-m)+new*m; return o.clip(0,255).astype('u1')
 
 def stone(im,z=1.6):

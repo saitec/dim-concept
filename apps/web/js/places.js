@@ -39,8 +39,8 @@ export const PLACES = [
   { id: 'hampi', name: 'Hampi', lat: 15.32, stay: 2.2, air: [.35, .66, .56], seed: 5, sheets: [
     { n: 'sky_hampi', back: true, z: 60, ink: [[.8, .3, .1], [.96, .66, .2], [1, .93, .72]] },
     { n: 'mountain', z: 24, x: -.55, y: -1.1, h: .86, w: 1, pin: FOOT, haze: .1, tall: { h: .5, w: 1.6 } }, { n: 'hills', z: 22, x: .5, y: -1.3, h: .66, w: 1.4, pin: FOOT, flip: true, haze: .1, tall: { h: .36, w: 1.8 } }, { n: 'hills', z: 20, x: -.2, y: -1.4, h: .66, w: 2.2, pin: FOOT, tall: { h: .4, w: 2.4, y: -1.25 } },
-    { n: 'p_talipot', z: 18, x: -.74, y: -1.05, h: 1.0, w: .5, pin: FOOT, tall: { h: .6 } }, { n: 'p_talipot', z: 15, x: .86, y: -1.05, h: .86, w: .5, pin: FOOT, flip: true, tall: { h: .5 } },
-    { n: 'hampi', z: 12, gate: [.5, .2], x: .04, y: -1.05, h: .84, w: .7, pin: FOOT, tall: { h: .7, w: 1.05, x: -.12, y: -1 } },
+    { n: 'p_talipot', z: 18, x: -.74, y: -1.05, h: 1.0, w: .5, pin: FOOT, tall: { h: .6 } }, { n: 'p_talipot', z: 15, x: 1.02, y: -1.05, h: .8, w: .5, pin: FOOT, flip: true, tall: { h: .5, x: .86 } },
+    { n: 'hampi', z: 12, gate: [.5, .2], x: .04, y: -1.0, h: .76, w: .64, pin: FOOT, tall: { h: .7, w: 1.05, x: -.12, y: -1 } },
     { n: 'jungle', z: 9.6, x: -1.1, y: -1.62, h: .52, w: .8, pin: [1, 0], flip: true, tall: { h: .34, y: -1.5, w: 1.2 } }, { n: 'jungle', z: 9.4, x: 1.1, y: -1.66, h: .5, w: .8, pin: [1, 0], tall: { h: .34, y: -1.5, w: 1.2 } },
     { words: true, z: 8, x: .5, y: .65, h: .27, w: .46, ink: '#a3142f', tall: { x: 0, y: .78, h: .36, w: .9 } },
     { fn: cinema, z: 8.4, x: .66, y: -.56, w: .25, tall: { x: .06, y: -.57, w: .72 } },

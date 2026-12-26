@@ -27,6 +27,10 @@ def one(m):
 def piece(k,H,foot=None,grow=.35,wipe=(),**o):
     c=cv2.imread(f'cut/{k}-c.png'); m=cv2.imread(f'cut/{k}-m.png',0); 
     if k=='mumbai': c[600:650,1911:1921]=c[600:650,1925:1935] # the plaque says George V: the joint in the stone beside it printed as an I
+    if k=='auto': # somebody in a white shirt leans in behind the driver, and the two printed as one blot: only shade there now, and more light on the man himself
+        h,w=c.shape[:2]; P=lambda q:np.int32([(345+x/2.521,47+y/2.521) for x,y in q]); back=np.zeros((h,w),'u1'); cv2.fillPoly(back,[P([(388,98),(500,98),(520,190),(532,330),(534,520),(484,508),(404,482),(396,446),(452,452),(474,424),(462,396),(424,352),(376,296),(344,226),(336,216),(376,176),(392,140)])],255)
+        man=np.zeros((h,w),'u1'); cv2.fillPoly(man,[P([(225,150),(262,100),(390,98),(392,140),(376,176),(340,220),(376,296),(424,352),(478,410),(474,444),(396,452),(420,482),(540,530),(566,620),(560,830),(440,830),(430,590),(150,600),(116,400),(150,220)])],255); a=cv2.GaussianBlur(man,(0,0),1.2)[...,None]/255.
+        c=(c*(1-a)+a*255*np.power(c/255.,.52)*(.93,1.0,1.02)).clip(0,255); b_=cv2.GaussianBlur(back,(0,0),.8)[...,None]/255.; c=(c*(1-b_)+b_*np.array((44,34,26))).astype('u1')
     if foot: m[int(foot*m.shape[0]):]=0
     for a,b,c1,d in wipe: h,w=m.shape; m[int(b*h):int(d*h),int(a*w):int(c1*w)]=0
     y,x=np.where(m>90); b=6; s=slice(max(0,y.min()-b),y.max()+b),slice(max(0,x.min()-b),x.max()+b); c,m=c[s],m[s]; f=H/c.shape[0]; it=cv2.INTER_AREA if f<1 else cv2.INTER_CUBIC; c=cv2.resize(c,None,fx=f,fy=f,interpolation=it)
@@ -102,7 +106,7 @@ for k,w in P.items():
         o[...,3][cut>0]=0; o[(cut>-3.5)&(cut<=0)&(o[...,3]>60)]=(222,240,248,255)
     if k!='p_fan': # the same plate and the same ink as the monuments, so a bird and a gateway look cut by one hand
         if k[0]=='p': h=cv2.cvtColor(o[...,:3],cv2.COLOR_BGR2HSV); g=np.clip((62-h[...,1].astype('f4'))/40,0,1)[...,None]*np.clip((235-h[...,2:].astype('f4'))/25,0,1); o[...,:3]=(o[...,:3]*(1-g*(1-np.array((.62,.86,.66))))).astype('u1') # a leaf the old plate left grey gets a green wash
-        m=o[...,3:]/255.; o[...,:3]=engrave((o[...,:3]*m+np.array((214,236,246))*(1-m)).astype('u1'),ink=(58,24,40),gap=6.5,sat=1.75 if k[0]=='b' else 1.6,light=2. if k[0]=='b' else 1.8,lines=.85,hatch=.9 if k[0]=='b' else .6,steps=.8)
+        m=o[...,3:]/255.; o[...,:3]=engrave((o[...,:3]*m+np.array((214,236,246))*(1-m)).astype('u1'),ink=(58,24,40),gap=6.5,sat=1.75 if k[0]=='b' else 1.6,light=3.6 if k=='b_blue' else 2. if k[0]=='b' else 1.8,lines=.85,hatch=.9 if k[0]=='b' else .6,steps=.8)
     save(k,o,h=min(1050 if k[0]=="b" else 960,o.shape[0]),q=62 if k[0]=="b" else 48)
 if need('p_talipot'): # the whole tree from the same book, plate 3
     c=cv2.imread('com/full/p_palm.jpg'); H,W=c.shape[:2]; c=c[int(.09*H):int(.906*H),int(.568*W):int(.868*W)]; h,w=c.shape[:2]; g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY).astype('f4'); g=(g/cv2.GaussianBlur(cv2.dilate(g,np.ones((25,25))),(0,0),30)).clip(0,1); yy,xx=np.mgrid[0:h,0:w].astype('f4')
