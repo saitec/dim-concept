@@ -33,12 +33,13 @@ def crest(land,k=61):
     H,W=land.shape; l=cv2.morphologyEx(land.astype('u1'),cv2.MORPH_OPEN,np.ones((25,25),'u1')); y=np.where(l.any(0),l.argmax(0),H-1).astype('f4'); s=cv2.medianBlur(y[None].astype('f4'),5)[0]
     from scipy.ndimage import median_filter as mf
     b=mf(y,k); y=np.where(np.abs(y-b)>7,b,y); taper=lambda v: v+(H-v)*np.clip(1-np.minimum(np.arange(W),W-1-np.arange(W))/(.2*W),0,1)**1.7; fine=np.array([land[max(0,int(v)-14):int(v)+6,x].argmax()+max(0,int(v)-14) if land[max(0,int(v)-14):int(v)+6,x].any() else int(v) for x,v in enumerate(y)],'f4'); return (np.arange(H)[:,None]>=taper(fine)[None]).astype('f4')
-T=dict(delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.3,.06,.26),(.93,.47,.42),(1,.9,.7)],hampi=[(.2,.3,.3),(.93,.62,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.26,.04,.2),(.92,.36,.16),(1,.88,.5)])
+T=dict(delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.3,.06,.26),(.93,.47,.42),(1,.9,.7)],hampi=[(.2,.3,.3),(.93,.62,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.4,.05,.22),(.96,.42,.14),(1,.88,.46)],kerala=[(.02,.24,.22),(.2,.62,.5),(.97,.94,.72)])
 SKY=dict( # painting, a 16:9 part of it that is only sky, how much lighter, how much of the city's colours
- delhi=('111470',.4,.012,.59,1.75,.4),mumbai=('147017',.25,.012,.56,1.45,.6),hyderabad=('141168',.02,.012,.4,1.0,.74),hampi=('143602',.5,.012,.49,1.35,.8),thanjavur=('141639',.05,.02,.6,2.0,.3))
-for k,(a,x,y,w,li,mix) in SKY.items():
+ delhi=('111470',.4,.012,.59,1.75,.4),mumbai=('147017',.25,.012,.56,1.45,.6),hyderabad=('141168',.02,.012,.4,1.0,.74),hampi=('143602',.5,.012,.49,1.35,.8),thanjavur=('141639',.05,.02,.6,2.0,.3),
+ kerala=('93014',.52,.012,.47,1.5,.8),kanya=('141639',.2,.05,.48,2.5,.62,.53)) # a last number: this much height, stretched to the frame
+for k,(a,x,y,w,li,mix,*tall) in SKY.items():
     if not need('sky_'+k): continue
-    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+w*W0*9/16/h); im=cv2.bilateralFilter(cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),.9),9,30,7),7,22,6); save('sky_'+k,ink(im,gap=5.5,k=.36,lines=.2,lift=li,sat=1.4,duo=T[k],mix=mix),q=60)
+    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(1800,1012),interpolation=cv2.INTER_CUBIC); im=cv2.bilateralFilter(cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),.9),9,30,7),7,22,6); save('sky_'+k,ink(im,gap=5.5,k=.36,lines=.2,lift=li,sat=1.4,duo=T[k],mix=mix),q=60)
 if need('jungle'): # the right of Rousseau's forest, without the tiger
     im=art('126769',.565,.004,.992,.955,1050); H,W=im.shape[:2]; lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1),cv2.COLOR_BGR2LAB).astype('f4'); y=np.mgrid[0:H,0:W][0]/H
     sky=((lab[...,0]>104)&(lab[...,2]<130)&(np.abs(lab[...,1]-122)<7)&(y<.36)).astype('f4'); sky=cv2.morphologyEx(sky,cv2.MORPH_OPEN,np.ones((3,3)))

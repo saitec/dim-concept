@@ -55,7 +55,7 @@ async function start() {
     words(i, t); T.q = q; P.forEach((p, n) => { p.rest = paper[n]; p.low = paper[n] * (intro < 1 ? ease(.7, 1, intro) : up(n, i, t)); });
     if (calm) { const k = t > .5 ? i + 1 : i; P[k].low = P[k].rest; film.clear(); return play(T, P[k], { clip: k === N - 1 ? 1 : .5 }); }
     if (intro < 1) { film.clear(NIGHT); return play(T, P[0], { exploded: 1 - ease(.5, 1, intro), clip: intro * .2, said: 1, drop: (n, of, here, s) => { if (here && !came.has(s)) came.set(s, Math.max(clock, .12 * n)); return 1 - Math.pow(1 - clamp((clock - (came.get(s) ?? 1e9)) / .55), 3); } }); }
-    const next = P[i + 1], on = next && ok(i + 1), walk = on ? t : Math.min(t, .12), hole = on ? Math.pow(ease(.08, .72, t), 1.5) * 1.75 : 0;
+    const next = P[i + 1], on = next && ok(i + 1), walk = on ? t : Math.min(t, .12), hole = on ? Math.pow(ease(.05, .6, t), 1.25) * 1.75 : 0;
     film.clear();
     if (hole) { if (hole < .7 && P[i].door) { const [x, y] = P[i].door, m = (hole + .12) * 1.35, k = film.h / film.w; film.only([x - m * k, y - m, x + m * k, y + m]); } play(T, next, { r: ease(.12, 1, t), clip: ease(.1, 1, t) * .22, said: ease(.62, .95, t) }); film.only(); }
     if (hole < 1.74) play(T, P[i], { q, w: ease(.02, P[i].gate ? .86 : .7, walk), hole, clip: i ? .22 + q * .6 + t * .18 : .2 + q * .5 + t * .3, said: 1 - ease(.03, .3, t) });

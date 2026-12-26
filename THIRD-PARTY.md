@@ -17,7 +17,7 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Railway bridge, Western Ghats](https://commons.wikimedia.org/wiki/File:GOA_Dudhsagar_Water_Falls_-_panoramio.jpg) | Tanya Dedyukhina | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [Kanyakumari statue and rock](https://commons.wikimedia.org/wiki/File%3AKanyakumari_Sunrise.jpg) | Gopinath Sivanesan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Thiruvalluvar Statue, Kanyakumari](https://commons.wikimedia.org/wiki/File%3AThiruvalluvar_Statue%2C_Kanyakumari_2014_%285%29.jpg) | Vinayaraj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 The two door pillars in Thanjavur come from the Thanjavur photograph.
 
@@ -30,10 +30,10 @@ From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdo
 | [John Constable, Branch Hill Pond, Hampstead, 1828](https://clevelandart.org/art/1972.48) | `sky_mumbai` |
 | [Gustave Courbet, Panoramic View of the Alps, 1877](https://clevelandart.org/art/1964.420) | `sky_hyderabad` |
 | [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hampi` |
-| [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur` |
+| [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur`, `sky_kanya` |
 | [Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908](https://clevelandart.org/art/1949.186) | `jungle` |
 | [Alexandre Pau de St. Martin, View of Saint-Cloud, 1809](https://clevelandart.org/art/1977.121) | `hills` |
-| [Thomas Cole, View of Schroon Mountain, 1838](https://clevelandart.org/art/1917.1335) | `mountain` |
+| [Thomas Cole, View of Schroon Mountain, 1838](https://clevelandart.org/art/1917.1335) | `mountain`, `sky_kerala` |
 
 ## Footage
 From Pexels, under the Pexels licence.
@@ -43,8 +43,6 @@ From Pexels, under the Pexels licence.
 | [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/) | Nitesh Kamboj |
 | [Sea](https://www.pexels.com/video/drone-view-of-big-waves-rushing-to-the-shore-3571264/) | Enrique |
 | [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/) | name not found, check the page |
-| [Kerala river](https://www.pexels.com/video/6203545/) | LAMRATH CA |
-| [Sunrise](https://www.pexels.com/video/4731823/) | Anna Zacharewicz |
 | [Auto rickshaw](https://www.pexels.com/video/india-gate-from-across-the-road-in-new-delhi-india-20794146/) | In Old News LLC |
 | [Lamp](https://www.pexels.com/video/close-up-shot-of-a-lighted-diya-3903611/) | Jyoti Pur |
 

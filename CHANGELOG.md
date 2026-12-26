@@ -2,6 +2,14 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 16, 26 Dec: a proper ending
+
+- **Thiruvalluvar has a face now.** The statue at the tip of India is cut from a close photo, and he is big.
+- **Kerala is one stack of paper:** a painted rain sky, cut waves, and the boat you sit in. The sunrise is painted too. Two videos are gone.
+- **Logos with small print** hang last. The sharp ones come first.
+- **The viaduct** lost its speckle, and the hills run on behind the train.
+- **The way through a monument** opens sooner.
+
 ## Round 15, 26 Dec: cut and layered, no filters
 
 - **The train is a real one.** A Nilgiri steam engine rolls onto a Ghats bridge, cut out of paper and driven by your scroll.
