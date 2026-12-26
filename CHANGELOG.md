@@ -13,6 +13,8 @@ All dates are 2026. Each round followed a round of client feedback.
 - **More to see:** the engine shows its wheels, the boat shows its prow, and a phone gets a longer piece of the bridge.
 - **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
 - **The two gates you walk through have a close-up plate.** Before, the Charminar was blown up four times and its lines turned to worms. Now a finer cut of just the archway takes over as you walk in.
+- **The first picture is sharp.** In the opening the sky was blown up to three times its size, so the clouds went soft. Now it's only as big as what you see of it, and there's a cloud on the right too.
+- **The rickshaw keeps all its wheels** on the first screen, and the kingfisher in Mumbai has its beak off the stonework.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.

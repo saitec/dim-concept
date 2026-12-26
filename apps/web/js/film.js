@@ -130,6 +130,11 @@ export class Film {
   }
   /** where a point lands on the screen, 0..1 from the bottom left */
   spot([x, y, z]) { const M = this.vp, w = M[3] * x + M[7] * y - M[11] * z + M[15]; return [(M[0] * x + M[4] * y - M[8] * z + M[12]) / w * .5 + .5, (M[1] * x + M[5] * y - M[9] * z + M[13]) / w * .5 + .5]; }
+  /** the part of a wall at distance z that you can see: [its middle x, y, width, height] */
+  seen(z) {
+    const M = this.vp, c = [0, 1, 3].map((i) => M[12 + i] - M[8 + i] * z), at = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => { const a = M[0] - x * M[3], b = M[4] - x * M[7], e = x * c[2] - c[0], d = M[1] - y * M[3], f = M[5] - y * M[7], g = y * c[2] - c[1], n = a * f - b * d; return [(e * f - b * g) / n, (a * g - e * d) / n]; });
+    return [0, 1].map((i) => at.map((p) => p[i])).map((v) => [Math.min(...v), Math.max(...v)]).reduce((o, [l, h], i) => { o[i] = (l + h) / 2; o[i + 2] = h - l; return o; }, []);
+  }
   /** only touch this part of the screen: [left, bottom, right, top], 0..1. Nothing = all of it */
   only(b) { const gl = this.gl, W = this.cv.width, H = this.cv.height; if (!b) return gl.disable(gl.SCISSOR_TEST); const [l, d, r, u] = b.map((x) => clamp(x)); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(l * W), Math.floor(d * H), Math.ceil((r - l) * W) + 1, Math.ceil((u - d) * H) + 1); }
   clear(c = [.97, .945, .885]) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.bed); gl.clearColor(...c, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.draws = 0; }
