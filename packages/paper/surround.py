@@ -60,10 +60,11 @@ def stone(im,z=1.6):
     ink=np.zeros((h,w),'f4'); lite=np.zeros((h,w),'f4'); add=lambda m:np.maximum(ink,m,out=ink); A=lambda d,t:soft(t/2+.7,t/2-.7,np.abs(d))
     c=621.; S=X-c; r=np.hypot(S,Y-590); a=np.arctan2(S,590-Y); wall=(r>378)|(Y>590)
     # the courses: every other row starts half a stone along, every stone has its own tone and its own ruling
-    row=np.floor(Y/58); u=(X+(row%2)*66+row*7)/132; col=np.floor(u); v=np.sin(row*127.1+col*311.7)*43758.5; v=v-np.floor(v); y=(Y/58-row)*58; x=(u-col)*132
+    C,B=34.,82.; row=np.floor(Y/C); jog=np.sin(row*37.3)*4375.5; jog-=np.floor(jog); u=(X+(row%2)*B/2+jog*B*.4)/B; col=np.floor(u); v=np.sin(row*127.1+col*311.7)*43758.5; v=v-np.floor(v); y=(Y/C-row)*C; x=(u-col)*B
+    pn=lambda s,sd:(lambda g:cv2.resize(g/g.std(),(w,h),interpolation=cv2.INTER_CUBIC))(cv2.GaussianBlur(np.random.default_rng(sd).normal(size=(h//2+1,w//2+1)).astype('f4'),(0,0),s)); old,pit,chip=pn(26,1),pn(.8,2),pn(3.4,3) # where it is worn, the pits in it, and the bites out of the edges
     ring=(r>378)&(r<452)&(Y<590); n=np.floor(a/np.pi*30+.5); va=(a/np.pi*30+.5-n); q=np.sin(n*91.7)*4375.5; v=np.where(ring,q-np.floor(q),v)
     paper=np.array((112,150,240),'f4')*(.90+.2*v[...,None]); tone=.10+.20*v
-    add(np.where(ring,0,np.maximum(A(np.minimum(y,58-y),3.4),A(np.minimum(x,132-x),3.4)))); lite=np.maximum(lite,np.where(ring,0,A(y-5.5,2.2)*.8))
+    jo=np.minimum(np.minimum(y,C-y),np.minimum(x,B-x))-np.clip(chip-1.2,0,1.4)*1.7; add(np.where(ring,0,soft(2.1,.9,jo))); lite=np.maximum(lite,np.where(ring,0,A(y-4.,1.6)*.7)); add(wall*soft(0,.5,pit-1.75+.55*old+.5*(v-.5))*.9); paper*=(1+.035*np.clip(old,-1.5,1.5))[...,None]
     e=np.minimum(va,1-va)*np.pi/30*r; add(np.where(ring,A(e,3.6),0)); add(A(np.where(Y<600,r-378,99),7)); add(A(np.where(Y<600,r-452,99),6)); add(A(np.where(Y<600,r-463,99),2.4))
     shade=np.zeros((h,w),'f4')+tone; key=(np.abs(S)<34+(214-Y)*.10)&(Y>96)&(Y<222); ink[key]=0; paper[key]=(124,166,246); add(np.where((Y>94)&(Y<224),A(np.abs(S)-34-(214-Y)*.10,6),0)); add(np.where(np.abs(S)<46,A(Y-222,5),0))
     side=np.abs(S); fr=501.; recess=side<fr # the face steps back between the two buttresses, so the edge throws a shade inwards
@@ -71,8 +72,8 @@ def stone(im,z=1.6):
     for t,b,lo,hi in ((604,640,382,999),(968,1052,fr,999),(1574,1592,fr,999),(1770,1796,fr,999)):
         m=(Y>t)&(Y<b)&(side>lo)&(side<hi); ink[m]=0; lite[m]=0; paper[m]=(126,168,248); g=(Y-t)/(b-t); shade=np.where(m,.08+.7*soft(.55,1,g),shade); z2=(side>lo)&(side<hi); add(np.where(z2,np.maximum(A(Y-t,5),A(Y-b,7)),0)); shade+=z2*(Y>b)*np.exp(-np.maximum(Y-b,0)/16)*.8
         if b-t>30: add(np.where(m,A((Y-t)-(b-t)*.36,3),0))
-    f=np.abs(((Y+S*.06)/6.4)%1-.5)*2; add(np.where(wall,soft(.12,-.12,f-shade.clip(0,.94)),0)*.95) # one ruling for all of it, thicker where it is dark
+    f=np.abs(((Y+S*.06)/4.4)%1-.5)*2; f2=np.abs(((Y*.55-X)/5.2)%1-.5)*2; add(np.where(wall,soft(.16,-.16,f-shade.clip(0,.94)),0)*.95); add(np.where(wall,soft(.16,-.16,f2-(shade-.36).clip(0,.7)),0)*.9) # one ruling for all of it, thicker where it is dark
     jamb=(side<382)&(Y>640); under=(r<=378)&(Y<=640)|((side<382)&(Y>590)&(Y<=640)); dark=jamb|under
-    ink[dark]=1; g=np.where(Y<590,r,590-Y+378); l=np.where(under,A(((g/9.)%1-.5)*9,2.1)*soft(376,300,r)*.8,0); l=np.maximum(l,np.where(under&(Y<590),A((((a/np.pi*24)%1)-.5)*np.pi/24*r,2.6)*.8,0)); l=np.maximum(l,np.where(jamb,A(((Y/58)%1-.5)*58,2.4)*.8,0)); l=np.maximum(l,np.where(jamb,A(((Y+S*.5)/7%1-.5)*7,1.4)*soft(382,352,side)*.7,0))
+    ink[dark]=1; g=np.where(Y<590,r,590-Y+378); l=np.where(under,A(((g/9.)%1-.5)*9,2.1)*soft(376,300,r)*.8,0); l=np.maximum(l,np.where(under&(Y<590),A((((a/np.pi*24)%1)-.5)*np.pi/24*r,2.6)*.8,0)); l=np.maximum(l,np.where(jamb,A(((Y/C)%1-.5)*C,2.)*.8,0)); l=np.maximum(l,np.where(jamb,A(((Y+S*.5)/7%1-.5)*7,1.4)*soft(382,352,side)*.7,0))
     out=paper*(1-ink[...,None])+K*ink[...,None]; out=out+(np.array((190,215,252),'f4')-out)*(lite*(1-ink)*wall)[...,None]; out=out+(np.array((120,120,200),'f4')-out)*(l*dark)[...,None]
     d=cv2.distanceTransform(np.pad((im[...,3]>128).astype('u1'),1,mode='edge'),cv2.DIST_L2,5)[1:-1,1:-1]/z; hole=(side<470)&(Y>300); k=soft(6,8.5,d); k=np.where(hole,k,1)[...,None]; o=im.astype('f4'); o[...,:3]=o[...,:3]*(1-k)+out*k; return o.clip(0,255).astype('u1')
