@@ -34,7 +34,7 @@ def crest(land,k=61):
     from scipy.ndimage import median_filter as mf
     b=mf(y,k); y=np.where(np.abs(y-b)>7,b,y); taper=lambda v: v+(H-v)*np.clip(1-np.minimum(np.arange(W),W-1-np.arange(W))/(.2*W),0,1)**1.7; fine=np.array([land[max(0,int(v)-14):int(v)+6,x].argmax()+max(0,int(v)-14) if land[max(0,int(v)-14):int(v)+6,x].any() else int(v) for x,v in enumerate(y)],'f4'); return (np.arange(H)[:,None]>=taper(fine)[None]).astype('f4')
 SKY=dict( # painting, a part of it that is only sky (x, y, width, height or 0 for 16:9), how much its blue counts, where cloud begins
- delhi=('111470',.4,.012,.59,0,.6,.45),mumbai=('147017',.25,.012,.56,0,.15,.36),hyderabad=('143602',.5,.012,.49,0,.4,.5),train=('143602',.33,.012,.45,0,.4,.42),hampi=('111470',.012,.012,.5,0,.6,.5),thanjavur=('141639',.03,.02,.6,0,.75,.5),kerala=('143602',0,.012,.56,0,.4,.44),kanya=('147017',.02,.012,.5,0,.15,.5))
+ mumbai=('147017',.25,.012,.56,0,.15,.36),hyderabad=('143602',.5,.012,.49,0,.4,.5),train=('143602',.33,.012,.45,0,.4,.42),hampi=('111470',.012,.012,.5,0,.6,.5),thanjavur=('141639',.03,.02,.6,0,.75,.5),kerala=('143602',0,.012,.56,0,.4,.44),kanya=('147017',.02,.012,.5,0,.15,.5))
 def billow(m):
     """pile a painter's cloud up again from round puffs, big ones inside and small ones along the rim, each lit from the top left. The place and size of every cloud stay as they were painted"""
     H,W=m.shape; dt=cv2.distanceTransform(np.pad(m,220,mode='edge'),cv2.DIST_L2,5)[220:-220,220:-220]; rs=np.random.RandomState(7); out=np.zeros((H,W),'u1'); form=np.full((H,W),.5,'f4'); P=[]

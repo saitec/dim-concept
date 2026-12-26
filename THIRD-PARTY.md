@@ -23,7 +23,7 @@ From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdo
 
 | Painting | Used for |
 |---|---|
-| [Henri Rousseau, Outskirts of Paris, c. 1897 to 1905](https://clevelandart.org/art/1929.951) | `sky_delhi`, `sky_hampi`, `puff1` |
+| [Henri Rousseau, Outskirts of Paris, c. 1897 to 1905](https://clevelandart.org/art/1929.951) | `sky_hampi`, `puff1` |
 | [John Constable, Branch Hill Pond, Hampstead, 1828](https://clevelandart.org/art/1972.48) | `sky_mumbai`, `sky_kanya` |
 | [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hyderabad`, `sky_train`, `sky_kerala` |
 | [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur` |
