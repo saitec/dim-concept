@@ -33,34 +33,21 @@ def crest(land,k=61):
     H,W=land.shape; l=cv2.morphologyEx(land.astype('u1'),cv2.MORPH_OPEN,np.ones((25,25),'u1')); y=np.where(l.any(0),l.argmax(0),H-1).astype('f4'); s=cv2.medianBlur(y[None].astype('f4'),5)[0]
     from scipy.ndimage import median_filter as mf
     b=mf(y,k); y=np.where(np.abs(y-b)>7,b,y); taper=lambda v: v+(H-v)*np.clip(1-np.minimum(np.arange(W),W-1-np.arange(W))/(.2*W),0,1)**1.7; fine=np.array([land[max(0,int(v)-14):int(v)+6,x].argmax()+max(0,int(v)-14) if land[max(0,int(v)-14):int(v)+6,x].any() else int(v) for x,v in enumerate(y)],'f4'); return (np.arange(H)[:,None]>=taper(fine)[None]).astype('f4')
-T=dict(train=[(.7,.3,.22),(.98,.62,.34),(1,.95,.8)],delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.62,.12,.34),(.96,.46,.4),(1,.9,.68)],hampi=[(.8,.3,.1),(.96,.66,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.4,.05,.22),(.96,.42,.14),(1,.88,.46)],kerala=[(.02,.24,.22),(.2,.62,.5),(.97,.94,.72)])
-SKY=dict( # painting, a part of it that is only sky (x, y, width, height or 0 for 16:9), how much its blue counts, where cloud begins, how much of the canvas is smoothed
- delhi=('111470',.4,.012,.59,0,.6,.45,3.6),mumbai=('147017',.25,.012,.56,0,.15,.36,1.6),hyderabad=('143602',.5,.012,.49,0,.4,.5,1.8),train=('143602',.33,.012,.45,0,.4,.42,2),hampi=('141168',.02,.012,.42,0,.6,.5,2),thanjavur=('141639',.03,.02,.6,0,.75,.5,2.6),kerala=('143602',0,.012,.56,0,.4,.44,2),kanya=('141639',.2,.05,.48,.53,.6,.45,3))
-def billow(im,duo,blue=.5,gap=7.,cut=.42,dark=0.,calm=1.6):
-    """a sky with the painter's own light left in it: flat colour for the air, four coats for the cloud, and lines that run round each billow"""
-    H,W=im.shape[:2]; im=cv2.bilateralFilter(im,7,22,5); lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),calm),cv2.COLOR_BGR2LAB).astype('f4'); norm=lambda v:(lambda a,b:np.clip((v-a)/(b-a),0,1))(np.percentile(v,1.5),np.percentile(v,98.5))
-    L=norm(lab[...,0]); B=norm(cv2.GaussianBlur(-lab[...,2]-.3*lab[...,1],(0,0),7)); wide=cv2.GaussianBlur(L,(0,0),70); D=np.clip(.5+(L-wide)*1.15+(wide-.5)*.55,0,1)
-    q=cv2.GaussianBlur(L*(1-blue)+(1-B)*blue,(0,0),4); q=norm(q)
-    for up in (1,0):
-        n,l,st,_=cv2.connectedComponentsWithStats(((q>cut) if up else (q<=cut)).astype('u1')); s=cv2.dilate(np.isin(l,1+np.where(st[1:,4]<9000)[0]).astype('u1'),np.ones((13,13),'u1'))>0; q=np.where(s,np.minimum(q,cut-.03) if up else np.maximum(q,cut+.03),q).astype('f4')
-    r=np.sort(D[q>cut][::17]); D=np.where(q>cut-.08,.35*D+.65*np.interp(D,r,np.linspace(.02,1,len(r))),D).astype('f4'); D=cv2.bilateralFilter(D,0,.07,5) # every cloud gets its whole range, from its belly to its lit top
-    fine=q+(D-cv2.GaussianBlur(D,(0,0),9))*.35; G=np.hypot(cv2.Sobel(cv2.GaussianBlur(fine,(0,0),1.5),5,1,0)/8,cv2.Sobel(cv2.GaussianBlur(fine,(0,0),1.5),5,0,1)/8)+3e-3; cloud=np.clip((fine-cut)/G*.8+.5,0,1)
-    for up in (1,0):
-        n,l,st,_=cv2.connectedComponentsWithStats(((cloud>.5) if up else (cloud<=.5)).astype('u1')); s=cv2.dilate(np.isin(l,1+np.where(st[1:,4]<(5000 if up else 2500))[0]).astype('u1'),np.ones((9,9),'u1'))>0; cloud=np.where(s,1.-up,cloud).astype('f4'); fine=np.where(s,cut-1 if up else cut+1,fine).astype('f4') # no crumbs
-    d,mi,p=[np.array(x[::-1],'f4') for x in duo]; air=d*.25+mi*.75; hi=np.minimum(1,p*.75+np.array((.9,.97,1.),'f4')*.27); shade=(mi*.6+p*.4)*(.92); deep=mi*.62+d*.38
-    x=np.clip((D-.16)/.68,0,1); x=x*x*(3-2*x); stops=[deep,shade*.55+deep*.45,shade,p*.8+shade*.2,p,hi]; at=np.linspace(0,1,len(stops)); st=x+(grain(H,W,300)-.5)*.10 # a spray at the end of each coat
-    k=len(stops)-1; f=np.clip(st*k,0,k-1e-3); i=f.astype(int); u=np.clip((f-i-.5)*6+.5,0,1)[...,None]; S=np.stack(stops); c=S[i]*(1-u)+S[i+1]*u
-    a_=air*(1+(D-.5)[...,None]*.22); c=a_*(1-cloud[...,None])+c*cloud[...,None]
-    yy,xx=np.mgrid[0:H,0:W].astype('f4'); hand=(cv2.GaussianBlur(grain(H,W,70),(0,0),16)-.5)*3; soft=cv2.GaussianBlur(D,(0,0),5); form=cv2.GaussianBlur(D,(0,0),16)
-    def rule(a,w,bend): v=(yy*np.cos(a)+xx*np.sin(a)+hand+bend)/gap; return np.clip((w-np.abs(v%1-.5)*2)*gap*.5+.5,0,1)*(w>.04)
-    A=np.maximum(rule(0,np.clip(.62-soft*.5,.08,.6),0),rule(.5,np.clip(.3-soft,0,.4),0))
-    P=np.maximum(rule(-.5,np.clip((.86-soft)*1.1,0,.62),form*95),rule(.75,np.clip((.36-soft)*1.3,0,.5),form*-70))
-    a=(A*(1-cloud)*.55)[...,None]; c=c*(1-a)+(d*.8+mi*.2)*a; a=(P*cloud*.8)[...,None]; c=c*(1-a)+(d*.6+mi*.4)*a
-    e=np.clip((cv2.GaussianBlur(D,(0,0),4.5)-cv2.GaussianBlur(D,(0,0),1.2))*13-.3,0,1); rim=np.clip(1.15-np.abs(fine-cut)/G,0,1); a=np.maximum(e*cloud*.6,rim*.7)[...,None]; c=c*(1-a)+(d*.85+mi*.15)*a
-    return (c.clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
-for k,(a,x,y,w,tl,bl,cu,ca) in SKY.items():
+SKY=dict( # painting, a part of it that is only sky (x, y, width, height or 0 for 16:9), how much its blue counts, where cloud begins
+ delhi=('111470',.4,.012,.59,0,.6,.45),mumbai=('147017',.25,.012,.56,0,.15,.36),hyderabad=('143602',.5,.012,.49,0,.4,.5),train=('143602',.33,.012,.45,0,.4,.42),hampi=('111470',.012,.012,.5,0,.6,.5),thanjavur=('141639',.03,.02,.6,0,.75,.5),kerala=('143602',0,.012,.56,0,.4,.44),kanya=('147017',.02,.012,.5,0,.15,.5))
+def cloud(im,blue=.5,cut=.42):
+    """only the shape of a sky, no colour and no line: film.js prints it, sharp at any size. Three soft grey maps, one under the other: light, edge of the cloud, form"""
+    im=cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),2),9,26,7); lab=cv2.cvtColor(im,cv2.COLOR_BGR2LAB).astype('f4'); norm=lambda v:(lambda a,b:np.clip((v-a)/(b-a),0,1))(np.percentile(v,1.5),np.percentile(v,98.5)); blur=lambda v,r:cv2.GaussianBlur(v.astype('f4'),(0,0),r)
+    L=norm(lab[...,0]); B=norm(blur(-lab[...,2]-.3*lab[...,1],7)); wide=blur(L,70); D=np.clip(.5+(L-wide)*1.15+(wide-.5)*.55,0,1); q=norm(blur(L*(1-blue)+(1-B)*blue,9))
+    for up in (1,0): # a few big clouds, no crumbs and no pinholes
+        m=((q>cut) if up else (q<=cut)).astype('u1'); n,l,st,_=cv2.connectedComponentsWithStats(m); s=np.isin(l,1+np.where(st[1:,4]<(46000 if up else 30000))[0]); s=cv2.dilate(s.astype('u1'),np.ones((25,25),'u1'))>0; q=np.where(s,np.minimum(q,cut-.04) if up else np.maximum(q,cut+.04),q).astype('f4')
+    D=blur(D,2.2); fine=q+(D-blur(D,14))*.42; m=(fine>cut).astype('u1')
+    for up in (1,0): n,l,st,_=cv2.connectedComponentsWithStats(m if up else 1-m); m[np.isin(l,1+np.where(st[1:,4]<16000)[0])]=1-up
+    d=cv2.distanceTransform(m,cv2.DIST_L2,5)-cv2.distanceTransform(1-m,cv2.DIST_L2,5); r=np.sort(D[m>0][::17]); D=.35*D+.65*np.interp(D,r,np.linspace(.02,1,len(r))).astype('f4')
+    maps=[blur(D,2.4),np.clip(.5+blur(d,2.2)/80,0,1),norm(blur(D,18))]; return (np.vstack([cv2.resize(v.astype('f4'),(1200,675),interpolation=cv2.INTER_AREA) for v in maps])*255).clip(0,255).astype('u1')
+for k,(a,x,y,w,tl,bl,cu) in SKY.items():
     if not need('sky_'+k): continue
-    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=cv2.resize(art(a,x,y,x+w,y+(tl or w*W0*9/16/h)),(2000,1125),interpolation=cv2.INTER_CUBIC); save('sky_'+k,billow(im,T[k],bl,cut=cu,calm=ca),q=34)
+    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; save('sky_'+k,cloud(cv2.resize(art(a,x,y,x+w,y+(tl or w*W0*9/16/h)),(2000,1125),interpolation=cv2.INTER_CUBIC),bl,cu),q=80)
 if need('jungle'): # the right of Rousseau's forest, without the tiger
     im=art('126769',.565,.004,.992,.955,1050); H,W=im.shape[:2]; lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1),cv2.COLOR_BGR2LAB).astype('f4'); y=np.mgrid[0:H,0:W][0]/H
     sky=((lab[...,0]>104)&(lab[...,2]<130)&(np.abs(lab[...,1]-122)<7)&(y<.36)).astype('f4'); sky=cv2.morphologyEx(sky,cv2.MORPH_OPEN,np.ones((3,3)))

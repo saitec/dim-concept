@@ -11,7 +11,7 @@ area=np.zeros((H,W),'u1'); cv2.fillPoly(area,[P([(38,300),(60,295),(160,340),(29
 m=np.maximum(k*area,one); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5))); n,l,st,_=cv2.connectedComponentsWithStats((m>.5).astype('u1')); m*=(l==1+st[1:,4].argmax()); m=cv2.GaussianBlur(m,(0,0),1.1)
 y0,y1=int(180*s),int(900*s); c,m=im[y0:y1],m[y0:y1]
 e=engrave(c,ink=(66,34,20),tint=None,sat=1.5,light=1.35,gap=9,lines=.8,hatch=1.1,steps=.8)
-w=np.array((110,70,40),'f4')/255; e=e.astype('f4'); blue=np.clip((e[...,:1]-e[...,2:3])/70,0,1); e[...,:3]=e[...,:3]*(blue+(1-blue)*(w*1.3+.16)) # steel, in the ink of the sea
+w=np.array((58,78,196),'f4')/255; e=e.astype('f4'); blue=np.clip((e[...,:1]-e[...,2:3])/70,0,1); e[...,:3]=e[...,:3]*(blue+(1-blue)*(w*1.3+.16)) # steel, in red, so it stands off the sea
 open_=cv2.morphologyEx((m>.5).astype('u1'),cv2.MORPH_CLOSE,np.ones((71,71),'u1')); d=cv2.distanceTransform(open_,cv2.DIST_L2,5); o=rim(e.clip(0,255).astype('u1'),m,r=5); q=o.shape[0]-e.shape[0]; p=q//2; inner=np.pad(np.clip((d-9)/6,0,1)*np.clip(m*3-.3,0,1)*1.,((p,q-p),(p,q-p))) if q else np.clip((d-9)/6,0,1); hal=np.pad(np.clip((d-9)/6,0,1),((p,q-p),(p,q-p))) if q else np.clip((d-9)/6,0,1); solid=np.pad(m,((p,q-p),(p,q-p))) if q else m
 o=o.astype('f4'); o[...,3]=o[...,3]*(1-hal)+np.minimum(o[...,3],solid*255)*hal; E=np.pad(e,((p,q-p),(p,q-p),(0,0)),mode='edge') if q else e; h=hal[...,None]; o[...,:3]=o[...,:3]*(1-h)+E[...,:3]*h # paper shows round the outside only, not round every strut
 f=2600/o.shape[1]; o=cv2.resize(o.clip(0,255).astype('u1'),None,fx=f,fy=f,interpolation=cv2.INTER_AREA); cv2.imwrite('out/pamban.webp',o,[64,56]); print(o.shape,os.path.getsize('out/pamban.webp')//1024)
