@@ -57,9 +57,10 @@ export const PLACES = [
     { wave: .3, z: 26, y: -.42, h: .4, ink: [[0, .2, .2], [.1, .46, .4], [.9, .95, .72]] }, { wave: -.36, z: 20, y: -.7, h: .44, cut: .3, ink: [[0, .17, .19], [.06, .4, .38], [.86, .93, .72]] },
     { n: 'p_talipot', z: 22, x: -.86, y: -1.1, h: 1.02, w: .5, pin: FOOT }, { n: 'p_talipot', z: 18, x: .9, y: -1.2, h: 1.1, w: .5, pin: FOOT, flip: true },
     { wave: .42, z: 13, y: -1.02, h: .56, cut: .15, ink: [[0, .13, .17], [.03, .32, .34], [.8, .92, .74]] }, { wave: -.5, z: 9, y: -1.36, h: .62, cut: .3, ink: [[0, .1, .14], [.02, .24, .28], [.74, .9, .74]] },
+    { n: 'houseboat', z: 6.6, x: -.26, y: -1.1, h: .34, w: .54, pin: FOOT, sway: .006, drive: ({ q }) => .16 - q * .3, tall: { h: .3, w: .92, x: 0, y: -.97 } },
+    { wave: .5, z: 6.2, y: -1.36, h: .36, cut: .2, tall: { h: .3, y: -1.2 }, ink: [[0, .08, .12], [.02, .19, .23], [.7, .88, .74]] },
     { fn: flags, z: 5.6, papers: [[.97, .945, .885], [1, .8, .28], [.97, .945, .885], [.98, .6, .5], [.97, .945, .885], [.62, .86, .78]] },
-    { n: 'boat', z: 4.6, x: .0, y: -1.5, h: .5, w: 1.3, pin: FOOT, tall: { h: .5, w: 1.7, x: 0, y: -1.44 } },
-    { words: true, z: 3.2, x: 0, y: .7, h: .22, w: .7, gap: .3, ink: '#ffc93c', rim: '#062f2b', tall: { gap: 0, x: 0, y: .8, h: .3, w: .8 } } ] },
+    { words: true, z: 3.2, x: 0, y: .7, h: .22, w: .7, gap: .3, ink: '#ffc93c', rim: '#062f2b', tall: { gap: 0, mid: true, x: 0, y: .8, h: .3, w: .8 } } ] },
   { id: 'rameswaram', name: 'Rameswaram', lat: 9.29, stay: 3, step: 5, dusk: .6, air: [.07, .03, .16], seed: 6, also: ['ceiling', 'pillar', 'diya'], sheets: [
     { back: true, z: 90, ink: [[.07, .03, .16], [.1, .05, .2], [1, 1, 1]] }, { fn: corridor, z: 30 },
     { words: true, hold: true, z: 7, x: .0, y: .6, h: .3, w: .44, mid: true, ink: '#ffc629', rim: '#1b0d33', tall: { x: 0, y: .76, h: .4, w: .9 } } ] },

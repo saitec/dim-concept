@@ -65,6 +65,8 @@ T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
 - [Owl](https://commons.wikimedia.org/wiki/File%3AScopsTuniaJerdon.jpg), `b_owl`, drawn by Miller
 - [Paradise flycatcher](https://commons.wikimedia.org/wiki/File%3ATerpsiphoneParadisiJerdon.jpg), `b_flycatcher`
 
+The houseboat at Alappuzha is drawn in code (`packages/paper/houseboat.py`), no photograph behind it. The boat photo credited above is still in the folder but no longer on screen.
+
 The railway viaduct is built and lit in Blender (`packages/paper/viaduct.py`) and faced with two scanned stones from Poly Haven, [Castle Wall Slates](https://polyhaven.com/a/castle_wall_slates) and [Large Sandstone Blocks 01](https://polyhaven.com/a/large_sandstone_blocks_01), CC0.
 
 Waves, rain, torn paper and sun rays are drawn by code.
