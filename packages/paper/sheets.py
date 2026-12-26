@@ -67,6 +67,8 @@ for k,w in P.items():
     if not need(k): continue
     o=lift(k,keep=1,bird=k[0]=='b'); H,W=o.shape[:2]
     for a,b,c,d in w: o[int(b*H):int(d*H),int(a*W):int(c*W)]=(222,240,248,0)
+    if k=='b_kingfisher': # leave the mud and the pond in the book: scissors follow the branch he sits on
+        z=np.zeros((H,W),'u1'); cv2.fillPoly(z,[np.array([(x*W,y*H) for x,y in ((0,0),(1,0),(1,.835),(.9,.83),(.8,.8),(.72,.86),(.66,.8),(.6,.84),(.545,.79),(.5,.7),(.47,.63),(.4,.615),(.33,.6),(.27,.53),(.2,.47),(.1,.485),(0,.46))],'i4')],1); o[...,3]*=z
     n,l,st,_=cv2.connectedComponentsWithStats((o[...,3]>100).astype('u1')); i=1+st[1:,4].argmax(); o[...,3][cv2.dilate((l==i).astype('u1'),np.ones((3,3),'u1'))==0]=0
     if k=='p_fan': # the plate was cut by its page: trim it with scissors along a round line instead
         ys,xs=np.where(o[...,3]>100); o=o[ys.min():ys.max()+1,xs.min():xs.max()+1].copy(); H,W=o.shape[:2]; Y,X=np.mgrid[0:H,0:W].astype('f4'); u,v=X/W,Y/H; wob=.012*np.sin(np.arctan2(v-.4,u-.5)*23)
@@ -77,7 +79,10 @@ for k,w in P.items():
         # cut round the tips of the leaves, not along the edge of the page
         cx,cy=.47*W,.57*H; t=np.degrees(np.arctan2(cy-Y,X-cx)); comb=np.abs(((t+2*np.sin(t*.09))/5.2)%1-.5)*2; lim=np.interp(t%360,(0,60,118,150,180,205,235,262,360),(.9,.9,.60,.46,.40,.42,.42,.9,.9))*W-comb*.055*W; cut=np.hypot(X-cx,Y-cy)-lim
         o[...,3][cut>0]=0; o[(cut>-3.5)&(cut<=0)&(o[...,3]>60)]=(222,240,248,255)
-    save(k,o,h=min(1050,o.shape[0]),q=80)
+    if k!='p_fan': # the same plate and the same ink as the monuments, so a bird and a gateway look cut by one hand
+        if k[0]=='p': h=cv2.cvtColor(o[...,:3],cv2.COLOR_BGR2HSV); g=np.clip((62-h[...,1].astype('f4'))/40,0,1)[...,None]*np.clip((235-h[...,2:].astype('f4'))/25,0,1); o[...,:3]=(o[...,:3]*(1-g*(1-np.array((.62,.86,.66))))).astype('u1') # a leaf the old plate left grey gets a green wash
+        m=o[...,3:]/255.; o[...,:3]=engrave((o[...,:3]*m+np.array((214,236,246))*(1-m)).astype('u1'),ink=(58,24,40),gap=6.5,sat=1.75 if k[0]=='b' else 1.6,light=2. if k[0]=='b' else 1.8,lines=.85,hatch=.9 if k[0]=='b' else .6,steps=.8)
+    save(k,o,h=min(1050 if k[0]=="b" else 960,o.shape[0]),q=62 if k[0]=="b" else 48)
 if need('p_talipot'): # the whole tree from the same book, plate 3
     c=cv2.imread('com/full/p_palm.jpg'); H,W=c.shape[:2]; c=c[int(.09*H):int(.906*H),int(.568*W):int(.868*W)]; h,w=c.shape[:2]; g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY).astype('f4'); g=(g/cv2.GaussianBlur(cv2.dilate(g,np.ones((25,25))),(0,0),30)).clip(0,1); yy,xx=np.mgrid[0:h,0:w].astype('f4')
     ink=(g<.72).astype('u1'); n,l,q,_=cv2.connectedComponentsWithStats(cv2.dilate(ink,np.ones((3,3),'u1'))); ink[np.isin(l,np.where(q[:,4]<260)[0])]=0 # specks and stains are not leaves

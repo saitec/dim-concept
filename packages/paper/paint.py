@@ -38,24 +38,23 @@ SKY=dict( # painting, a 16:9 part of it that is only sky, how much lighter, how 
  delhi=('111470',.4,.012,.59,1.75,.4),mumbai=('147017',.25,.012,.56,1.45,.6),hyderabad=('143602',.02,.012,.345,1.5,.85),hampi=('143602',.5,.012,.49,1.35,.8),thanjavur=('141639',.05,.02,.6,2.0,.3),
  kerala=('93014',.52,.012,.47,1.5,.8),kanya=('141639',.2,.05,.48,2.5,.62,.53)) # a last number: this much height, stretched to the frame
 def plate(im,duo,lift,calm=0,gap=7.5):
-    """a sky the way an engraver cut one: straight ruled lines, fat where it is dark and gone where the cloud is lit, over the painter's own light in four coats of the city's colours"""
+    """a sky the way an engraver cut one: one colour for the sky, one for the cloud with an edge drawn round it, and every shade in between made by a line that swells and thins"""
     H,W=im.shape[:2]; im=cv2.bilateralFilter(im,9,28,9); g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype('f4')/255; g=cv2.GaussianBlur(g,(0,0),2.2+calm); g=cv2.medianBlur((g*255).clip(0,255).astype('u1'),41 if calm else 9).astype('f4')/255; lo,hi=np.percentile(g,1),np.percentile(g,99); L=np.clip((g-lo)/(hi-lo),0,1)**(1/lift)
-    r=np.sort(L[::7,::7].ravel()); L=.4*L+.6*np.interp(L,r,np.linspace(0,1,len(r))).astype('f4'); wide=cv2.GaussianBlur(L,(0,0),26); L=np.clip(L+(L-wide)*(.35 if calm else .9),0,1); L=cv2.bilateralFilter(L,0,.09,7)
-    d,mi,p=[np.array(x[::-1],'f4') for x in duo]; tones=[d*.45+mi*.55,mi,mi*.5+p*.5,p]; q=cv2.medianBlur((cv2.GaussianBlur(L,(0,0),1.6+calm*.4)*255).astype('u1'),13).astype('f4')/255; q=cv2.GaussianBlur(q,(0,0),2)+(cv2.GaussianBlur(grain(H,W,16),(0,0),2)-.5)*.03; G=np.hypot(cv2.Sobel(q,5,1,0)/8,cv2.Sobel(q,5,0,1)/8)+2e-3; c=np.ones((H,W,3),'f4')*tones[0]
-    for t in (.27,.52,.74): # nothing smaller than a hand: specks go under
-        for up in (1,0):
-            n,l,st,_=cv2.connectedComponentsWithStats(((q>t) if up else (q<=t)).astype('u1')); tiny=cv2.dilate(np.isin(l,1+np.where(st[1:,4]<7000)[0]).astype('u1'),np.ones((9,9),'u1'))>0; q=np.where(tiny,np.minimum(q,t-.02) if up else np.maximum(q,t+.02),q)
-    q=q.astype('f4'); G=np.hypot(cv2.Sobel(q,5,1,0)/8,cv2.Sobel(q,5,0,1)/8)+2e-3
-    for t,z in zip((.27,.52,.74),tones[1:]): a=np.clip((q-t)/G+.5,0,1)[...,None]; c=c*(1-a)+z*a # every coat has a cut edge
-    yy,xx=np.mgrid[0:H,0:W].astype('f4'); hand=(cv2.GaussianBlur(grain(H,W,70),(0,0),16)-.5)*3
+    r=np.sort(L[::7,::7].ravel()); L=.4*L+.6*np.interp(L,r,np.linspace(0,1,len(r))).astype('f4'); wide=cv2.GaussianBlur(L,(0,0),26); L=np.clip(L+(L-wide)*(.5 if calm else 1.1),0,1); L=cv2.bilateralFilter(L,0,.09,7)
+    d,mi,p=[np.array(x[::-1],'f4') for x in duo]; q=cv2.medianBlur((cv2.GaussianBlur(L,(0,0),3+calm*.5)*255).astype('u1'),21).astype('f4')/255; q=cv2.GaussianBlur(q,(0,0),2.5); t=.6
+    for up in (1,0): # nothing smaller than a hand: specks go under
+        n,l,st,_=cv2.connectedComponentsWithStats(((q>t) if up else (q<=t)).astype('u1')); tiny=cv2.dilate(np.isin(l,1+np.where(st[1:,4]<26000)[0]).astype('u1'),np.ones((15,15),'u1'))>0; q=np.where(tiny,np.minimum(q,t-.03) if up else np.maximum(q,t+.03),q).astype('f4')
+    G=np.hypot(cv2.Sobel(q,5,1,0)/8,cv2.Sobel(q,5,0,1)/8)+2e-3; cloud=np.clip((q-t)/G+.5,0,1); sky=d*.22+mi*.78; c=sky*(1-cloud[...,None])+(p*.9+mi*.1)*cloud[...,None]
+    yy,xx=np.mgrid[0:H,0:W].astype('f4'); hand=(cv2.GaussianBlur(grain(H,W,70),(0,0),16)-.5)*3; S=cv2.GaussianBlur(L,(0,0),2.2)
     def rule(a,w,off=0): v=(yy*np.cos(a)+xx*np.sin(a)+hand+off)/gap; return np.clip((w-np.abs(v%1-.5)*2)*gap*.5+.5,0,1)*(w>.03)
-    k=rule(0,np.clip(.78-L*.92,0,.6)); k=np.maximum(k,rule(.55,np.clip(.36-L*1.3,0,.34))) # one set of lines, and a second across it in the deepest dark
-    k=np.maximum(k*.72,np.clip(1.3-np.abs(q-.74)/G,0,1)*np.clip((cv2.GaussianBlur(G,(0,0),4)-.004)*200,0,1)) # and the lit side of a cloud is drawn round
-    a=(k*.5)[...,None]; c=c*(1-a)+(c*d*.6+d*.3)*a; return (c.clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
+    air=np.maximum(rule(0,np.clip(.8-S*1.05,.06,.66)),rule(.5,np.clip(.42-S*1.25,0,.4))) # the sky: always a line, crossed where it is deepest
+    puff=rule(-.42,np.clip((.95-S)*1.25,0,.5),(wide-.5)*60) # the cloud: lines at a slant that bend with it, none where the sun is
+    rim=np.clip(1.25-np.abs(q-t)/G,0,1)*np.clip(G*160,0,1); a=(air*(1-cloud)*.62)[...,None]; c=c*(1-a)+(d*.85+mi*.15)*a; a=(puff*cloud*.5)[...,None]; c=c*(1-a)+(mi*.65+d*.35)*a; a=(rim*.75)[...,None]; c=c*(1-a)+d*a
+    return (c.clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,li,mix,*tall) in SKY.items():
     if not need('sky_'+k): continue
     h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(2000,1125),interpolation=cv2.INTER_CUBIC)
-    save('sky_'+k,plate(im,T[k],li,9 if k in ('thanjavur','kanya') else 0),q=52)
+    save('sky_'+k,plate(im,T[k],li,9 if k in ('thanjavur','kanya') else 0),q=30)
 if need('jungle'): # the right of Rousseau's forest, without the tiger
     im=art('126769',.565,.004,.992,.955,1050); H,W=im.shape[:2]; lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1),cv2.COLOR_BGR2LAB).astype('f4'); y=np.mgrid[0:H,0:W][0]/H
     sky=((lab[...,0]>104)&(lab[...,2]<130)&(np.abs(lab[...,1]-122)<7)&(y<.36)).astype('f4'); sky=cv2.morphologyEx(sky,cv2.MORPH_OPEN,np.ones((3,3)))

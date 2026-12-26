@@ -11,6 +11,7 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Gateway of India](https://commons.wikimedia.org/wiki/File%3AGateway_of_India_2013-09-23_04-20-39.jpg) | Pracheta.mishra | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Charminar](https://commons.wikimedia.org/wiki/File%3AChar_Minar_1.jpg) | Rangan Datta Wiki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Lotus Mahal, Hampi](https://commons.wikimedia.org/wiki/File%3AFlat_elevation_of_Lotus_Mahal%2C_Hampi_%28Closeup%29.jpg) | iMahesh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Big Temple, Thanjavur](https://commons.wikimedia.org/wiki/File%3A%22A_Royal_View_of_The_Big_Temple%22.JPG) | Thamizhpparithi Maari | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
@@ -66,7 +67,9 @@ T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
 - [Owl](https://commons.wikimedia.org/wiki/File%3AScopsTuniaJerdon.jpg), `b_owl`, drawn by Miller
 - [Paradise flycatcher](https://commons.wikimedia.org/wiki/File%3ATerpsiphoneParadisiJerdon.jpg), `b_flycatcher`
 
-The railway viaduct, the Pamban Bridge, clouds, waves, rain, torn paper and sun rays are drawn by code.
+The railway viaduct is built and lit in Blender (`packages/paper/viaduct.py`) and faced with two scanned stones from Poly Haven, [Castle Wall Slates](https://polyhaven.com/a/castle_wall_slates) and [Large Sandstone Blocks 01](https://polyhaven.com/a/large_sandstone_blocks_01), CC0.
+
+Waves, rain, torn paper and sun rays are drawn by code.
 
 ## The rest
 - **Cutting out:** subjects were lifted from photographs with BiRefNet lite, MIT. The model is not in this repo. No picture or clip on this site was made by an image or video generator.

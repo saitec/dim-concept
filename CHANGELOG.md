@@ -2,6 +2,16 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 20, 26 Dec: one hand
+
+- **The Pamban Bridge is the real one**, cut from a photograph by colour, so you see the sea through every gap in the steel. The drawn one is gone.
+- **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
+- **Birds and plants went through the same press** as the monuments: same ink, same lines.
+- **Skies are two colours and a line.** One for the air, one for the cloud, and every shade between them is made by the engraver's line. No more camouflage.
+- **The sea is drawn in line.** The footage under it only tints it now.
+- **Quicker to draw:** each kind of sheet has its own small program, so a sheet only runs its own part.
+- **Phones:** the opening fills the screen, and Mumbai shows its storm.
+
 ## Round 19, 26 Dec: skies ruled with a straight edge
 
 - **The skies are engraved, not mapped.** Before, their lines bent round the clouds and it looked like a contour map. Now it's straight ruled lines, thick in the dark and gone where a cloud is lit, over the painter's own clouds.
