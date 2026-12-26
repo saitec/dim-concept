@@ -54,6 +54,11 @@ for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.9,dict(gap=13,burin=.
     e=rim(engrave(c,**(o|ov)),m,r=int(r*z)); p=int(r*z)*3; e=e[p:-p,p:-p]; h,w=e.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4'); e[...,3]=(e[...,3]*np.clip(np.minimum(np.minimum(xx,w-1-xx),yy)/90,0,1)).astype('u1')
     e=arch(redraw(e,ARCH)) if k=='hyderabad' else stone(e)
     cv2.imwrite(f'out/{k}-near.webp',e,[64,34]); print(k+'-near',e.shape,os.path.getsize(f'out/{k}-near.webp')//1024,'KB  near:',[round(v,4) for v in ((q[0]-X)/W_,1-(q[3]-Y)/H_,(q[2]-X)/W_,1-(q[1]-Y)/H_)])
+if need('road'): # something for the rickshaw to drive on: tar, a painted kerb and a dashed line, drawn here
+    H,W=400,3300; yy,xx=np.mgrid[0:H,0:W].astype('f4'); g=lambda s: cv2.GaussianBlur(np.random.default_rng(int(s)).random((H,W)).astype('f4'),(0,0),s); n=lambda s: (lambda q:(q-q.mean())/(q.std()+1e-6))(g(s)); wob=n(26)*1.6
+    c=np.empty((H,W,3),'f4'); c[:]=(92,70,66); c+=n(2)[...,None]*4; y=yy+wob; l=np.abs(((y+xx*.02+n(9)*1.2)/7.5)%1-.5)*2; c=np.where(((l>.72+.1*n(14))&(y>62))[...,None],c*.62,c); k=y<44; c=np.where(k[...,None],np.where(((xx+yy*.35)//92%2>0)[...,None],np.float32((44,40,46)),np.float32((206,232,242))),c)
+    c=np.where(((y>44)&(y<56))[...,None],np.float32((40,28,34)),c); face=(y>30)&(y<44); c=np.where(face[...,None],c*.72,c); dash=(np.abs(y-150-n(20)*1.2)<9)&(((xx-yy*.5)%300)<170); c=np.where(dash[...,None],np.float32((196,226,238))+n(3)[...,None]*6,c)
+    m=((yy>6+n(40)*1.5)).astype('f4'); save('road',rim(c.clip(0,255).astype('u1'),m,r=5),q=80)
 if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
     yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; was=m.copy(); m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')
