@@ -17,6 +17,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.
 - **Skies are printed on your own screen.** The file only holds the soft shapes of a painter's clouds. The site cuts the edge and rules the lines itself, once per sky, so they are sharp at any size. Before, the lines were part of a picture, and stretching it made them blurry.
+- **On phones** three strings of brands show at once, and the statue at the end is bigger, in front of a cloud.
 - **The opening fills the screen on a laptop too**, and the pillars in the hall stand on the floor.
 - **The Charminar's gate opens along its front edge**, so the next city fills the whole arch as you walk in. Before, most of it was a dark wall.
 - **Slow computers get fewer pixels sooner.** The old check skipped the slowest frames, so the machines that needed it most never got it.

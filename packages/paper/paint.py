@@ -43,6 +43,8 @@ def cloud(im,blue=.5,cut=.42):
         m=((q>cut) if up else (q<=cut)).astype('u1'); n,l,st,_=cv2.connectedComponentsWithStats(m); s=np.isin(l,1+np.where(st[1:,4]<(46000 if up else 30000))[0]); s=cv2.dilate(s.astype('u1'),np.ones((25,25),'u1'))>0; q=np.where(s,np.minimum(q,cut-.04) if up else np.maximum(q,cut+.04),q).astype('f4')
     D=blur(D,2.2); fine=q+(D-blur(D,14))*.42; m=(fine>cut).astype('u1')
     for up in (1,0): n,l,st,_=cv2.connectedComponentsWithStats(m if up else 1-m); m[np.isin(l,1+np.where(st[1:,4]<16000)[0])]=1-up
+    o=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27)); m=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_OPEN,o),cv2.MORPH_CLOSE,o) # no slivers: scissors can't cut them
+    for up in (1,0): n,l,st,_=cv2.connectedComponentsWithStats(m if up else 1-m); m[np.isin(l,1+np.where(st[1:,4]<16000)[0])]=1-up
     d=cv2.distanceTransform(m,cv2.DIST_L2,5)-cv2.distanceTransform(1-m,cv2.DIST_L2,5); r=np.sort(D[m>0][::17]); D=.35*D+.65*np.interp(D,r,np.linspace(.02,1,len(r))).astype('f4')
     maps=[blur(D,2.4),np.clip(.5+blur(d,2.2)/80,0,1),norm(blur(D,18))]; return (np.vstack([cv2.resize(v.astype('f4'),(1200,675),interpolation=cv2.INTER_AREA) for v in maps])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,tl,bl,cu) in SKY.items():
