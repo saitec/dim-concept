@@ -22,6 +22,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
 - **The palace and the big temple are cut again** with lighter ink, so you can see the building.
 - **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **The clouds are engraved all the way through.** They used to fade into blank white patches.
 - **The bridge is bigger on phones**, standing on its piers, with less empty sea under it. The houseboat fits the screen now.
 - **The opening headline is one big line** sitting on India Gate. The gate used to split it in two. On phones it sits higher, clear of the cloud.
 - **You can see all the lamps** at the awards. The card moved up.
