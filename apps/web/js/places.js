@@ -16,7 +16,7 @@ export const PLACES = [
   { id: 'mumbai', name: 'Mumbai', lat: 18.92, stay: .7, air: [.4, .48, .56], seed: 4, also: ['clip:sea'], sheets: [
     { n: 'sky_mumbai', back: true, z: 60, ink: [[.16, .22, .32], [.33, .43, .55], [.84, .86, .82]] },
     { words: true, z: 18, x: 0, y: .66, h: .36, w: .8, gap: .25, ink: '#ffc629', rim: '#141c30', tall: { gap: 0, z: 9, y: .74, h: .5, w: .88 } },
-    { n: 'mumbai', z: 12, gate: [.5, .2], y: -.98, h: .74, w: .7, pin: FOOT, tall: { h: .8, w: 1.32 } },
+    { n: 'mumbai', z: 12, gate: [.5, .2], y: -.98, h: .74, w: .7, pin: FOOT, tall: { h: .8, w: 1.32, y: -.86 } },
     { wave: .5, z: 9, y: -1.2, h: .52, ink: [[.02, .13, .2], [.08, .42, .5], [.82, .92, .86]] }, { wave: -.42, z: 7, y: -1.32, h: .5, cut: .3, ink: [[.02, .12, .22], [.05, .34, .46], [.8, .92, .88]] }, { wave: .6, z: 5.2, y: -1.42, h: .5, cut: .15, ink: [[.02, .08, .18], [.04, .25, .38], [.72, .88, .88]] },
     { n: 'b_kingfisher', z: 4.4, x: .7, y: -.3, h: .62, w: .42, sway: .01, pin: [.4, .5], flip: true, tall: { h: .36, w: .6, x: .9, y: -.7 } }, { n: 'p_long', z: 3.8, x: -1.12, y: .3, h: .5, w: .5, turn: .5, sway: .018, tall: { h: .3, w: .7, x: -1.1, y: .98 } }, { rain: [.86, .92, .95], z: 3 } ] },
   { id: 'train', ride: true, stay: 2.2, seed: 7, sheets: [
@@ -41,19 +41,19 @@ export const PLACES = [
   { id: 'thanjavur', name: 'Thanjavur', lat: 10.78, stay: 1.3, air: [.93, .45, .3], seed: 8, sheets: [
     { n: 'sky_thanjavur', back: true, z: 60, ink: [[.86, .34, .26], [.93, .35, .3], [1, .8, .42]] }, { clip: 'flock', over: .34, z: 50, ink: [.16, .05, .2] },
     { n: 'hills', z: 24, x: -.6, y: -1.1, h: .5, w: .9, pin: FOOT, haze: .25, tall: { h: .34, w: 1.2 } }, { n: 'hills', z: 22, x: .7, y: -1.15, h: .46, w: .9, pin: FOOT, flip: true, haze: .15, tall: { h: .3, w: 1.2 } },
-    { words: true, z: 20, x: .02, y: .5, h: .4, w: .78, gap: 5.2, ink: '#fff1d2', rim: '#2b0c38', tall: { gap: 0, z: 9, y: .76, h: .4, w: .84 } },
+    { words: true, z: 20, x: .02, y: .5, h: .4, w: .78, gap: 5.2, ink: '#fff1d2', rim: '#2b0c38', tall: { gap: 0, z: 4.6, y: .77, h: .3, w: .76 } },
     { n: 'thanjavur', z: 12, y: -1.05, h: 1, w: .7, pin: FOOT, tall: { h: .74, w: .96 } },
-    { n: 'p_fan', z: 8, x: -.86, y: -1.08, h: .74, w: .6, pin: FOOT, flip: true, sway: .008, tall: { h: .36 } }, { n: 'p_fan', z: 7, x: .9, y: -1.12, h: .66, w: .6, pin: FOOT, sway: .008, tall: { h: .32 } },
+    { n: 'p_fan', z: 8, x: -.86, y: -1.08, h: .74, w: .6, pin: FOOT, flip: true, sway: .008, tall: { h: .36 } }, { n: 'p_fan', z: 7, x: 1.02, y: -1.12, h: .66, w: .6, pin: FOOT, sway: .008, tall: { h: .32 } },
     { n: 'doorL', z: 5.4, x: -1, y: 0, h: 1.24, w: .4, pin: [.62, .5], shade: .6, tall: { h: 1.3, w: 2, x: -1.06, pin: [.74, .5] } }, { n: 'doorR', z: 5, x: 1, y: 0, h: 1.24, w: .4, pin: [.38, .5], shade: .6, tall: { h: 1.3, w: 2, x: 1.06, pin: [.26, .5] } },
     { n: 'b_flycatcher', z: 4, x: .84, y: -.35, h: .8, w: .4, sway: .014, tall: { h: .34, y: .1 } } ] },
   { id: 'kerala', name: 'Alappuzha', lat: 9.5, stay: 3.6, step: 0, air: [.2, .55, .45], seed: 3, also: ['assets/clients.webp'], sheets: [
     { clip: 'river', back: true, z: 60, duo: .62, rule: .45, ink: [[0, .17, .16], [.12, .56, .46], [1, .9, .6]] },
     { n: 'p_talipot', z: 22, x: -.86, y: -1.1, h: 1.02, w: .5, pin: FOOT }, { n: 'p_talipot', z: 18, x: .9, y: -1.2, h: 1.1, w: .5, pin: FOOT, flip: true },
     { fn: flags, z: 5.6, papers: [[.97, .945, .885], [1, .8, .28], [.97, .945, .885], [.98, .6, .5], [.97, .945, .885], [.62, .86, .78]] },
-    { n: 'boat', z: 4.6, x: .1, y: -1.3, h: .46, w: .9, pin: FOOT, tall: { h: .4, w: 1.3, x: 0, y: -1.36 } },
-    { n: 'p_butea', z: 3.4, x: 1.08, y: -1, h: .56, w: .4, sway: .014, flip: true, tall: { h: 0 } },
+    { n: 'boat', z: 4.6, x: .1, y: -1.42, h: .38, w: .9, pin: FOOT, tall: { h: .4, w: 1.3, x: 0, y: -1.36 } },
+    { n: 'p_butea', z: 3.4, x: 1.2, y: -1.12, h: .56, w: .4, sway: .014, flip: true, tall: { h: 0 } },
     { words: true, z: 3.2, x: .06, y: .68, h: .2, w: .7, gap: .3, ink: '#ffc93c', rim: '#062f2b', tall: { gap: 0, x: 0, y: .8, h: .3, w: .9 } } ] },
-  { id: 'rameswaram', name: 'Rameswaram', lat: 9.29, stay: 3, step: 5, dusk: .6, air: [.07, .03, .16], seed: 6, also: ['corridor', 'diya'], sheets: [
+  { id: 'rameswaram', name: 'Rameswaram', lat: 9.29, stay: 3, step: 5, dusk: .6, air: [.07, .03, .16], seed: 6, also: ['ceiling', 'pillar', 'diya'], sheets: [
     { back: true, z: 90, ink: [[.07, .03, .16], [.1, .05, .2], [1, 1, 1]] }, { fn: corridor, z: 30 },
     { words: true, hold: true, z: 7, x: .22, y: .6, h: .3, w: .56, ink: '#ffc629', rim: '#1b0d33', tall: { x: 0, y: .76, h: .4, w: .9 } } ] },
   { id: 'bridge', ride: true, stay: 2, seed: 9, sheets: [

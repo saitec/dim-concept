@@ -30,19 +30,19 @@ B=dict(  # name: height, straight cut at the foot, inks
 for k,(H,f,o) in B.items():
     if not need(k): continue
     if k=='auto':
-        c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; c[int(.52*h):int(.68*h),int(.17*w):int(.3*w)]=c[int(.7*h),int(.2*w)]; cv2.imwrite('cut/auto-c.png',c)
+        c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
     c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(c,**o),m))
 if need('statue'):
     c=cv2.imread('com/full/kan15.jpg'); H,W=c.shape[:2]; c=c[int(.18*H):int(.402*H),int(.38*W):int(.86*W)]; g=cv2.GaussianBlur(cv2.cvtColor(c,cv2.COLOR_BGR2GRAY),(0,0),1.5); m=(g<62).astype('u1'); n,l,st,_=cv2.connectedComponentsWithStats(m); i=1+st[1:,4].argmax(); m=(l==i).astype('f4'); c=cv2.resize(c,None,fx=1.25,fy=1.25); m=np.clip((cv2.GaussianBlur(cv2.resize(m,c.shape[1::-1]),(0,0),2)-.4)*5,0,1); h,w=m.shape
     k=m.astype('f4'); k=k/k.max(); vol=sum(cv2.GaussianBlur(k,(0,0),q)*g for q,g in ((3,.2),(9,.35),(26,.45))); lit=-cv2.Sobel(vol,cv2.CV_32F,1,0,ksize=3); lit=lit/(np.percentile(np.abs(lit[k>.5]),97)+1e-6); rock=cv2.GaussianBlur(np.random.default_rng(4).random(k.shape).astype('f4'),(0,0),5); rock=(rock-rock.mean())/rock.std()*.05; tone=(.3-.62*lit+rock).clip(0,1); yy,xx=np.mgrid[0:h,0:w].astype('f4'); line=np.abs(((yy+8*vol*6+3*np.sin(xx/60))/7)%1-.5)*2; on=(line<1.05-tone*1.05)[...,None]; ink=np.where(on,np.array((58,18,44)),np.array((70,104,214))+np.array((60,90,40))*(tone[...,None]-.4).clip(0,1)).clip(0,255).astype(c.dtype); save('statue',rim(ink,m,r=4))
-if need('corridor'): # the photograph unrolled: along x two pillars of the hall, up y once round it (floor, bench, pillars, beam, ceiling, right side then left). film.js folds it back into a hall
-    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; c=cv2.bilateralFilter(c,7,26,5).astype('f4'); U,V=1024,2048; mid=(.5045*W,.632*H); L=2.54
-    C=[(0,-.55),(.6,-.55),(1,-.15),(1,1.29),(.68,1.9),(0,1.9)]; seg=[np.hypot(C[k+1][0]-C[k][0],C[k+1][1]-C[k][1]) for k in range(5)]; cum=np.cumsum([0]+seg)
-    v=(np.arange(V)+.5)/V; r=(v%.5)*2*cum[-1]; px=np.interp(r,cum,[a for a,b in C])*np.where(v<.5,1,-1); py=np.interp(r,cum,[b for a,b in C]); z0=np.interp(r,[0,cum[3],cum[3]+.02,cum[-1]],[2.12,2.12,4.66,4.66])
-    def look(z): return cv2.remap(c,(mid[0]+px[:,None]/z*W).astype('f4'),(mid[1]-py[:,None]/z*W).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
-    t=(np.arange(U)+.5)/U*L; z=z0[:,None]+t[None]; m=np.clip(t/(.16*L),0,1)[None,:,None]; m=m*m*(3-2*m); a=look(z)*m+look(z+L)*(1-m)
-    g=a.mean(-1,keepdims=True); a=(g+(a-g)*1.25).clip(0,255); d=cv2.GaussianBlur(a,(0,0),1.2); a=(a+(a-cv2.GaussianBlur(a,(0,0),3))*.9).clip(0,255); L_=cv2.GaussianBlur(a.mean(-1),(0,0),1)/255; yy,xx=np.mgrid[0:V,0:U].astype('f4'); line=np.abs((yy/7+.3*np.sin(xx/40))%1-.5)*2; k=((.62-L_*1.1)-line+.25).clip(0,1)[...,None]; a=a*(1-.55*k)+np.array((62,18,30))*.55*k
-    cv2.imwrite('out/corridor.webp',a.clip(0,255).astype('u1'),[64,74]); print('corridor',a.shape,os.path.getsize('out/corridor.webp')//1024)
+if need('pillar'): # the nearest pillar on the right of the corridor, with its lion
+    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; X,Y=int(.7*W),0; c=c[:int(.72*H),X:]; k=.45
+    p=[(598,72),(602,48),(624,34),(655,26),(692,26),(716,44),(727,62),(732,40),(748,22),(770,28),(790,36),(826,48),(842,74),(846,120),(838,150),(868,158),(905,157),(1000,154),(1019,166),(1012,240),(1010,325),(988,328),(988,400),(1027,402),(1030,497),(1004,502),(1008,580),(1036,584),(1036,897),(791,894),(789,746),(822,738),(828,706),(822,640),(818,552),(816,470),(756,404),(758,384),(742,368),(748,340),(722,324),(704,288),(688,278),(682,250),(684,196),(700,176),(684,164),(652,186),(648,140),(620,142),(606,104)]
+    m=np.zeros(c.shape[:2],'u1'); cv2.fillPoly(m,[np.array([((x-518)/k,y/k) for x,y in p],'i4')],1); e=cv2.convertScaleAbs(c,alpha=1.25,beta=8); e=engrave(e,ink=(70,24,40),sat=1.7,light=1.3,gap=8,lines=.7); save('pillar',rim(e,cv2.GaussianBlur(m.astype('f4'),(0,0),2),r=7),h=1500,q=74)
+if need('ceiling'): # one painted wheel of the ceiling, pulled flat. x: across the hall, y: along it
+    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; h,w=768,1024; z=(4.42+(np.arange(h)+.5)/h*1.0)[:,None]; x=((np.arange(w)+.5)/w*2-1)[None]*.74
+    def look(z): return cv2.remap(c,(.5045*W+x/z*W).astype('f4'),np.repeat((.632*H-1.9/z*W),w,1).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype('f4')
+    t=(np.arange(h)+.5)/h; m=np.clip(t/.14,0,1)[:,None,None]; a=look(z)*m+look(z+1.0)*(1-m); a=(a/(1+np.maximum(a.min(-1,keepdims=True)-90,0)/110)).clip(0,255).astype('u1'); a=engrave(a,ink=(70,24,40),sat=1.8,light=1.2,gap=7,lines=.7); cv2.imwrite('out/ceiling.webp',a,[64,76]); print('ceiling',a.shape,os.path.getsize('out/ceiling.webp')//1024)
 for k,x0,x1 in (('doorL',0,.262),('doorR',.735,1)):
     if need(k): c=cv2.imread('com/full/tha14.jpg'); H,W=c.shape[:2]; c=c[:,int(x0*W):int(x1*W)]; c=cv2.resize(c,None,fx=1.1,fy=1.1); c=engrave(c,ink=(64,22,40),tint=(120,60,120),sat=1.4,light=1.9,lines=.8); m=np.ones(c.shape[:2],'f4'); save(k,rim(c,m),q=74)
 if need('diya'):

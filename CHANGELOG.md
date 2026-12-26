@@ -5,7 +5,8 @@ All dates are 2026. Each round followed a round of client feedback.
 ## Round 14, 26 Dec: painted skies
 
 - **Skies, hills and jungle** now come out of old paintings from the Cleveland Museum of Art, printed in each city's colours. The flat sun rays and egg clouds are gone.
-- **The awards corridor is a real hall now.** The painted pillars from the photograph run all the way down as you walk.
+- **The awards corridor is paper too.** Painted pillars with lions, cut from the photograph, stand down both sides.
+- **Client logos are clean.** Small print no longer breaks up.
 - **Up close it stays sharp:** the engraving gets finer as you come near.
 - **A whole engraved talipot palm** from the 1678 plant book.
 - **Headlines** make room for the monuments, and look printed.
