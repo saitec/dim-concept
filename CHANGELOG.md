@@ -16,6 +16,8 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The first picture is sharp.** In the opening the sky was blown up to three times its size, so the clouds went soft. Now it's only as big as what you see of it, and there's a cloud on the right too.
 - **The rickshaw has a road**, with a black and white kerb. Before, it floated in the treetops. The kingfisher in Mumbai has its beak off the stonework.
 - **The engine has a track**: rail, sleepers and stones, all the way along the viaduct. "Take us south" sits in the middle of its button.
+- **Cleaner headlines**: no more lines through the letters, and the flecks of missing ink are flecks, not squares.
+- **Birds on the phone lists**: an owl minds the films, two leafbirds sit under the services.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.

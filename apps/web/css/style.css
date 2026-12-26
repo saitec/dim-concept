@@ -36,6 +36,7 @@ main{position:relative;z-index:2}.say{position:fixed;left:0;bottom:0;width:min(4
 /* phones: the picture on top, the paper at the bottom, where the thumb is */
 @media (max-aspect-ratio:19/20){
   :root{--pad:16px}.say{width:100%;padding:24px 16px calc(14px + env(safe-area-inset-bottom))}.say>*+*{margin-top:10px}.say p{font-size:18px}.say::before{inset:-12px -40px -60px}#rail{display:none}.mark{min-height:46px;font-size:20px;padding-right:12px}nav,nav button,nav .btn{min-height:46px}nav button{padding-inline:11px}nav button::after{inset-inline:8px}nav .btn{padding-inline:13px;font-size:16px;white-space:nowrap}
+  #work .say::after,#services .say::after{content:'';position:absolute;pointer-events:none;right:-8px;bottom:-6px;width:32vw;aspect-ratio:842/1050;background:url(../assets/sheets/b_owl.webp) center/contain no-repeat}#services .say::after{right:-18px;bottom:0;width:30vw;aspect-ratio:1133/1030;background-image:url(../assets/sheets/b_leaf.webp)}
   .list li{padding:6px 0 4px}.list a{margin:-6px 0 -4px;padding:10px 0 8px}.list b{font-size:17px}#svc span,#wins span,#shows{font-size:15px!important}.btn.big{min-height:58px}
 }
 @media (max-aspect-ratio:19/20) and (max-height:720px){#films li:nth-child(n+6),#shows{display:none}.say{padding-top:12px}#svc li{padding:4px 0 2px}}
