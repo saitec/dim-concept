@@ -36,8 +36,8 @@ B=dict(  # name: height, straight cut at the foot, inks
  delhi=(1900,.915,dict(ink=(66,28,58),tint=(84,112,238),sat=1.3,light=1.75,lines=.55,hatch=.8)),
  mumbai=(1400,.925,dict(ink=(78,46,18),tint=(84,178,244),sat=1.5,light=1.35,burin=.26)),
  hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9,burin=.34)),
- hampi=(1200,.94,dict(ink=(66,42,20),tint=(70,150,250),sat=1.3,light=1.35)),
- thanjavur=(1500,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.4,light=2.5,lines=.6)),
+ hampi=(1200,.94,dict(ink=(66,42,40),tint=(70,150,250),sat=1.4,light=2.2,lines=.72,hatch=.85,burin=.3)),
+ thanjavur=(1500,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.5,light=2.75,lines=.6,hatch=.82,burin=.3)),
  boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7)),
  auto=(760,None,dict(ink=(40,40,20),sat=1.6,light=1.9,gap=6)))
 for k,(H,f,o) in B.items():

@@ -7,7 +7,7 @@ const FOOT = [.5, 0], rush = (side, from, to) => ({ q }) => side * (1.6 * Math.p
 const train = ({ q }) => 2.3 * Math.pow(Math.max(0, 1 - q / .5), 1.6) - Math.max(0, q - .5) * .12; /* the engine rolls onto the bridge */
 export const PLACES = [
   { id: 'delhi', name: 'Delhi', lat: 28.61, hello: 'hi', stay: .5, air: [.16, .5, .54], seed: 1, sheets: [
-    { n: 'sky_hyderabad', back: true, z: 60, ink: [[.02, .17, .2], [.1, .52, .55], [.86, .93, .84]] }, { n: 'kites', kites: [[-.45, .74, .34, 0, -.62, .2], [.5, .6, .2, 1, .12, .27], [-.56, .46, .15, 2, -.22, .38], [.4, .86, .15, 2, -.05, .22]], z: 40, haze: .12 },
+    { n: 'sky_hyderabad', back: true, z: 60, ink: [[.02, .17, .2], [.1, .52, .55], [.86, .93, .84]] }, { n: 'kites', kites: [[-.45, .74, .34, 0, -.66, .2], [.5, .6, .2, 1, .04, .24], [-.56, .46, .15, 2, -.32, .25], [.22, .9, .15, 2, 3, .22]], z: 40, haze: .12 },
     { n: 'hills', z: 15, x: -.66, y: -1.12, h: .62, w: 1.1, pin: FOOT, haze: .16, tall: { h: .36, w: 1.1 } }, { n: 'hills', z: 14, x: .74, y: -1.2, h: .6, w: 1.2, pin: FOOT, flip: true, tall: { h: .32, w: 1.1 } },
     { words: true, gap: 8.5, z: 11.4, x: -.015, y: .12, h: .5, w: .94, ink: '#ef5138', tall: { gap: 0, z: 9, y: .67, w: .78, h: .5, mid: true } },
     { n: 'delhi', near: [.2597, .0078, .7396, .6202], z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .82 } },
@@ -46,7 +46,7 @@ export const PLACES = [
     { fn: cinema, z: 8.4, x: .66, y: -.56, w: .25, tall: { x: .06, y: -.57, w: .72 } },
     { n: 'p_holigarna', z: 4.2, x: -1.05, y: .9, h: .7, w: .5, turn: 2.7, sway: .014, tall: { h: .24 } } ] },
   { id: 'thanjavur', name: 'Thanjavur', lat: 10.78, stay: 1.3, air: [.93, .45, .3], seed: 8, sheets: [
-    { n: 'sky_thanjavur', back: true, z: 60, ink: [[.14, .05, .24], [.86, .27, .22], [1, .76, .4]] }, { n: 'kites', kites: [[-.36, .1, .22, 1, -.62, .38], [.4, .3, .3, 0, .4, .32], [.5, .84, .15, 2, .3, .18], [-.28, .84, .14, 0, -.42, .24]], z: 40, haze: .12 },
+    { n: 'sky_thanjavur', back: true, z: 60, ink: [[.14, .05, .24], [.86, .27, .22], [1, .76, .4]] }, { n: 'kites', kites: [[-.36, .1, .22, 1, -.62, .38], [.4, .3, .3, 0, .62, .34], [.5, .84, .15, 2, .5, .2], [-.28, .84, .14, 0, -.42, .24]], z: 40, haze: .12 },
     { n: 'hills', z: 24, x: -.6, y: -1.1, h: .5, w: .9, pin: FOOT, haze: .25, tall: { h: .34, w: 1.2 } }, { n: 'hills', z: 22, x: .7, y: -1.15, h: .46, w: .9, pin: FOOT, flip: true, haze: .15, tall: { h: .3, w: 1.2 } },
     { words: true, z: 20, x: -.03, y: .5, h: .4, w: .78, gap: 5.6, ink: '#fff1d2', rim: '#2b0c38', tall: { gap: 0, z: 4.6, y: .77, h: .3, w: .76 } },
     { n: 'thanjavur', z: 12, y: -1.05, h: 1, w: .7, pin: FOOT, tall: { h: .66, w: .88 } },
