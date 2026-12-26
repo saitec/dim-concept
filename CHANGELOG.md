@@ -20,6 +20,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening starts nearly put together**, so you see the gate and not loose pieces. The gate stands on the edge of the screen, and the birds sit in the sky.
 - **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
+- **Clouds drawn puff by puff**: bright crests with ruled shade behind them, sharp at any size, in place of the soft shapes. The bridge's cut end is off the screen too.
 - **A whole houseboat at Alappuzha**: a kettuvallam with a stitched hull and a woven roof sails under the brand flags, where there used to be the tip of a boat.
 - **The gates hold up when you walk into them**: the wall round the Charminar's arch and the stones of India Gate are drawn clean, measured from the photographs (`packages/paper/surround.py`). Enlarged, the photographs went to lumps.
 - **One engraver for everything**: every cut-out, whether it came from a photograph, a painting or a plate, now gets the same few tones and the same ruled shade. The flags are held by pegs.
