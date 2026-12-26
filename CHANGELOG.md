@@ -2,7 +2,9 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
-## Round 18, 26 Dec: skies made of lines
+## Round 18, 26 Dec: one printing press
+
+- **The whole picture goes through one press.** One ink for every dark, one key line round every edge, one sheet of paper. Before this, a train from a photo and a bird from a 300 year old plate looked like they came from two books. The press is a last small shader in `film.js`.
 
 - **Every sky is an engraving now.** Five flat tones with cut edges, and lines that bend round the clouds. They were blurred paintings with stripes on top.
 - **The Pamban Bridge is drawn, beam by beam,** and stands on stone piers in the sea. The filtered photo is gone.

@@ -51,7 +51,8 @@ async function start() {
     const k = t > .5 ? i + 1 : i; says.forEach((e, n) => { if (!e) return; const a = intro < .98 ? 0 : up(n, i, t); if (e.a !== a) { e.a = a; e.style.visibility = a > .01 ? 'visible' : 'hidden'; e.inert = a < .5; e.style.setProperty('--up', `${((1 - a) * 101).toFixed(2)}%`); } });
     if (k !== shown) { shown = k; signs[k].since = clock + (intro < 1 ? 2.8 : .5); const at = stops.findLastIndex((n) => n <= k); rail.forEach((b, n) => { b.classList.toggle('done', n <= at); n === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); body.dataset.place = P[k].id; if (P[k].hello) sound.greet(P[k].hello); }
   }
-  function frame({ i, q, t }) {
+  const frame = (at) => { compose(at); film.press(); };
+  function compose({ i, q, t }) {
     words(i, t); T.q = q; P.forEach((p, n) => { p.rest = paper[n]; p.low = paper[n] * (intro < 1 ? ease(.7, 1, intro) : up(n, i, t)); });
     if (calm) { const k = t > .5 ? i + 1 : i; P[k].low = P[k].rest; film.clear(); return play(T, P[k], { clip: k === N - 1 ? 1 : .5 }); }
     if (intro < 1) { film.clear(NIGHT); return play(T, P[0], { exploded: 1 - ease(.5, 1, intro), clip: intro * .2, said: 1, drop: (n, of, here, s) => { if (here && !came.has(s)) came.set(s, Math.max(clock, .12 * n)); return 1 - Math.pow(1 - clamp((clock - (came.get(s) ?? 1e9)) / .55), 3); } }); }

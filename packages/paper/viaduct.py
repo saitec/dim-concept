@@ -4,7 +4,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).parent))
 from print import engrave,rim,grain
 W,H,DECK,GAP,R,SPRING=2700,1150,70,450,163,470 # deck: top of the wall. GAP: arch to arch. R: half an arch. SPRING: where the round part starts
 rng=np.random.default_rng(5); yy,xx=np.mgrid[0:H,0:W].astype('f4'); soft=lambda s,a: (cv2.GaussianBlur(grain(H,W,s),(0,0),s*.3)-.5)*2*a
-x,y=xx+soft(26,3.2)+soft(120,5),yy+soft(26,2.6)+soft(160,5) # nothing is quite straight
+x,y=xx+soft(26,1.8)+soft(120,5),yy+soft(26,1.5)+soft(160,5) # nothing is quite straight
 u=(x%GAP)-GAP/2; n=np.floor(x/GAP).astype(int)
 def hole(u,y,r=R): return np.where(y<SPRING,np.hypot(u,y-SPRING)-r,np.abs(u)-r+(y-SPRING)*.028)
 front,back=hole(u,y),hole(u+46,y-10); open_=(front<0)&(back<0); inner=(front<0)&~open_
@@ -20,5 +20,5 @@ d=np.clip(back/60,0,1); L=np.where(inner,.10+.16*(np.abs(((ang if False else y)/
 for a,b,l in ((DECK,DECK+16,.95),(DECK+92,DECK+118,.9)): s=(y>=a)&(y<b); L=np.where(s,np.where((y-a<2.5)|(b-y<3),.14,np.where(np.abs((x%90)-45)>43.5,.3,l)),L) # coping and string course
 L=np.where((y>=DECK+118)&(y<DECK+136)&~on,L*.45,L); c=(y>=DECK+118)&(y<DECK+140)&(np.abs((x%46)-23)<12); L=np.where(c,np.where(np.abs((x%46)-23)>9.5,.12,.82),L) # corbels and their shadow
 L*=1-.24*np.clip(cv2.resize(rng.random((7,190)).astype('f4'),(W,H),interpolation=cv2.INTER_CUBIC)-.52,0,1)*np.clip(1.2-(yy-DECK)/600,.3,1)*1.6; L*=1-.16*np.clip(soft(70,1),0,1); L=np.clip(L+soft(4,.035),0,1) # a hundred monsoons
-moss=np.clip(soft(48,1.4)*1.3-.42+np.clip((yy-560)/900,0,.5),0,1)*(L>.2)*~inner; col=np.array((150,196,240),'f4')*(1-moss[...,None])+np.array((96,176,140),'f4')*moss[...,None]; im=(col*L[...,None]*1.06).clip(0,255).astype('u1')
-m=((y>DECK)&~open_).astype('f4'); m=cv2.GaussianBlur(m,(0,0),1.1); o=rim(engrave(im,ink=(62,34,26),sat=1.45,light=1.5,gap=8,lines=.9,steps=.3),m,r=5); o=o[:15+H]; o=o.clip(0,255).astype('u1'); os.makedirs('out',exist_ok=True); cv2.imwrite('out/viaduct.webp',o,[64,74]); print('viaduct',o.shape,'deck at',1-(DECK+15)/o.shape[0],os.path.getsize('out/viaduct.webp')//1024,'KB')
+moss=np.clip(soft(48,1.4)*1.3-.78+np.clip((yy-560)/900,0,.5),0,1)*(L>.2)*~inner; col=np.array((150,196,240),'f4')*(1-moss[...,None])+np.array((96,176,140),'f4')*moss[...,None]; im=(col*L[...,None]*1.06).clip(0,255).astype('u1')
+m=((y>DECK)&~open_).astype('f4'); m=cv2.GaussianBlur(m,(0,0),1.1); o=rim(engrave(im,ink=(62,34,26),sat=1.6,light=1.35,gap=8,lines=.5,steps=.3),m,r=5); o=o[:15+H]; o=o.clip(0,255).astype('u1'); os.makedirs('out',exist_ok=True); cv2.imwrite('out/viaduct.webp',o,[64,74]); print('viaduct',o.shape,'deck at',1-(DECK+15)/o.shape[0],os.path.getsize('out/viaduct.webp')//1024,'KB')

@@ -51,7 +51,7 @@ def plate(im,duo,lift,gap=8.5):
     yy,xx=np.mgrid[0:H,0:W].astype('f4'); f=(yy+big*170+(cv2.GaussianBlur(grain(H,W,150),(0,0),40)-.5)*60+xx*.05)/gap; slope=np.hypot(*np.gradient(f)); w=np.clip(.66-L*.84,0,.55); k=np.clip((w-np.abs((f%1)-.5)*2)/(2*slope+1e-3)+.5,0,1)*(w>.02)
     f2=(yy*.75-xx*.66+big*60)/(gap*1.1); w2=np.clip(.3-L*1.25,0,.3); k=np.maximum(k,np.clip((w2-np.abs((f2%1)-.5)*2)*gap*.5+.5,0,1)*(w2>.02))
     for t,b in ((cuts[2],1.5),(cuts[3],1.)): k=np.maximum(k,np.clip(b-np.abs(L-t)/G+.5,0,1)*np.clip((cv2.GaussianBlur(G,(0,0),4)-.0012)*900,0,1)*.9) # the outline of a cloud, where it has an edge
-    a=(k*.62)[...,None]; return ((c*(1-a)+c*d*.55*a+d*.12*a).clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
+    a=(k*.42)[...,None]; return ((c*(1-a)+c*d*.55*a+d*.12*a).clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,li,mix,*tall) in SKY.items():
     if not need('sky_'+k): continue
     h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(2000,1125),interpolation=cv2.INTER_CUBIC)

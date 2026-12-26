@@ -44,3 +44,6 @@ Two places are working temples, Thanjavur and Rameswaram. No brand name goes on 
 Nothing is made by Claude. The greetings are Fish Audio voices. The bell and the two background tracks are Seed Audio. Both through Sloosh. Nobody has listened to the final mix yet.
 
 Going live, and switching it on: [README](../README.md#how-it-goes-live).
+
+## The press
+The stage is drawn into a texture first (`film.clear` starts it), then `film.press` pulls the print: a little sharpening, the darks pulled to one ink, a key line on hard edges, and the tooth of the paper. To compare with and without, set `dim.film.press` aside in the console. It is one full screen pass, so it costs the same everywhere.

@@ -4,9 +4,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).parent))
 from print import rim,grain
 W,H,A=2800,1000,2 # A: drawn twice as big, then made smaller
 DECK,GAP,C=560,200,1400; INK=(58,30,22); im=np.zeros((H*A,W*A,3),'u1'); m=np.zeros((H*A,W*A),'u1'); rng=np.random.default_rng(4)
-STEEL,SHADE,DIM=(214,236,246),(176,190,178),(150,150,120); P=lambda *p: tuple(int(round(v*A)) for v in p)
+STEEL,SHADE,DIM=(176,206,220),(138,156,150),(120,124,104); P=lambda *p: tuple(int(round(v*A)) for v in p)
 def poly(pts,fill,edge=2.2):
-    q=np.array([P(*p) for p in pts],'i4'); cv2.fillPoly(im,[q],fill,cv2.LINE_AA); cv2.polylines(im,[q],True,INK,int(edge*A),cv2.LINE_AA); cv2.fillPoly(m,[q],255); cv2.polylines(m,[q],True,255,int(edge*A))
+    q=np.array([P(*p) for p in pts],'i4'); cv2.fillPoly(im,[q],fill,cv2.LINE_AA); cv2.polylines(im,[q],True,INK,max(1,int(edge*.72*A)),cv2.LINE_AA); cv2.fillPoly(m,[q],255); cv2.polylines(m,[q],True,255,int(edge*A))
 def beam(a,b,w,fill=STEEL,lace=False):
     """one steel member, lit from the left and above, with its shadow side ruled"""
     a,b=np.array(a,'f8'),np.array(b,'f8'); d=(b-a)/np.hypot(*(b-a)); n=np.array((-d[1],d[0])); n=n if n[1]+n[0]*.6>0 else -n; poly([a+n*w/2,b+n*w/2,b-n*w/2,a-n*w/2],fill)
@@ -56,5 +56,5 @@ for s in (-1,1): # the two leaves of the lifting span
     x=X(1); beam((x,DECK+6),(x+s*96,DECK-70),20); beam((x,top(1)),(x+s*96,DECK-70),17); poly([(x+s*62,DECK-122),(x+s*132,DECK-122),(x+s*132,DECK-40),(x+s*62,DECK-40)],(108,132,196)); [cv2.line(im,P(x+s*62,DECK-122+i*9),P(x+s*132,DECK-122+i*9),INK,int((.8+i*.22)*A),cv2.LINE_AA) for i in range(1,9)] # its weight
     c=P(x-s*4,DECK+34); cv2.ellipse(im,c,P(62,42),0,0,180,STEEL,-1,cv2.LINE_AA); cv2.ellipse(im,c,P(62,42),0,0,180,INK,int(3*A),cv2.LINE_AA); cv2.ellipse(m,c,P(62,42),0,0,180,255,-1); [cv2.ellipse(im,c,P(62-i*8,42-i*5.4),0,20,160,INK,int(1.6*A),cv2.LINE_AA) for i in range(1,5)] # it rolls back on these
 im=cv2.resize(im,(W,H),interpolation=cv2.INTER_AREA).astype('f4'); m=cv2.resize(m,(W,H),interpolation=cv2.INTER_AREA).astype('f4')/255
-yy,xx=np.mgrid[0:H,0:W].astype('f4'); dx,dy=[(cv2.GaussianBlur(grain(H,W,24),(0,0),7)-.5)*5 for _ in 'xy']; im,m=[cv2.remap(q,xx+dx,yy+dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE) for q in (im,m)] # a hand, not a ruler
-im=(im*(.93+.12*grain(H,W,40)[...,None])*(1-.1*np.clip(yy/H,0,1))[...,None]).clip(0,255); top=np.where(m.max(1)>.5)[0][0]-14; o=rim(im[top:],m[top:],r=3); o=o[:H-top+9]; os.makedirs('out',exist_ok=True); cv2.imwrite('out/pamban.webp',o,[64,78]); print('pamban',o.shape,os.path.getsize('out/pamban.webp')//1024,'KB')
+yy,xx=np.mgrid[0:H,0:W].astype('f4'); dx,dy=[(cv2.GaussianBlur(grain(H,W,24),(0,0),7)-.5)*2 for _ in 'xy']; im,m=[cv2.remap(q,xx+dx,yy+dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE) for q in (im,m)] # a hand, not a ruler
+rust=np.clip((cv2.GaussianBlur(grain(H,W,46),(0,0),9)*.6+cv2.GaussianBlur(grain(H,W,11),(0,0),2)*.4-.5)*5,0,1)*(yy<DECK+60); im=im*(1-rust[...,None]*.55)+np.array((70,112,176),'f4')*(im.mean(2,keepdims=True)/200)*rust[...,None]*.55; ln=np.abs(((yy*.97+xx*.24+(cv2.GaussianBlur(grain(H,W,60),(0,0),14)-.5)*12)/6.5)%1-.5)*2; tone=np.clip(.5-(im.mean(2)/255-.35)*.55+(cv2.GaussianBlur(grain(H,W,90),(0,0),20)-.5)*.6,0,.62); im=im*(1-np.clip((tone-ln)*3.4+.4,0,1)*.5)[...,None]; im=(im*(.9+.16*grain(H,W,40)[...,None])*(1-.1*np.clip(yy/H,0,1))[...,None]).clip(0,255); top=np.where(m.max(1)>.5)[0][0]-14; o=rim(im[top:],m[top:],r=3); o=o[:H-top+9]; os.makedirs('out',exist_ok=True); cv2.imwrite('out/pamban.webp',o,[64,78]); print('pamban',o.shape,os.path.getsize('out/pamban.webp')//1024,'KB')
