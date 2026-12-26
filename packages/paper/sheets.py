@@ -4,6 +4,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).parent))
 from print import engrave,rim,grain
 from plate import lift
 O=pathlib.Path('out'); O.mkdir(exist_ok=True); want=sys.argv[1:]
+def unstain(c,z): # rain stains on the plaster would print as smears: lift the light where it falls off slowly, leave the drawn lines and the niches alone
+    n=int(7*z)*2+1; L=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY).astype('f4'); slow=cv2.GaussianBlur(cv2.morphologyEx(L,cv2.MORPH_CLOSE,np.ones((n,n),'u1')),(0,0),9*z); k=np.clip((slow-52)/40,0,1); g=np.clip(205/np.maximum(slow,1),1,2.1)*k+1-k
+    return np.clip(c.astype('f4')*g[...,None],0,255).astype('u1')
 def need(k): return not want or k in want
 ARCH=np.array([(.4936,.3722),(.55,.403),(.627,.446),(.687,.497),(.7253,.556),(.7468,.622),(.7536,.711),(.7553,.86),(.7553,1.03),(.2300,1.03),(.2318,.86),(.2361,.711),(.2446,.633),(.2661,.567),(.3047,.503),(.3605,.448),(.4335,.405)]) # the front edge of the Charminar's arch, measured on its close-up plate
 def arch(im,x0=0.,y0=0.,x1=1.,y1=1.):
@@ -39,13 +42,14 @@ for k,(H,f,o) in B.items():
     if not need(k): continue
     if k=='auto':
         c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
-    c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
+    c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
 # you walk right through two of the gates, so the stone round the gate has a second plate, cut three times finer. Prints where it sits on its sheet
-for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.1,dict(gap=11,burin=.26)),('delhi',(.26,.38,.74,1),1.7,dict(gap=11,lines=.8,hatch=.9))):
+for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.9,dict(gap=13,burin=.26)),('delhi',(.26,.38,.74,1),1.7,dict(gap=11,lines=.8,hatch=.9))):
     if not need(k+'-near'): continue
     H,f,o=B[k]; c,m,o=piece(k,H,f,**o); r=6 if H>2000 else 4; a=rim(c,m,r=r)[...,3]; y,x=np.where(a>8); W_,H_=x.max()+1-x.min()+42,y.max()+1-y.min()+42; X,Y=x.min()-18-r*3,y.min()-18-r*3 # the sheet's own corner, in pixels of c
     q=[int(v) for v in (X+x0*W_,Y+y0*H_,X+x1*W_,min(c.shape[0],Y+y1*H_))]; c,m=c[q[1]:q[3],q[0]:q[2]],m[q[1]:q[3],q[0]:q[2]]; c=cv2.resize(c,None,fx=z,fy=z,interpolation=cv2.INTER_CUBIC); m=cv2.GaussianBlur(cv2.resize(m,c.shape[1::-1],interpolation=cv2.INTER_CUBIC),(0,0),z*1.6); m=np.clip((m-.5)*3+.5,0,1)
-    for _ in range(4): c=cv2.bilateralFilter(c,11,26,7)
+    if k=='hyderabad': c=unstain(c,z)
+    for _ in range(6 if k=='hyderabad' else 4): c=cv2.bilateralFilter(c,13 if k=='hyderabad' else 11,30 if k=='hyderabad' else 26,8)
     e=rim(engrave(c,**(o|ov)),m,r=int(r*z)); p=int(r*z)*3; e=e[p:-p,p:-p]; h,w=e.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4'); e[...,3]=(e[...,3]*np.clip(np.minimum(np.minimum(xx,w-1-xx),yy)/90,0,1)).astype('u1')
     if k=='hyderabad': e=arch(e)
     cv2.imwrite(f'out/{k}-near.webp',e,[64,34]); print(k+'-near',e.shape,os.path.getsize(f'out/{k}-near.webp')//1024,'KB  near:',[round(v,4) for v in ((q[0]-X)/W_,1-(q[3]-Y)/H_,(q[2]-X)/W_,1-(q[1]-Y)/H_)])
