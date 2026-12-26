@@ -3,6 +3,7 @@ import cv2,numpy as np,os,sys,pathlib
 sys.path.insert(0,str(pathlib.Path(__file__).parent))
 from print import engrave,rim,grain
 from plate import lift
+from surround import redraw,stone
 O=pathlib.Path('out'); O.mkdir(exist_ok=True); want=sys.argv[1:]
 def unstain(c,z): # rain stains on the plaster would print as smears: lift the light where it falls off slowly, leave the drawn lines and the niches alone
     n=int(7*z)*2+1; L=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY).astype('f4'); slow=cv2.GaussianBlur(cv2.morphologyEx(L,cv2.MORPH_CLOSE,np.ones((n,n),'u1')),(0,0),9*z); k=np.clip((slow-52)/40,0,1); g=np.clip(205/np.maximum(slow,1),1,2.1)*k+1-k
@@ -52,7 +53,7 @@ for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.9,dict(gap=13,burin=.
     if k=='hyderabad': c=unstain(c,z)
     for _ in range(6 if k=='hyderabad' else 4): c=cv2.bilateralFilter(c,13 if k=='hyderabad' else 11,30 if k=='hyderabad' else 26,8)
     e=rim(engrave(c,**(o|ov)),m,r=int(r*z)); p=int(r*z)*3; e=e[p:-p,p:-p]; h,w=e.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4'); e[...,3]=(e[...,3]*np.clip(np.minimum(np.minimum(xx,w-1-xx),yy)/90,0,1)).astype('u1')
-    if k=='hyderabad': e=arch(e)
+    e=arch(redraw(e,ARCH)) if k=='hyderabad' else stone(e)
     cv2.imwrite(f'out/{k}-near.webp',e,[64,34]); print(k+'-near',e.shape,os.path.getsize(f'out/{k}-near.webp')//1024,'KB  near:',[round(v,4) for v in ((q[0]-X)/W_,1-(q[3]-Y)/H_,(q[2]-X)/W_,1-(q[1]-Y)/H_)])
 if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
