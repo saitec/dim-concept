@@ -57,6 +57,7 @@ if need('jungle'): # the right of Rousseau's forest, without the tiger
     n,l,st,_=cv2.connectedComponentsWithStats((m>.5).astype('u1')); m*=(l==1+st[1:,4].argmax()); save('jungle',ink(im,k=.42,lines=.6,lift=1.75,sat=1.45,dark=(44,34,8)),m,q=68)
 if need('hills'): # round trees on a hill, from a view of Saint-Cloud
     im=art('148964',.012,.3,.4,.66,1700); H,W=im.shape[:2]; hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),1.5); land=crest(g<92); save('hills',engrave(im,ink=(62,48,16),tint=(120,190,110),sat=1.5,light=2.2,gap=9,lines=.9),land,q=66)
+    o=cv2.imread('out/hills.webp',cv2.IMREAD_UNCHANGED); y,x=np.mgrid[0:o.shape[0],0:o.shape[1]]; A=o[...,3]; side=((A>0)&((np.argmax(A>128,0)[None]>.14*o.shape[0]))); in_=cv2.erode(A,np.ones((9,9),'u1')); o[...,3]=np.where(side,in_,A); cv2.imwrite('out/hills.webp',o,[cv2.IMWRITE_WEBP_QUALITY,66]) # the paper edge belongs on the skyline, not down the sides where one hill lies on another
 if need('mountain'): # Schroon Mountain, warmed up for Hampi
     im=art('93014',.012,.17,.64,.95,1800); g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),2.5); land=crest(g<88); save('mountain',engrave(im,ink=(50,26,56),tint=(80,130,240),sat=1.6,light=2.4,gap=9,lines=.9),land,q=66)
 for n,(a,b,th) in enumerate((('111470',(.12,.04,.42,.33),0),),1): # clouds, lifted off their skies
