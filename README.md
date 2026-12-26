@@ -6,7 +6,7 @@ Every place is a stage of paper cut-outs with real footage behind it. The footag
 
 ![The whole trip, twelve moments](docs/screenshots/all.jpg)
 
-- **The address:** https://saitec.github.io/dim-concept/ (it answers once Pages is on, see [Switch it on](#switch-it-on))
+- **Hosted version:** https://saitec.github.io/dim-concept/
 - **Every screen:** [the tour](docs/tour.md), laptop and phone
 - **For people:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **For agents:** [AGENTS.md](AGENTS.md)
