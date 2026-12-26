@@ -47,7 +47,7 @@ B=dict(  # name: height, straight cut at the foot, inks
 for k,(H,f,o) in B.items():
     if not need(k): continue
     if k=='thanjavur': # drawn again over the photograph: see tower.py
-        import tower; m0=cv2.imread('cut/thanjavur-m.png',0); m0[int(f*m0.shape[0]):]=0; y,x=np.where(m0>90); at=(max(0,x.min()-6),max(0,y.min()-6)); fz=H/(y.max()+6-at[1]); c,m,o=piece(k,H,f,**o); save(k,rim(tower.draw(engrave(c,**o),m,at,fz),m,r=5),q=74); continue
+        import tower,wear; m0=cv2.imread('cut/thanjavur-m.png',0); m0[int(f*m0.shape[0]):]=0; y,x=np.where(m0>90); at=(max(0,x.min()-6),max(0,y.min()-6)); fz=H/(y.max()+6-at[1]); c,m,o=piece(k,H,f,**o); save(k,wear.wear(rim(tower.draw(engrave(c,**o),m,at,fz),m,r=5),**wear.SET[k]),q=74); continue
     if k=='auto':
         c=cv2.imread('cut/auto-c.png'); h,w=c.shape[:2]; a,b,y0,y1=int(.166*w),int(.305*w),int(.47*h),int(.655*h); n=a-int(.085*w); c[y0:y1,a:b]=c[y0:y1,a-1-np.abs((np.arange(b-a)+n)%(2*n)-n).clip(0,n-1)]; cv2.imwrite('cut/auto-c.png',c)
     c,m,o=piece(k,H,f,wipe=((.6,.9,.77,1),) if k=='auto' else (),**o); save(k,rim(engrave(unstain(c,1) if k=='hyderabad' else c,**o),m,r=6 if H>2000 else 4),q=72 if H>2000 else 80)
