@@ -20,6 +20,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening starts nearly put together**, so you see the gate and not loose pieces. The gate stands on the edge of the screen, and the birds sit in the sky.
 - **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
+- **The opening on a phone has air**: the headline stands clear of the gate.
 - **A blue flycatcher** sits in front of the steel bridge, where there was only water.
 - **The steel bridge lies level** over the sea instead of running uphill, the muddled hut at its near end is gone, and phones see its tower, big. Each phone number has its own line.
 - **On phones** the parakeet keeps its head.

@@ -9,8 +9,8 @@ export const PLACES = [
   { id: 'delhi', name: 'Delhi', lat: 28.61, hello: 'hi', stay: .5, air: [.16, .5, .54], seed: 1, sheets: [
     { n: 'sky_hyderabad', back: true, z: 60, ink: [[.02, .17, .2], [.1, .52, .55], [.86, .93, .84]] }, { clip: 'birds', over: .3, sky: .56, z: 50, ink: [.03, .16, .2] },
     { n: 'hills', z: 15, x: -.66, y: -1.12, h: .62, w: 1.1, pin: FOOT, haze: .16, tall: { h: .36, w: 1.1 } }, { n: 'hills', z: 14, x: .74, y: -1.2, h: .6, w: 1.2, pin: FOOT, flip: true, tall: { h: .32, w: 1.1 } },
-    { words: true, gap: 8.5, z: 11.4, x: -.015, y: .12, h: .5, w: .94, ink: '#ef5138', tall: { gap: 0, z: 9, y: .62, w: .84, h: .5, mid: true } },
-    { n: 'delhi', near: [.2597, .0078, .7396, .6202], z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .86 } },
+    { words: true, gap: 8.5, z: 11.4, x: -.015, y: .12, h: .5, w: .94, ink: '#ef5138', tall: { gap: 0, z: 9, y: .67, w: .78, h: .5, mid: true } },
+    { n: 'delhi', near: [.2597, .0078, .7396, .6202], z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .82 } },
     { n: 'auto', z: 9, x: .7, y: -1, h: .3, w: .5, up: .2, pin: FOOT, drive: ({ q, w }) => -1.1 * q - w * 1.2, tall: { h: .2, w: .5, x: .7, up: 0 } },
     { n: 'jungle', only: 'front', z: 7.4, x: -1.04, y: -1.12, h: 0.92, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.42, w: .5 } }, { n: 'jungle', only: 'front', z: 7, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.3, w: .5, x: 1.3 } },
     { n: 'p_holigarna', z: 6.6, x: -.98, y: -.62, h: .62, w: .5, sway: .012, flip: true, pin: [.55, .5], tall: { h: .36, w: .7, y: -.78 } }, { n: 'p_hibiscus', only: 'front', z: 5.6, x: 1.12, y: -.84, h: .42, w: .5, sway: .014, tall: { h: .28, w: .6, x: 1.3, y: -.98 } },
