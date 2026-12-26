@@ -11,10 +11,10 @@ export const PLACES = [
     { n: 'hills', z: 15, x: -.66, y: -1.12, h: .62, w: 1.1, pin: FOOT, haze: .16, tall: { h: .36, w: 1.1 } }, { n: 'hills', z: 14, x: .74, y: -1.2, h: .6, w: 1.2, pin: FOOT, flip: true, tall: { h: .32, w: 1.1 } },
     { words: true, gap: 8.5, z: 11.4, x: -.015, y: .12, h: .5, w: .94, ink: '#ef5138', tall: { gap: 0, z: 9, y: .62, w: .84, h: .5, mid: true } },
     { n: 'delhi', near: [.2597, .0078, .7396, .6202], z: 12, gate: [.5, .27], y: -1.06, h: .93, w: .62, pin: FOOT, tall: { h: .78, w: .86 } },
-    { n: 'auto', z: 9, x: .7, y: -1, h: .3, w: .5, pin: FOOT, drive: ({ q, w }) => -1.1 * q - w * 1.2, tall: { h: .2, w: .5, x: .7 } },
+    { n: 'auto', z: 9, x: .7, y: -1, h: .3, w: .5, up: .2, pin: FOOT, drive: ({ q, w }) => -1.1 * q - w * 1.2, tall: { h: .2, w: .5, x: .7, up: 0 } },
     { n: 'jungle', only: 'front', z: 7.4, x: -1.04, y: -1.12, h: 0.92, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.42, w: .5 } }, { n: 'jungle', only: 'front', z: 7, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.3, w: .5, x: 1.3 } },
     { n: 'p_holigarna', z: 6.6, x: -.98, y: -.62, h: .62, w: .5, sway: .012, flip: true, pin: [.55, .5], tall: { h: .36, w: .7, y: -.78 } }, { n: 'p_hibiscus', only: 'front', z: 5.6, x: 1.12, y: -.84, h: .42, w: .5, sway: .014, tall: { h: .28, w: .6, x: 1.3, y: -.98 } },
-    { n: 'p_butea', z: 4, x: -1.12, y: .92, h: .74, w: .5, turn: .3, sway: .016, tall: { h: .36, w: .7, x: -1.1, y: .98 } }, { n: 'b_leaf', z: 4.6, x: .84, y: .58, h: .34, w: .4, sway: .02, up: .62, tall: { h: .24, w: .5, x: .7, y: .06, up: 0 } } ] },
+    { n: 'p_butea', z: 4, x: -1.12, y: .92, h: .74, w: .5, turn: .3, sway: .016, up: .42, tall: { h: .36, w: .7, x: -1.1, y: .98, up: 0 } }, { n: 'b_leaf', z: 4.6, x: .84, y: .58, h: .34, w: .4, sway: .02, up: .74, tall: { h: .24, w: .5, x: .7, y: .06, up: 1.95 } } ] },
   { id: 'mumbai', name: 'Mumbai', lat: 18.92, stay: .7, air: [.4, .48, .56], seed: 4, also: ['clip:sea'], sheets: [
     { n: 'sky_mumbai', back: true, z: 60, pan: .62, ink: [[.06, .09, .17], [.3, .4, .52], [.9, .9, .82]] },
     { words: true, z: 18, x: 0, y: .66, h: .36, w: .8, gap: .25, ink: '#ffc629', rim: '#141c30', tall: { gap: 0, z: 9, y: .74, h: .5, w: .88 } },
@@ -65,7 +65,7 @@ export const PLACES = [
     { words: true, hold: true, z: 7, x: .0, y: .6, h: .3, w: .44, mid: true, ink: '#ffc629', rim: '#1b0d33', tall: { x: 0, y: .76, h: .4, w: .9 } } ] },
   { id: 'bridge', ride: true, stay: 2, seed: 9, also: ['clip:sea'], sheets: [
     { n: 'sky_hampi', back: true, z: 60, ink: [[.36, .62, .66], [.66, .84, .78], [1, .95, .8]] }, { clip: 'birds', over: .3, sky: .6, z: 50, ink: [.05, .16, .26] },
-    ...[[.3, 30, -.42, .66], [-.36, 25, -.86, 1.0], [.42, 20, -1.1, .88]].map(([wave, z, y, h], k) => ({ wave, z, y, h, cut: k * .12, ink: [[[.05, .3, .42], [.2, .62, .66], [.95, .97, .86]], [[.03, .22, .36], [.12, .5, .58], [.9, .95, .86]], [[.02, .16, .3], [.07, .4, .52], [.86, .94, .86]]][k] })),
+    ...[[.3, 30, -.36, .72], [-.36, 25, -.78, 1.02], [.42, 20, -1.04, .96]].map(([wave, z, y, h], k) => ({ wave, z, y, h, cut: k * .12, ink: [[[.05, .3, .42], [.2, .62, .66], [.95, .97, .86]], [[.03, .22, .36], [.12, .5, .58], [.9, .95, .86]], [[.02, .16, .3], [.07, .4, .52], [.86, .94, .86]]][k] })),
     { n: 'pamban', z: 14, x: -.22, y: -1.2, h: 2.4, w: 1.36, pin: FOOT, drive: ({ q }) => .1 - q * .14, tall: { h: .6, w: 2.1, y: -.64, drive: ({ q }) => .9 - q * 1.5 } },
     { wave: .5, z: 13, y: -1.2, h: .74, tall: { h: .74, y: -1.02 }, ink: [[.02, .1, .24], [.05, .32, .46], [.86, .94, .86]] }, { wave: -.45, z: 6.8, y: -1.4, h: .5, tall: { h: .42 }, cut: .3, ink: [[.02, .08, .2], [.04, .24, .38], [.8, .92, .86]] },
     { n: 'p_talipot', z: 8, x: -1.06, y: -1.15, h: .8, w: .8, pin: FOOT, sway: .006, drive: rush(-1, .15, 1.1), tall: { h: .5, x: -1 } }, { n: 'jungle', z: 7, x: 1.04, y: -1.12, h: .62, w: .5, pin: [1, 0], sway: .004, drive: rush(1, .2, 1.2), tall: { h: .4 } },
