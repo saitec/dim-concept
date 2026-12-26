@@ -25,6 +25,7 @@ def one(m):
     n,l,st,_=cv2.connectedComponentsWithStats((m>.35).astype('u1')); return m*cv2.dilate((l==1+st[1:,4].argmax()).astype('u1'),np.ones((5,5),'u1'))
 def piece(k,H,foot=None,grow=.35,wipe=(),**o):
     c=cv2.imread(f'cut/{k}-c.png'); m=cv2.imread(f'cut/{k}-m.png',0); 
+    if k=='mumbai': c[600:650,1911:1921]=c[600:650,1925:1935] # the plaque says George V: the joint in the stone beside it printed as an I
     if foot: m[int(foot*m.shape[0]):]=0
     for a,b,c1,d in wipe: h,w=m.shape; m[int(b*h):int(d*h),int(a*w):int(c1*w)]=0
     y,x=np.where(m>90); b=6; s=slice(max(0,y.min()-b),y.max()+b),slice(max(0,x.min()-b),x.max()+b); c,m=c[s],m[s]; f=H/c.shape[0]; it=cv2.INTER_AREA if f<1 else cv2.INTER_CUBIC; c=cv2.resize(c,None,fx=f,fy=f,interpolation=it)
