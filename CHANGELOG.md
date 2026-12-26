@@ -21,6 +21,8 @@ All dates are 2026. Each round followed a round of client feedback.
 - **Charminar without the smears**: rain stains on the plaster printed as purple blots, so they are lifted before the cut, and the archway you walk through is cut finer.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
 - **The palace and the big temple are cut again** with lighter ink, so you can see the building.
+- **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **The bridge has more room** on phones.
 - **Kites keep off the headlines** on phones, and the green birds arrive after the opening instead of floating in the sky.
 - **The awards hall is lit by its own lamps.** The pillars glow at the foot and go dark above.
 - **The brands scene has room**: flags hang higher, the houseboat sits clear below them.
