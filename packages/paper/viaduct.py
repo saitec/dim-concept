@@ -26,15 +26,33 @@ def loop(P): s=cu.splines.new('POLY'); s.points.add(len(P)-1); [setattr(s.points
 N=range(-1,8); X0=-2.25+GAP*0; mid=[GAP*(k+.5) for k in N]
 P=[(-6,0),(37,0),(37,-13)]
 for c in mid[::-1]: P+=[(c+R+.1,-13)]+[(c+R*math.cos(a),SPRING+R*math.sin(a)) for a in np.linspace(0,math.pi,40)]+[(c-R-.1,-13)]
-loop(P+[(-6,-13)]); w=bpy.data.objects.new('wall',cu); S.collection.objects.link(w); w.rotation_euler=(math.pi/2,0,0); w.location=(0,1.5,0); cu.materials.append(WALL)
+loop(P+[(-6,-13)]); w=bpy.data.objects.new('wall',cu); S.collection.objects.link(w); w.rotation_euler=(math.pi/2,0,0); w.location=(0,1.5,0); MORTAR=bpy.data.materials.new('mortar'); MORTAR.use_nodes=True; MORTAR.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.2,.15,.1,1); cu.materials.append(MORTAR) # the wall itself is only the joints: every face you can see is laid stone by stone, a scan wrapped over it smears
+def course(x0,x1,z,h,ok=lambda x,w:True,off=0):
+    x=x0-off
+    while x<x1:
+        s=rnd.uniform(.5,.72); a,b=max(x,x0),min(x+s,x1)
+        if b-a>.12 and ok((a+b)/2,(b-a)/2): block(((a+b)/2,.02,z),((b-a)*.96,.12,h*.94),j=.008)
+        x+=s
+for i in range(2): course(-6,37,-.37-.35*i,.35,off=.3*i)
 for c in mid:
     n=23
     for i in range(n): a=math.pi*(i+.5)/n; r=R+.2+rnd.uniform(-.02,.03); block((c+r*math.cos(a),.0,SPRING+r*math.sin(a)),(.44,.34+rnd.uniform(0,.07),(R+.2)*math.pi/n*.95),rot=-a)
     for s in (-1,1): block((c+s*(R+.24),.0,SPRING-.1),(.72,.5,.24))
+    for i in range(9): # between the arches: courses that run in behind the ring of the arch
+        zz=-1.62-.36*i; course(c-GAP/2+.5,c+GAP/2-.5,zz,.36,lambda x,w,zz=zz:min(math.hypot(x+k*w-c,zz+q*.18-SPRING) for k in (-1,1) for q in (-1,1))>R+.06,off=.28*(i%2))
+    q=SPRING-.25
+    while q>-13: # the inner face of the pier, seen at a slant
+        h=.42
+        for i in range(2): d=1.5 if (int(q*10)%2)==0 else (1.0 if i==0 else 2.0); y0=0 if i==0 else (1.5 if (int(q*10)%2)==0 else 1.0); block((c+R,.12+y0+d/2,q-h/2),(.08,d*.965,h*.93),j=.006)
+        q-=h
     z=-1.3
     while z>-12: h=rnd.uniform(.36,.46); k=rnd.uniform(-.12,.12); block((c-GAP/2-.24+k/2,-.02,z-h/2),(.47+k,.44,h*.955)); block((c-GAP/2+.24+k/2,-.02,z-h/2),(.47-k,.44,h*.955)); z-=h # the pilaster between two arches
 x=-6
 while x<37: s=rnd.uniform(.85,1.1); block((x+s/2,.0,-.1),(s*.985,.75,.2)); block((x+s/2,.02,-1.02),(s*.985,.6,.24)); x+=s
+STEEL=bpy.data.materials.new('steel'); STEEL.use_nodes=True; STEEL.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.10,.045,.03,1)
+def iron(c,s): o=block(c,s,j=0); o.data.materials.clear(); o.data.materials.append(STEEL)
+iron((15.5,.0,.115),(43,.1,.075)); iron((15.5,.03,.05),(43,.06,.08)) # one rail, head and web
+for i in range(75): iron((-5.8+i*.575,.0,.03),(.2,.24,.06)) # and the chairs it is bolted to
 for i in range(94): block((-6+i*.46,-.03,-1.26),(.23,.5,.24))
 sun=bpy.data.lights.new('s','SUN'); sun.energy=3.6; sun.angle=.02; o=bpy.data.objects.new('s',sun); o.rotation_euler=(math.radians(50),math.radians(-8),math.radians(-38)); S.collection.objects.link(o)
 wd=bpy.data.worlds.new('w'); S.world=wd; wd.use_nodes=True; wd.node_tree.nodes['Background'].inputs[0].default_value=(.55,.68,.9,1); wd.node_tree.nodes['Background'].inputs[1].default_value=.42
