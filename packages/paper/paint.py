@@ -33,15 +33,29 @@ def crest(land,k=61):
     H,W=land.shape; l=cv2.morphologyEx(land.astype('u1'),cv2.MORPH_OPEN,np.ones((25,25),'u1')); y=np.where(l.any(0),l.argmax(0),H-1).astype('f4'); s=cv2.medianBlur(y[None].astype('f4'),5)[0]
     from scipy.ndimage import median_filter as mf
     b=mf(y,k); y=np.where(np.abs(y-b)>7,b,y); taper=lambda v: v+(H-v)*np.clip(1-np.minimum(np.arange(W),W-1-np.arange(W))/(.2*W),0,1)**1.7; fine=np.array([land[max(0,int(v)-14):int(v)+6,x].argmax()+max(0,int(v)-14) if land[max(0,int(v)-14):int(v)+6,x].any() else int(v) for x,v in enumerate(y)],'f4'); return (np.arange(H)[:,None]>=taper(fine)[None]).astype('f4')
-T=dict(delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.62,.12,.34),(.96,.46,.4),(1,.9,.68)],hampi=[(.2,.3,.3),(.93,.62,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.4,.05,.22),(.96,.42,.14),(1,.88,.46)],kerala=[(.02,.24,.22),(.2,.62,.5),(.97,.94,.72)])
+T=dict(delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.62,.12,.34),(.96,.46,.4),(1,.9,.68)],hampi=[(.8,.3,.1),(.96,.66,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.4,.05,.22),(.96,.42,.14),(1,.88,.46)],kerala=[(.02,.24,.22),(.2,.62,.5),(.97,.94,.72)])
 SKY=dict( # painting, a 16:9 part of it that is only sky, how much lighter, how much of the city's colours
  delhi=('111470',.4,.012,.59,1.75,.4),mumbai=('147017',.25,.012,.56,1.45,.6),hyderabad=('143602',.02,.012,.37,1.5,.85),hampi=('143602',.5,.012,.49,1.35,.8),thanjavur=('141639',.05,.02,.6,2.0,.3),
  kerala=('93014',.52,.012,.47,1.5,.8),kanya=('141639',.2,.05,.48,2.5,.62,.53)) # a last number: this much height, stretched to the frame
+def plate(im,duo,lift,gap=8.5):
+    """a sky the way an engraver builds one: five flat tones with cut edges, and lines that bend round the clouds, fat in the dark and gone in the light. The clouds are made of the lines"""
+    H,W=im.shape[:2]; g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype('f4')/255; s=cv2.medianBlur((cv2.GaussianBlur(g,(0,0),4)*255).astype('u1'),41).astype('f4')/255*.75+cv2.GaussianBlur(g,(0,0),11)*.25; lo,hi=np.percentile(s,2),np.percentile(s,98); L=np.clip((s-lo)/(hi-lo),0,1)**(1/lift); r=np.sort(L[::7,::7].ravel()); L=.45*L+.55*np.interp(L,r,np.linspace(0,1,len(r))).astype('f4')
+    L=cv2.GaussianBlur(L,(0,0),5)+(cv2.GaussianBlur(grain(H,W,34),(0,0),5)-.5)*.10+(cv2.GaussianBlur(grain(H,W,13),(0,0),2.4)-.5)*.025; big=cv2.GaussianBlur(L,(0,0),16); gx,gy=cv2.Sobel(L,5,1,0,ksize=5)/128,cv2.Sobel(L,5,0,1,ksize=5)/128; G=np.hypot(gx,gy)+1e-4; step=lambda t: np.clip((L-t)/G*.8+.5,0,1)
+    for t in (.42,.62,.8): # nothing smaller than a thumb: islands and holes go under
+        for up in (1,0):
+            n,l,st,_=cv2.connectedComponentsWithStats(((L>t) if up else (L<=t)).astype('u1'))
+            tiny=np.isin(l,1+np.where(st[1:,4]<4200)[0]); L=np.where(cv2.dilate(tiny.astype('u1'),np.ones((5,5),'u1'))>0,(np.minimum(L,t-.012) if up else np.maximum(L,t+.012)),L)
+    gx,gy=cv2.Sobel(L,5,1,0,ksize=5)/128,cv2.Sobel(L,5,0,1,ksize=5)/128; G=cv2.GaussianBlur(np.hypot(gx,gy),(0,0),1)+1e-3
+    d,mi,p=[np.array(x[::-1],'f4') for x in duo]; tones=[d*.75+mi*.25,d*.3+mi*.7,mi,mi*.42+p*.58,p]; cuts=(.2,.42,.62,.8); c=np.ones((H,W,3),'f4')*tones[0]
+    for t,q in zip(cuts,tones[1:]): c=c*(1-step(t)[...,None])+q*step(t)[...,None]
+    yy,xx=np.mgrid[0:H,0:W].astype('f4'); f=(yy+big*170+(cv2.GaussianBlur(grain(H,W,150),(0,0),40)-.5)*60+xx*.05)/gap; slope=np.hypot(*np.gradient(f)); w=np.clip(.66-L*.84,0,.55); k=np.clip((w-np.abs((f%1)-.5)*2)/(2*slope+1e-3)+.5,0,1)*(w>.02)
+    f2=(yy*.75-xx*.66+big*60)/(gap*1.1); w2=np.clip(.3-L*1.25,0,.3); k=np.maximum(k,np.clip((w2-np.abs((f2%1)-.5)*2)*gap*.5+.5,0,1)*(w2>.02))
+    for t,b in ((cuts[2],1.5),(cuts[3],1.)): k=np.maximum(k,np.clip(b-np.abs(L-t)/G+.5,0,1)*np.clip((cv2.GaussianBlur(G,(0,0),4)-.0012)*900,0,1)*.9) # the outline of a cloud, where it has an edge
+    a=(k*.62)[...,None]; return ((c*(1-a)+c*d*.55*a+d*.12*a).clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,li,mix,*tall) in SKY.items():
     if not need('sky_'+k): continue
-    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(1800,1012),interpolation=cv2.INTER_CUBIC); im=cv2.GaussianBlur(im,(0,0),4 if a=='111470' else 2.4) # that one is on coarse canvas
-    for _ in range(3): im=cv2.bilateralFilter(im,11,34,11)
-    save('sky_'+k,ink(im,gap=7.5,k=.55,lines=.3,lift=li,sat=1.4,duo=T[k],mix=mix),q=62)
+    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(2000,1125),interpolation=cv2.INTER_CUBIC)
+    save('sky_'+k,plate(im,T[k],li),q=60)
 if need('jungle'): # the right of Rousseau's forest, without the tiger
     im=art('126769',.565,.004,.992,.955,1050); H,W=im.shape[:2]; lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1),cv2.COLOR_BGR2LAB).astype('f4'); y=np.mgrid[0:H,0:W][0]/H
     sky=((lab[...,0]>104)&(lab[...,2]<130)&(np.abs(lab[...,1]-122)<7)&(y<.36)).astype('f4'); sky=cv2.morphologyEx(sky,cv2.MORPH_OPEN,np.ones((3,3)))

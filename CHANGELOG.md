@@ -2,6 +2,15 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 18, 26 Dec: skies made of lines
+
+- **Every sky is an engraving now.** Five flat tones with cut edges, and lines that bend round the clouds. They were blurred paintings with stripes on top.
+- **The Pamban Bridge is drawn, beam by beam,** and stands on stone piers in the sea. The filtered photo is gone.
+- **The opening** is closer and clearer. The hibiscus no longer buries the auto.
+- **The corridor** has a floor right up to the pillars, so they stand on something.
+- **Netflix and Gold Winner** hang on the first row, which waits for you. The card names them, so you should see them.
+- **Charminar and Thanjavur** sit lower on phones, clear of the headline.
+
 ## Round 17, 26 Dec: one engraver
 
 - **Hills, mountains, clouds and skies** now go through the same engraver as the monuments. They used to be soft paint next to sharp ink.

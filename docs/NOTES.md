@@ -7,7 +7,7 @@ The opening is the first place seen from the side. Each sheet drops in when it h
 
 **Adding or changing a sheet**
 1. Find a photo or plate with a licence that allows changes. Credit it in `apps/web/photos.html` and `THIRD-PARTY.md`.
-2. `packages/paper/matte.py` cuts the subject out, `packages/paper/sheets.py` engraves it and gives it a paper edge. `packages/paper/paint.py` cuts skies, hills and jungle out of old paintings. `packages/paper/viaduct.py` draws the railway bridge, stone by stone. `packages/paper/clips.py` packs footage. They work in a folder of their own with the originals in it. The originals are not in this repo.
+2. `packages/paper/matte.py` cuts the subject out, `packages/paper/sheets.py` engraves it and gives it a paper edge. `packages/paper/paint.py` cuts skies, hills and jungle out of old paintings. `packages/paper/viaduct.py` draws the railway viaduct and `packages/paper/bridge.py` the Pamban Bridge, stone by stone and beam by beam. `packages/paper/clips.py` packs footage. They work in a folder of their own with the originals in it. The originals are not in this repo.
 3. Add it to the place in `apps/web/js/places.js`. The top of that file says what each number does.
 
 ## Colour

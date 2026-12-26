@@ -36,9 +36,6 @@ if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
     yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')
     y,x=np.where(m>.4); c,m=c[y.min():y.max()+1,x.min():],m[y.min():y.max()+1,x.min():]; f=2300/c.shape[1]; c,m=(cv2.resize(q,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for q in (c,m)); save('loco',rim(engrave(c,ink=(66,30,24),sat=1.7,light=1.9,gap=6,lines=.9),one(m),r=5),q=76)
-if need('pamban'): # the old railway bridge to Rameswaram, off the sea
-    c=cv2.imread('cut/pamban-c.png'); m=np.clip((cv2.imread('cut/pamban-m.png',0)/255.-.35)*3.3,0,1).astype('f4'); H,W=m.shape; y,x=np.where(m>.4); c,m=c[y.min():,:],m[y.min():,:]; f=2700/W; c,m=(cv2.resize(q,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for q in (c,m))
-    save('pamban',rim(engrave(c,ink=(66,30,20),paper=(206,238,255),sat=1.9,light=1.25,gap=7,hatch=.8),one(m),r=4),q=74)
 if need('statue'): # Thiruvalluvar on his rock. The floodlight towers are cut away; the waves cover his feet
     c=cv2.imread('cut/valluvar-c.png'); m=np.clip((cv2.imread('cut/valluvar-m.png',0)/255.-.35)*3.3,0,1).astype('f4'); H,W=m.shape; m[int(.69*H):]=0; m[int(.66*H):,:int(.31*W)]=0; m[int(.66*H):,int(.555*W):]=0; m[:int(.088*H)]=0; m=one(m); y,x=np.where(m>.4); q=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); c,m=c[q],m[q]; f=1500/c.shape[0]; c,m=(cv2.resize(k,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for k in (c,m))
     save('statue',rim(engrave(c,ink=(66,24,48),tint=(96,150,246),sat=1.2,light=2.5,gap=7,lines=.8),m,r=4),q=78)

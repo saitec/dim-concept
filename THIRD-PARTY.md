@@ -15,7 +15,6 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Thiruvalluvar Statue, Kanyakumari](https://commons.wikimedia.org/wiki/File%3AThiruvalluvar_Statue%2C_Kanyakumari_2014_%285%29.jpg) | Vinayaraj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 The two door pillars in Thanjavur come from the Thanjavur photograph.
@@ -67,7 +66,7 @@ T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
 - [Owl](https://commons.wikimedia.org/wiki/File%3AScopsTuniaJerdon.jpg), `b_owl`, drawn by Miller
 - [Paradise flycatcher](https://commons.wikimedia.org/wiki/File%3ATerpsiphoneParadisiJerdon.jpg), `b_flycatcher`
 
-The railway viaduct, clouds, waves, rain, torn paper and sun rays are drawn by code.
+The railway viaduct, the Pamban Bridge, clouds, waves, rain, torn paper and sun rays are drawn by code.
 
 ## The rest
 - **Cutting out:** subjects were lifted from photographs with BiRefNet lite, MIT. The model is not in this repo. No picture or clip on this site was made by an image or video generator.
