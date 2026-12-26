@@ -5,6 +5,7 @@ All dates are 2026. Each round followed a round of client feedback.
 ## Round 19, 26 Dec: skies ruled with a straight edge
 
 - **The skies are engraved, not mapped.** Before, their lines bent round the clouds and it looked like a contour map. Now it's straight ruled lines, thick in the dark and gone where a cloud is lit, over the painter's own clouds.
+- **The awards headline hangs in the middle of the hall**, over the lamps. The Gateway stands in the sea on phones, and the birds on the right show their whole selves.
 - **The end is bigger.** The statue at Kanyakumari grew and moved in from the edge.
 - **Flags stay inside the phone**, and the two rows on a laptop don't overlap.
 - **Proper quote marks** in the headlines, the place dots sit on a strip of paper, and the hall behind the awards headline is darker.

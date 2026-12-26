@@ -41,11 +41,16 @@ def plate(im,duo,lift,calm=0,gap=7.5):
     """a sky the way an engraver cut one: straight ruled lines, fat where it is dark and gone where the cloud is lit, over the painter's own light in four coats of the city's colours"""
     H,W=im.shape[:2]; im=cv2.bilateralFilter(im,9,28,9); g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype('f4')/255; g=cv2.GaussianBlur(g,(0,0),2.2+calm); g=cv2.medianBlur((g*255).clip(0,255).astype('u1'),41 if calm else 9).astype('f4')/255; lo,hi=np.percentile(g,1),np.percentile(g,99); L=np.clip((g-lo)/(hi-lo),0,1)**(1/lift)
     r=np.sort(L[::7,::7].ravel()); L=.4*L+.6*np.interp(L,r,np.linspace(0,1,len(r))).astype('f4'); wide=cv2.GaussianBlur(L,(0,0),26); L=np.clip(L+(L-wide)*(.35 if calm else .9),0,1); L=cv2.bilateralFilter(L,0,.09,7)
-    d,mi,p=[np.array(x[::-1],'f4') for x in duo]; tones=[d*.45+mi*.55,mi,mi*.5+p*.5,p]; q=L+(cv2.GaussianBlur(grain(H,W,20),(0,0),3)-.5)*.10; c=np.ones((H,W,3),'f4')*tones[0]
-    for t,z,e in zip((.27,.52,.74),tones[1:],(.05,.04,.03)): a=np.clip((q-t)/e*.5+.5,0,1)[...,None]; c=c*(1-a)+z*a
+    d,mi,p=[np.array(x[::-1],'f4') for x in duo]; tones=[d*.45+mi*.55,mi,mi*.5+p*.5,p]; q=cv2.medianBlur((cv2.GaussianBlur(L,(0,0),1.6+calm*.4)*255).astype('u1'),13).astype('f4')/255; q=cv2.GaussianBlur(q,(0,0),2)+(cv2.GaussianBlur(grain(H,W,16),(0,0),2)-.5)*.03; G=np.hypot(cv2.Sobel(q,5,1,0)/8,cv2.Sobel(q,5,0,1)/8)+2e-3; c=np.ones((H,W,3),'f4')*tones[0]
+    for t in (.27,.52,.74): # nothing smaller than a hand: specks go under
+        for up in (1,0):
+            n,l,st,_=cv2.connectedComponentsWithStats(((q>t) if up else (q<=t)).astype('u1')); tiny=cv2.dilate(np.isin(l,1+np.where(st[1:,4]<7000)[0]).astype('u1'),np.ones((9,9),'u1'))>0; q=np.where(tiny,np.minimum(q,t-.02) if up else np.maximum(q,t+.02),q)
+    q=q.astype('f4'); G=np.hypot(cv2.Sobel(q,5,1,0)/8,cv2.Sobel(q,5,0,1)/8)+2e-3
+    for t,z in zip((.27,.52,.74),tones[1:]): a=np.clip((q-t)/G+.5,0,1)[...,None]; c=c*(1-a)+z*a # every coat has a cut edge
     yy,xx=np.mgrid[0:H,0:W].astype('f4'); hand=(cv2.GaussianBlur(grain(H,W,70),(0,0),16)-.5)*3
     def rule(a,w,off=0): v=(yy*np.cos(a)+xx*np.sin(a)+hand+off)/gap; return np.clip((w-np.abs(v%1-.5)*2)*gap*.5+.5,0,1)*(w>.03)
     k=rule(0,np.clip(.78-L*.92,0,.6)); k=np.maximum(k,rule(.55,np.clip(.36-L*1.3,0,.34))) # one set of lines, and a second across it in the deepest dark
+    k=np.maximum(k*.72,np.clip(1.3-np.abs(q-.74)/G,0,1)*np.clip((cv2.GaussianBlur(G,(0,0),4)-.004)*200,0,1)) # and the lit side of a cloud is drawn round
     a=(k*.5)[...,None]; c=c*(1-a)+(c*d*.6+d*.3)*a; return (c.clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,li,mix,*tall) in SKY.items():
     if not need('sky_'+k): continue
