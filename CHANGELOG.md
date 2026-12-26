@@ -10,7 +10,9 @@ All dates are 2026. Each round followed a round of client feedback.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.
 - **The pillars in the hall cast shade**, and the boat no longer pokes a flag.
 - **Birds and plants went through the same press** as the monuments: same ink, same lines.
-- **Skies are two colours and a line.** One for the air, one for the cloud, and every shade between them is made by the engraver's line. No more camouflage.
+- **Skies have real clouds.** The painter's own light is kept: a lit top, a belly in shade, and an engraver's line that bends round each billow. The flat patches that read as camouflage are gone.
+- **The Charminar's gate opens along its front edge**, so the next city fills the whole arch as you walk in. Before, most of it was a dark wall.
+- **Slow computers get fewer pixels sooner.** The old check skipped the slowest frames, so the machines that needed it most never got it.
 - **The sea is drawn in line.** The footage under it only tints it now.
 - **Quicker to draw:** each kind of sheet has its own small program, so a sheet only runs its own part.
 - **Phones:** the opening fills the screen, and Mumbai shows its storm.

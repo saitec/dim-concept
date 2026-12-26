@@ -75,7 +75,7 @@ async function start() {
     if (dead) return; requestAnimationFrame(tick); if (dim.hold || document.hidden) { last = now; return; } const raw = now - last, dt = Math.min(.05, raw / 1000); last = now; clock += dt; lenis?.raf(now); if (intro < 1) intro = Math.min(ok(0) && clock > 1.5 ? 1 : .5, intro + dt / (scrollY > 8 ? 1 : 2.6));
     ptr[0] += (ptr[2] - ptr[0]) * Math.min(1, dt * 3); ptr[1] += (ptr[3] - ptr[1]) * Math.min(1, dt * 3); const s = read(scrollY); near(s.t > .8 ? s.i + 1 : s.i); body.classList.toggle('moved', scrollY > 40); frame(s); sound.update(P[s.i].dusk || 0, s.i);
     // too slow for this machine? Draw fewer pixels
-    if (raw < 200 && intro === 1 && slowSpots < 3 && pace.push(raw) > 60) { const m = pace.sort((a, b) => a - b)[30]; pace.length = 0; if (m > 22 && film.scale > .8) { slowSpots++; film.size(film.w, film.h, Math.max(.8, film.scale * .78)); } }
+    if (raw < 900 && intro === 1 && slowSpots < 3 && pace.push(raw) > (raw > 50 ? 12 : 60)) { const m = pace.sort((a, b) => a - b)[pace.length >> 1]; pace.length = 0; if (m > 22 && film.scale > .8) { slowSpots++; film.size(film.w, film.h, Math.max(.8, film.scale * .78)); } }
   }
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; const again = Date.now() - (+sessionStorage.lost || 0) > 6e4; sessionStorage.lost = Date.now(); if (!again) return plain('graphics lost twice'); const give = setTimeout(() => plain('graphics lost'), 5000); cv.addEventListener('webglcontextrestored', () => { clearTimeout(give); location.reload(); }, { once: true }); });
   requestAnimationFrame(tick);

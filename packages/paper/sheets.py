@@ -5,9 +5,17 @@ from print import engrave,rim,grain
 from plate import lift
 O=pathlib.Path('out'); O.mkdir(exist_ok=True); want=sys.argv[1:]
 def need(k): return not want or k in want
+ARCH=np.array([(.4936,.3722),(.55,.403),(.627,.446),(.687,.497),(.7253,.556),(.7468,.622),(.7536,.711),(.7553,.86),(.7553,1.03),(.2300,1.03),(.2318,.86),(.2361,.711),(.2446,.633),(.2661,.567),(.3047,.503),(.3605,.448),(.4335,.405)]) # the front edge of the Charminar's arch, measured on its close-up plate
+def arch(im,x0=0.,y0=0.,x1=1.,y1=1.):
+    """cut the gate along the front of the arch, not along the far wall, so the next city fills it. x0..y1: where the close-up sits on this sheet, from the top left"""
+    from scipy.interpolate import splprep,splev
+    H,W=im.shape[:2]; P=[np.stack(splev(np.linspace(0,1,200),splprep(q.T,s=0)[0]),1) for q in (ARCH[:9],np.vstack([ARCH[9:],ARCH[:1]]))]; P=np.vstack(P); P[:,0]=(x0+(x1-x0)*P[:,0])*W; P[:,1]=(y0+(y1-y0)*P[:,1])*H; F=(x1-x0)*W/1165
+    m=np.zeros((H,W),'u1'); cv2.fillPoly(m,[np.round(P*16).astype('i4')],1,shift=4); m[-1]=m[-2]; d=cv2.distanceTransform(cv2.copyMakeBorder(m,0,60,0,0,cv2.BORDER_REPLICATE),cv2.DIST_L2,5)[:H]+(cv2.GaussianBlur(grain(H,W,30),(0,0),4)-.5)*2*F
+    r=np.clip(d-7*F,0,1)[...,None]; im=im.astype('f4'); im[...,:3]=im[...,:3]*(1-r)+np.array((222,240,248))*r; im[...,3]*=1-np.clip(d-11.5*F,0,1); return im.clip(0,255).astype('u1')
 def save(k,im,h=None,q=80):
     a=im[...,3]; y,x=np.where(a>8); im=im[y.min():y.max()+1,x.min():x.max()+1]; im=cv2.copyMakeBorder(im,18,24,18,24,cv2.BORDER_CONSTANT,value=(222,240,248,0))
     if h: f=h/im.shape[0]; im=cv2.resize(im,None,fx=f,fy=f,interpolation=cv2.INTER_AREA)
+    if k=='hyderabad': im=arch(im,.1698,.6,.8296,.9892)
     w=im.shape[1]
     cv2.imwrite(str(O/f'{k}.webp'),im,[cv2.IMWRITE_WEBP_QUALITY,q]); print(k,im.shape[1::-1],os.path.getsize(O/f'{k}.webp')//1024,'KB',flush=True)
 def one(m):
@@ -39,6 +47,7 @@ for k,(x0,y0,x1,y1),z,ov in (('hyderabad',(.17,.6,.83,1),2.1,dict(gap=11,burin=.
     q=[int(v) for v in (X+x0*W_,Y+y0*H_,X+x1*W_,min(c.shape[0],Y+y1*H_))]; c,m=c[q[1]:q[3],q[0]:q[2]],m[q[1]:q[3],q[0]:q[2]]; c=cv2.resize(c,None,fx=z,fy=z,interpolation=cv2.INTER_CUBIC); m=cv2.GaussianBlur(cv2.resize(m,c.shape[1::-1],interpolation=cv2.INTER_CUBIC),(0,0),z*1.6); m=np.clip((m-.5)*3+.5,0,1)
     for _ in range(4): c=cv2.bilateralFilter(c,11,26,7)
     e=rim(engrave(c,**(o|ov)),m,r=int(r*z)); p=int(r*z)*3; e=e[p:-p,p:-p]; h,w=e.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4'); e[...,3]=(e[...,3]*np.clip(np.minimum(np.minimum(xx,w-1-xx),yy)/90,0,1)).astype('u1')
+    if k=='hyderabad': e=arch(e)
     cv2.imwrite(f'out/{k}-near.webp',e,[64,34]); print(k+'-near',e.shape,os.path.getsize(f'out/{k}-near.webp')//1024,'KB  near:',[round(v,4) for v in ((q[0]-X)/W_,1-(q[3]-Y)/H_,(q[2]-X)/W_,1-(q[1]-Y)/H_)])
 if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0

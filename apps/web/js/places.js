@@ -22,7 +22,7 @@ export const PLACES = [
     { wave: .5, z: 9, y: -1.2, h: .52, ink: [[.02, .13, .2], [.08, .42, .5], [.82, .92, .86]] }, { wave: -.42, z: 7, y: -1.32, h: .5, cut: .3, ink: [[.02, .12, .22], [.05, .34, .46], [.8, .92, .88]] }, { wave: .6, z: 5.2, y: -1.42, h: .5, cut: .15, ink: [[.02, .08, .18], [.04, .25, .38], [.72, .88, .88]] },
     { n: 'b_kingfisher', z: 4.4, x: .7, y: -.3, h: .62, w: .42, sway: .01, pin: [.4, .5], flip: true, tall: { h: .4, w: .7, x: .7, y: -.62 } }, { n: 'p_long', z: 3.8, x: -1.04, y: .36, h: .74, w: .5, turn: .5, sway: .018, tall: { h: .3, w: .7, x: -1.1, y: .98 } }, { rain: [.86, .92, .95], z: 19 } ] },
   { id: 'train', ride: true, stay: 2.2, seed: 7, sheets: [
-    { n: 'sky_hyderabad', back: true, z: 60, duo: .85, ink: [[.95, .66, .36], [.99, .8, .5], [1, .96, .82]] },
+    { n: 'sky_train', back: true, z: 60, ink: [[.95, .66, .36], [.99, .8, .5], [1, .96, .82]] },
     { n: 'hills', z: 30, x: -.5, y: -1.1, h: 1.0, w: 2.2, pin: FOOT, haze: .34, air: [.8, .82, .6], tall: { h: .62, w: 3.4, y: -.72 } }, { n: 'hills', z: 26, x: .46, y: -1.2, h: .86, w: 2.2, pin: FOOT, flip: true, haze: .14, air: [.8, .82, .6], tall: { h: .54, w: 3.4, y: -.86 } }, { n: 'hills', z: 21, x: -.1, y: -1.5, h: .84, w: 2.4, pin: FOOT, tall: { h: .5, w: 3.6, y: -1.05 } },
     { n: 'puff1', z: 17, x: .62, y: .62, h: .4, w: .7, drive: train, tall: { h: .22, w: 1.1, x: 1.1, y: .42 } }, { n: 'puff1', z: 16.5, x: .98, y: .82, h: .52, w: .9, flip: true, drive: train, tall: { h: .28, w: 1.4, x: 1.9, y: .56 } },
     { n: 'loco', z: 16, x: .24, y: -.16, h: .52, w: 1.3, pin: [.5, .012], drive: train, tall: { h: .27, w: 3, x: .5, y: -.06 } },

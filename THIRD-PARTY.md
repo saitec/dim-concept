@@ -27,11 +27,12 @@ From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdo
 |---|---|
 | [Henri Rousseau, Outskirts of Paris, c. 1897 to 1905](https://clevelandart.org/art/1929.951) | `sky_delhi`, `puff1` |
 | [John Constable, Branch Hill Pond, Hampstead, 1828](https://clevelandart.org/art/1972.48) | `sky_mumbai` |
-| [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hampi`, `sky_hyderabad` |
+| [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hyderabad`, `sky_train`, `sky_kerala` |
+| [Gustave Courbet, Panoramic View of the Alps, Les Dents du Midi, 1877](https://clevelandart.org/art/1964.420) | `sky_hampi` |
 | [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur`, `sky_kanya` |
 | [Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908](https://clevelandart.org/art/1949.186) | `jungle` |
 | [Alexandre Pau de St. Martin, View of Saint-Cloud, 1809](https://clevelandart.org/art/1977.121) | `hills` |
-| [Thomas Cole, View of Schroon Mountain, 1838](https://clevelandart.org/art/1917.1335) | `mountain`, `sky_kerala` |
+| [Thomas Cole, View of Schroon Mountain, 1838](https://clevelandart.org/art/1917.1335) | `mountain` |
 
 ## Footage
 From Pexels, under the Pexels licence.
