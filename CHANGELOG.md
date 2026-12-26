@@ -22,6 +22,7 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The opening has a clear sky**: one bank of cloud on the horizon, and the headline on plain teal. At Hampi the palace stands clear of the list and the film.
 - **The palace and the big temple are cut again** with lighter ink, so you can see the building.
 - **Skies are ruled by hand now**: lines swell, thin out and stop, and stay fine when you're close to them.
+- **The awards hall has real pillars**: carved after our photograph of the corridor, with plinths, flowers and corbels, in place of one jagged cutout.
 - **The temple tower has weather on it**: a dark side, pits and worn ink, so it sits with the engravings that began as photographs.
 - **The brickwork you walk through at India Gate** is cut finer, with worn edges and pits, so it matches the gateway behind it.
 - **The railway bridge is laid stone by stone**, and the engine runs on a real rail. No leaves over its front.

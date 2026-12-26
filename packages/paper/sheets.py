@@ -69,10 +69,7 @@ if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
 if need('statue'): # Thiruvalluvar on his rock. The floodlight towers are cut away; the waves cover his feet
     c=cv2.imread('cut/valluvar-c.png'); m=np.clip((cv2.imread('cut/valluvar-m.png',0)/255.-.35)*3.3,0,1).astype('f4'); H,W=m.shape; m[int(.69*H):]=0; m[int(.66*H):,:int(.31*W)]=0; m[int(.66*H):,int(.555*W):]=0; m[:int(.088*H)]=0; m=one(m); y,x=np.where(m>.4); q=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); c,m=c[q],m[q]; f=1500/c.shape[0]; c,m=(cv2.resize(k,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for k in (c,m))
     save('statue',rim(engrave(c,ink=(66,24,48),tint=(96,150,246),sat=1.2,light=2.5,gap=7,lines=.8),m,r=4),q=78)
-if need('pillar'): # the nearest pillar on the right of the corridor, with its lion
-    c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; X,Y=int(.7*W),0; c=c[:int(.72*H),X:]; k=.45
-    p=[(598,72),(602,48),(624,34),(655,26),(692,26),(716,44),(727,62),(732,40),(748,22),(770,28),(790,36),(826,48),(842,74),(846,120),(838,150),(868,158),(905,157),(1000,154),(1019,166),(1012,240),(1010,325),(988,328),(988,400),(1027,402),(1030,497),(1004,502),(1008,580),(1036,584),(1036,897),(791,894),(789,746),(822,738),(828,706),(822,640),(818,552),(816,470),(756,404),(758,384),(742,368),(748,340),(722,324),(704,288),(688,278),(682,250),(684,196),(700,176),(684,164),(652,186),(648,140),(620,142),(606,104)]
-    m=np.zeros(c.shape[:2],'u1'); cv2.fillPoly(m,[np.array([((x-518)/k,y/k) for x,y in p],'i4')],1); e=cv2.convertScaleAbs(c,alpha=1.25,beta=8); e=engrave(e,ink=(70,24,40),sat=1.7,light=1.3,gap=8,lines=.7); save('pillar',rim(e,cv2.GaussianBlur(m.astype('f4'),(0,0),2),r=7),h=1500,q=74)
+# the pillar of the same hall is carved in pillar.py
 if need('ceiling'): # one painted wheel of the ceiling, pulled flat. x: across the hall, y: along it
     c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; h,w=768,1024; z=(4.42+(np.arange(h)+.5)/h*1.0)[:,None]; x=((np.arange(w)+.5)/w*2-1)[None]*.74
     def look(z): return cv2.remap(c,(.5045*W+x/z*W).astype('f4'),np.repeat((.632*H-1.9/z*W),w,1).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype('f4')
