@@ -2,7 +2,7 @@
    file: frame count, then every frame's length (uint32), then the frames (webp)"""
 import cv2,numpy as np,subprocess,sys,struct
 C=dict( # source, from, to (seconds), frames, crop centre for phones
- birds=('4457022',0,2.6,40,.5), flock=('4457089',2,14,44,.5), sea=('3571264',2,12,30,.5,.7,44))
+ sea=('3571264',2,12,30,.5,.7,44))
 # where in the clip we are at 0, .25 ... of the scroll: the hedge goes by faster
 PACE={}
 for k in sys.argv[1:]:

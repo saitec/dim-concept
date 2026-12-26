@@ -154,7 +154,7 @@ Ten minutes, tops.
 - **No native reader has checked the four languages.**
 - **Nobody has sat down and listened to the sounds.**
 - **It's heavy.** The whole trip is about 18 MB on a phone and 23 MB on a computer. It loads city by city, but on slow data you'll notice.
-- **One clip has no name next to it.** We couldn't find who filmed the birds over Thanjavur. The link is in THIRD-PARTY.md.
+- **One clip has no name next to it.** We couldn't find who filmed the birds over Thanjavur. It is no longer on the page, but the link stays in THIRD-PARTY.md.
 - **Someone in Chennai should look at the temple scenes** before the big launch.
 
 How it all works inside: [docs/NOTES.md](docs/NOTES.md). What changed and when: [CHANGELOG.md](CHANGELOG.md).

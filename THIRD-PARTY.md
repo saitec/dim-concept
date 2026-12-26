@@ -36,9 +36,9 @@ From Pexels, under the Pexels licence.
 
 | Clip | By |
 |---|---|
-| [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/) | Nitesh Kamboj |
+| [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/), no longer shown: the kites are drawn now | Nitesh Kamboj |
 | [Sea](https://www.pexels.com/video/drone-view-of-big-waves-rushing-to-the-shore-3571264/) | Enrique |
-| [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/) | name not found, check the page |
+| [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/), no longer shown | name not found, check the page |
 | [Auto rickshaw](https://www.pexels.com/video/india-gate-from-across-the-road-in-new-delhi-india-20794146/) | In Old News LLC |
 | [Lamp](https://www.pexels.com/video/close-up-shot-of-a-lighted-diya-3903611/) | Jyoti Pur |
 
