@@ -15,7 +15,6 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [Railway bridge, Western Ghats](https://commons.wikimedia.org/wiki/File:GOA_Dudhsagar_Water_Falls_-_panoramio.jpg) | Tanya Dedyukhina | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Thiruvalluvar Statue, Kanyakumari](https://commons.wikimedia.org/wiki/File%3AThiruvalluvar_Statue%2C_Kanyakumari_2014_%285%29.jpg) | Vinayaraj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
@@ -28,8 +27,7 @@ From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdo
 |---|---|
 | [Henri Rousseau, Outskirts of Paris, c. 1897 to 1905](https://clevelandart.org/art/1929.951) | `sky_delhi`, `puff1` |
 | [John Constable, Branch Hill Pond, Hampstead, 1828](https://clevelandart.org/art/1972.48) | `sky_mumbai` |
-| [Gustave Courbet, Panoramic View of the Alps, 1877](https://clevelandart.org/art/1964.420) | `sky_hyderabad` |
-| [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hampi` |
+| [Jacob van Ruisdael, Low Waterfall in a Wooded Landscape, c. 1660 to 1670](https://clevelandart.org/art/1967.63) | `sky_hampi`, `sky_hyderabad` |
 | [Frederic Edwin Church, Twilight in the Wilderness, 1860](https://clevelandart.org/art/1965.233) | `sky_thanjavur`, `sky_kanya` |
 | [Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908](https://clevelandart.org/art/1949.186) | `jungle` |
 | [Alexandre Pau de St. Martin, View of Saint-Cloud, 1809](https://clevelandart.org/art/1977.121) | `hills` |
@@ -56,7 +54,6 @@ Hortus Malabaricus, Amsterdam 1678 to 1693, made in Kerala. Wellcome Collection,
 - [Connarus](https://commons.wikimedia.org/wiki/File%3AConnarus_pinnatus_Lam.%3B_branch_with_flowers_and_fruit_and_se_Wellcome_V0042656.jpg), `p_kino`
 - [Thottea](https://commons.wikimedia.org/wiki/File%3AA_species_of_Thottea%3B_branch_with_flowers_and_pods_and_separ_Wellcome_V0042660.jpg), `p_long`
 - [Malabar nutmeg](https://commons.wikimedia.org/wiki/File%3AA_plant_%28Myristica_malabarica%29%3B_branch_with_fruit%2C_kernels%2C_Wellcome_V0042600.jpg), `p_nutmeg`
-- [Dolichandrone](https://commons.wikimedia.org/wiki/File%3ACittwodi%2C_Hawar_or_Manchingi_%28Dolichandrone_falcata_Seem.%29%3B_Wellcome_V0042661.jpg), `p_pods`
 - [Talipot leaves](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Table_1%2C_Hortus_Indicus_Malabaricus_Wellcome_L0075646.jpg), `p_fan`
 - [Talipot palm](https://commons.wikimedia.org/wiki/File%3ACodda-pana_%28Latin%29._Tab._3%2C_Vol._3_Hortus_Indicus_Malabaricus_Wellcome_L0075644.jpg), `p_talipot`
 
@@ -70,7 +67,7 @@ T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
 - [Owl](https://commons.wikimedia.org/wiki/File%3AScopsTuniaJerdon.jpg), `b_owl`, drawn by Miller
 - [Paradise flycatcher](https://commons.wikimedia.org/wiki/File%3ATerpsiphoneParadisiJerdon.jpg), `b_flycatcher`
 
-Clouds, waves, rain, torn paper and sun rays are drawn by code.
+The railway viaduct, clouds, waves, rain, torn paper and sun rays are drawn by code.
 
 ## The rest
 - **Cutting out:** subjects were lifted from photographs with BiRefNet lite, MIT. The model is not in this repo. No picture or clip on this site was made by an image or video generator.

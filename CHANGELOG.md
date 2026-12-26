@@ -2,6 +2,14 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 17, 26 Dec: one engraver
+
+- **Hills, mountains, clouds and skies** now go through the same engraver as the monuments. They used to be soft paint next to sharp ink.
+- **The viaduct is drawn, block by block.** No photo in it. The arches are real holes and you see the valley through them.
+- **Walking through the Charminar,** the dark of the arch has scraped lines instead of flat purple.
+- **India Gate** is cut larger, so it stays sharp when you walk into it.
+- **The Pamban Bridge** stands in the water. **The rain** falls behind the headline. **The dots** on the right lost their slab.
+
 ## Round 16, 26 Dec: a proper ending
 
 - **Thiruvalluvar has a face now.** The statue at the tip of India is cut from a close photo, and he is big.

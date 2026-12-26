@@ -20,9 +20,9 @@ def piece(k,H,foot=None,grow=.35,wipe=(),**o):
     if f>1.2: c=cv2.bilateralFilter(c,9,22,5)
     m=np.clip((cv2.resize(m,c.shape[1::-1],interpolation=cv2.INTER_CUBIC)/255.-grow)*3.3,0,1); return c,one(m),o
 B=dict(  # name: height, straight cut at the foot, inks
- delhi=(1300,.915,dict(ink=(66,28,58),tint=(84,112,238),sat=1.3,light=1.75,lines=.55,hatch=.8)),
- mumbai=(1400,.925,dict(ink=(78,46,18),tint=(84,178,244),sat=1.5,light=1.35)),
- hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9)),
+ delhi=(1900,.915,dict(ink=(66,28,58),tint=(84,112,238),sat=1.3,light=1.75,lines=.55,hatch=.8)),
+ mumbai=(1400,.925,dict(ink=(78,46,18),tint=(84,178,244),sat=1.5,light=1.35,burin=.26)),
+ hyderabad=(2100,.9,dict(ink=(92,36,60),tint=(168,190,250),sat=1.7,light=1.4,gap=9,burin=.34)),
  hampi=(1200,.94,dict(ink=(66,42,20),tint=(70,150,250),sat=1.3,light=1.35)),
  thanjavur=(1500,.568,dict(ink=(70,24,64),tint=(98,110,246),sat=1.4,light=2.5,lines=.6)),
  boat=(1000,None,dict(ink=(60,40,20),sat=1.6,light=1.7)),
@@ -36,10 +36,6 @@ if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
     yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')
     y,x=np.where(m>.4); c,m=c[y.min():y.max()+1,x.min():],m[y.min():y.max()+1,x.min():]; f=2300/c.shape[1]; c,m=(cv2.resize(q,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for q in (c,m)); save('loco',rim(engrave(c,ink=(66,30,24),sat=1.7,light=1.9,gap=6,lines=.9),one(m),r=5),q=76)
-if need('viaduct'): # a railway bridge in the Ghats: cut along its deck, pulled level, the rocks left on
-    c=cv2.imread('com/full/viaduct.jpg'); H,W=c.shape[:2]; f=W/1600; st=np.zeros((H,W),'u1'); st[int(925*f):int(1000*f),int(1185*f):int(1500*f)]=1; hv=cv2.cvtColor(c,cv2.COLOR_BGR2HSV); st&=((hv[...,0]>20)&(hv[...,0]<36)&(hv[...,1]>120)&(hv[...,2]>150)).astype('u1'); c=cv2.inpaint(c,cv2.dilate(st,np.ones((9,9),'u1')),9,cv2.INPAINT_TELEA)
-    k=-46/1450; c=cv2.warpAffine(c,np.float32([[1,0,0],[-k,1,0]]),(W,H),borderMode=cv2.BORDER_REPLICATE); yy=np.mgrid[0:H,0:W][0]; top=np.interp(np.arange(W)/f,(0,203,204,280,282,700,1236,1250,1252,1440,1500,1600),(456,464,455,455,462,459,457,456,440,434,400,330)); m=(yy>top[None]*f).astype('f4')
-    y0=int(300*f); g=2600/W; c,m=(cv2.resize(q[y0:],None,fx=g,fy=g,interpolation=cv2.INTER_CUBIC) for q in (c,m)); c=cv2.bilateralFilter(cv2.bilateralFilter(cv2.medianBlur(c,5),13,70,9),13,50,9); save('viaduct',rim(engrave(c,ink=(62,34,26),tint=(90,170,236),sat=1.5,light=2.1,gap=10,lines=.5),m,r=6),q=74)
 if need('pamban'): # the old railway bridge to Rameswaram, off the sea
     c=cv2.imread('cut/pamban-c.png'); m=np.clip((cv2.imread('cut/pamban-m.png',0)/255.-.35)*3.3,0,1).astype('f4'); H,W=m.shape; y,x=np.where(m>.4); c,m=c[y.min():,:],m[y.min():,:]; f=2700/W; c,m=(cv2.resize(q,None,fx=f,fy=f,interpolation=cv2.INTER_AREA) for q in (c,m))
     save('pamban',rim(engrave(c,ink=(66,30,20),paper=(206,238,255),sat=1.9,light=1.25,gap=7,hatch=.8),one(m),r=4),q=74)
@@ -69,7 +65,7 @@ for n,(W,H,k) in enumerate(((1500,520,13),(1100,460,9),(1700,430,15)),1):
     for i in np.argsort(-rng.random(k)):
         t=(i+.5)/k; r=H*(.12+.26*np.sin(np.pi*t)**.8*rng.uniform(.75,1.15)); x=60+r*.4+(W-120-r*.8)*t; y=base-r*rng.uniform(.35,.95); d=np.hypot(xx-x,(yy-y)*1.08)/r; ins=(d<1)&(yy<base+6*np.sin(xx/40)); m[ins]=1; q=np.clip(.62+.42*(-(xx-x)*.45-(yy-y)*.85)/r-.55*np.clip(d-.78,0,1)*2,0,1); g[ins]=q[ins]
     c=np.repeat((g*255)[...,None],3,2).astype('u1'); e=engrave(c,ink=(120,92,48),tint=(206,228,250),sat=1,light=1.5,lines=0,gap=8); save(f'cloud{n}',rim(e,m,r=7),q=76)
-P={k:() for k in 'p_butea p_copal p_hibiscus p_holigarna p_kino p_long p_nutmeg p_pods b_blue b_leaf b_owl b_parakeet b_kingfisher b_wood b_flycatcher'.split()}|dict(p_fan=((0,0,.27,1),(0,0,.36,.22),(0,.58,.45,1)),p_butea=((.86,.09,.98,.18),),p_copal=((0,.53,.118,.7),),p_kino=((.875,.03,1,.25),))
+P={k:() for k in 'p_butea p_copal p_hibiscus p_holigarna p_kino p_long p_nutmeg b_blue b_leaf b_owl b_parakeet b_kingfisher b_wood b_flycatcher'.split()}|dict(p_fan=((0,0,.27,1),(0,0,.36,.22),(0,.58,.45,1)),p_butea=((.86,.09,.98,.18),),p_copal=((0,.53,.118,.7),),p_kino=((.875,.03,1,.25),))
 for k,w in P.items():
     if not need(k): continue
     o=lift(k,keep=1,bird=k[0]=='b'); H,W=o.shape[:2]

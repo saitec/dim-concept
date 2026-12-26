@@ -2,7 +2,7 @@
    paintings are read from art/<museum number>.jpg; the list is in THIRD-PARTY.md"""
 import cv2,numpy as np,os,sys,pathlib
 sys.path.insert(0,str(pathlib.Path(__file__).parent))
-from print import grain,xdog
+from print import engrave,grain,xdog
 want=sys.argv[1:]; need=lambda k: not want or k in want
 def art(k,x0=0,y0=0,x1=1,y1=1,W=1800):
     im=cv2.imread(f'art/{k}.jpg'); h,w=im.shape[:2]; im=im[int(y0*h):int(y1*h),int(x0*w):int(x1*w)]; f=W/im.shape[1]; return cv2.resize(im,None,fx=f,fy=f,interpolation=cv2.INTER_AREA if f<1 else cv2.INTER_CUBIC)
@@ -33,23 +33,25 @@ def crest(land,k=61):
     H,W=land.shape; l=cv2.morphologyEx(land.astype('u1'),cv2.MORPH_OPEN,np.ones((25,25),'u1')); y=np.where(l.any(0),l.argmax(0),H-1).astype('f4'); s=cv2.medianBlur(y[None].astype('f4'),5)[0]
     from scipy.ndimage import median_filter as mf
     b=mf(y,k); y=np.where(np.abs(y-b)>7,b,y); taper=lambda v: v+(H-v)*np.clip(1-np.minimum(np.arange(W),W-1-np.arange(W))/(.2*W),0,1)**1.7; fine=np.array([land[max(0,int(v)-14):int(v)+6,x].argmax()+max(0,int(v)-14) if land[max(0,int(v)-14):int(v)+6,x].any() else int(v) for x,v in enumerate(y)],'f4'); return (np.arange(H)[:,None]>=taper(fine)[None]).astype('f4')
-T=dict(delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.3,.06,.26),(.93,.47,.42),(1,.9,.7)],hampi=[(.2,.3,.3),(.93,.62,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.4,.05,.22),(.96,.42,.14),(1,.88,.46)],kerala=[(.02,.24,.22),(.2,.62,.5),(.97,.94,.72)])
+T=dict(delhi=[(.02,.17,.2),(.1,.52,.55),(.86,.93,.84)],mumbai=[(.06,.09,.17),(.3,.4,.52),(.9,.9,.82)],hyderabad=[(.62,.12,.34),(.96,.46,.4),(1,.9,.68)],hampi=[(.2,.3,.3),(.93,.62,.2),(1,.93,.72)],thanjavur=[(.14,.05,.24),(.86,.27,.22),(1,.76,.4)],kanya=[(.4,.05,.22),(.96,.42,.14),(1,.88,.46)],kerala=[(.02,.24,.22),(.2,.62,.5),(.97,.94,.72)])
 SKY=dict( # painting, a 16:9 part of it that is only sky, how much lighter, how much of the city's colours
- delhi=('111470',.4,.012,.59,1.75,.4),mumbai=('147017',.25,.012,.56,1.45,.6),hyderabad=('141168',.02,.012,.4,1.0,.74),hampi=('143602',.5,.012,.49,1.35,.8),thanjavur=('141639',.05,.02,.6,2.0,.3),
+ delhi=('111470',.4,.012,.59,1.75,.4),mumbai=('147017',.25,.012,.56,1.45,.6),hyderabad=('143602',.02,.012,.37,1.5,.85),hampi=('143602',.5,.012,.49,1.35,.8),thanjavur=('141639',.05,.02,.6,2.0,.3),
  kerala=('93014',.52,.012,.47,1.5,.8),kanya=('141639',.2,.05,.48,2.5,.62,.53)) # a last number: this much height, stretched to the frame
 for k,(a,x,y,w,li,mix,*tall) in SKY.items():
     if not need('sky_'+k): continue
-    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(1800,1012),interpolation=cv2.INTER_CUBIC); im=cv2.bilateralFilter(cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),.9),9,30,7),7,22,6); save('sky_'+k,ink(im,gap=5.5,k=.36,lines=.2,lift=li,sat=1.4,duo=T[k],mix=mix),q=60)
+    h,W0=cv2.imread(f'art/{a}.jpg').shape[:2]; im=art(a,x,y,x+w,y+(tall[0] if tall else w*W0*9/16/h)); im=cv2.resize(im,(1800,1012),interpolation=cv2.INTER_CUBIC); im=cv2.GaussianBlur(im,(0,0),4 if a=='111470' else 2.4) # that one is on coarse canvas
+    for _ in range(3): im=cv2.bilateralFilter(im,11,34,11)
+    save('sky_'+k,ink(im,gap=7.5,k=.55,lines=.3,lift=li,sat=1.4,duo=T[k],mix=mix),q=62)
 if need('jungle'): # the right of Rousseau's forest, without the tiger
     im=art('126769',.565,.004,.992,.955,1050); H,W=im.shape[:2]; lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),1),cv2.COLOR_BGR2LAB).astype('f4'); y=np.mgrid[0:H,0:W][0]/H
     sky=((lab[...,0]>104)&(lab[...,2]<130)&(np.abs(lab[...,1]-122)<7)&(y<.36)).astype('f4'); sky=cv2.morphologyEx(sky,cv2.MORPH_OPEN,np.ones((3,3)))
     m=1-np.clip(cv2.GaussianBlur(sky,(0,0),1.1)*1.6-.3,0,1); g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype('f4')/255; P=seam(cv2.GaussianBlur(g,(0,0),2)*1.2+cv2.dilate(np.abs(cv2.Laplacian(cv2.GaussianBlur(g,(0,0),3),5)),np.ones((3,3)))*.0,.34*W,.05*W); m[np.arange(W)[None]<P[:,None]]=0
     n,l,st,_=cv2.connectedComponentsWithStats((m>.5).astype('u1')); m*=(l==1+st[1:,4].argmax()); save('jungle',ink(im,k=.42,lines=.6,lift=1.75,sat=1.45,dark=(44,34,8)),m,q=68)
 if need('hills'): # round trees on a hill, from a view of Saint-Cloud
-    im=art('148964',.012,.3,.4,.66,1700); H,W=im.shape[:2]; hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),1.5); land=crest(g<92); save('hills',ink(im,k=.4,lines=.55,lift=2.0,sat=1.5,dark=(50,40,14)),land)
+    im=art('148964',.012,.3,.4,.66,1700); H,W=im.shape[:2]; hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),1.5); land=crest(g<92); save('hills',engrave(im,ink=(62,48,16),tint=(120,190,110),sat=1.5,light=2.2,gap=9,lines=.9),land,q=66)
 if need('mountain'): # Schroon Mountain, warmed up for Hampi
-    im=art('93014',.012,.17,.64,.95,1800); g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),2.5); land=crest(g<88); save('mountain',ink(im,k=.4,lines=.5,lift=1.7,sat=1.35,dark=(40,30,50)),land)
+    im=art('93014',.012,.17,.64,.95,1800); g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),2.5); land=crest(g<88); save('mountain',engrave(im,ink=(50,26,56),tint=(80,130,240),sat=1.6,light=2.4,gap=9,lines=.9),land,q=66)
 for n,(a,b,th) in enumerate((('111470',(.12,.04,.42,.33),0),),1): # clouds, lifted off their skies
     if not need(f'puff{n}'): continue
     im=art(a,*b,W=1200); lab=cv2.cvtColor(cv2.GaussianBlur(im,(0,0),2),cv2.COLOR_BGR2LAB).astype('f4'); blue=(128-lab[...,2])+(128-lab[...,1])*(1.4 if not th else .4); sky=np.percentile(blue,92); cl=np.percentile(blue,8); m=np.clip((sky*.62+cl*.38-blue)/(sky-cl)*5,0,1); H,W=m.shape; yy,xx=np.mgrid[0:H,0:W]; ed=np.minimum(np.minimum(xx,W-xx)/W,np.minimum(yy,H-yy)/H); m=m*np.clip(ed*16+(grain(H,W,40)-.5)*.6,0,1) if n==1 else m; q,l,st,_=cv2.connectedComponentsWithStats((m>.4).astype('u1')); m*=cv2.dilate((l==1+st[1:,4].argmax()).astype('u1'),np.ones((9,9),'u1')); m=cv2.GaussianBlur(m,(0,0),1.5)
-    im=ink(cv2.bilateralFilter(cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),1.6),9,40,9),9,30,9),k=.42,lines=.15,lift=1.5,sat=.7,dark=(120,96,60),gap=6.5); y,x=np.where(m>.1); s=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); im=np.dstack([im[s],m[s]*255]).astype('u1'); cv2.imwrite(f'out/puff{n}.webp',im,[cv2.IMWRITE_WEBP_QUALITY,76]); print('puff',n,im.shape[1::-1],os.path.getsize(f'out/puff{n}.webp')//1024)
+    im=engrave(cv2.bilateralFilter(cv2.GaussianBlur(im,(0,0),2.2),9,40,9),ink=(128,98,52),tint=(200,222,240),sat=.9,light=1.7,lines=.15,gap=8); y,x=np.where(m>.1); s=slice(y.min(),y.max()+1),slice(x.min(),x.max()+1); im=np.dstack([im[s],m[s]*255]).astype('u1'); cv2.imwrite(f'out/puff{n}.webp',im,[cv2.IMWRITE_WEBP_QUALITY,76]); print('puff',n,im.shape[1::-1],os.path.getsize(f'out/puff{n}.webp')//1024)
