@@ -18,8 +18,6 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Thiruvalluvar Statue, Kanyakumari](https://commons.wikimedia.org/wiki/File%3AThiruvalluvar_Statue%2C_Kanyakumari_2014_%285%29.jpg) | Vinayaraj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-The two door pillars in Thanjavur come from the Thanjavur photograph.
-
 ## Paintings
 From the Cleveland Museum of Art, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/). `packages/paper/paint.py` takes a piece of each and prints it in the colours of the place.
 

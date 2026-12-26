@@ -8,6 +8,9 @@ All dates are 2026. Each round followed a round of client feedback.
 - **The bridge is dark steel now**, with paper round the outside only. Before, every strut had a white edge and it turned to mush.
 - **The dog in the tuxedo is up sooner** at Hampi, with the play button off its nose.
 - **The dots on the right sit on a paper strip**, so leaves don't swallow them. On phones the birds are whole.
+- **Tears are one clean line** with a thin paper lip. No more loose islands of paper.
+- **The temple stands alone.** The two pale door posts beside it are gone.
+- **More to see:** the engine shows its wheels, the boat shows its prow, and a phone gets a longer piece of the bridge.
 - **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
 - **The two gates you walk through have a close-up plate.** Before, the Charminar was blown up four times and its lines turned to worms. Now a finer cut of just the archway takes over as you walk in.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.

@@ -64,8 +64,6 @@ if need('ceiling'): # one painted wheel of the ceiling, pulled flat. x: across t
     c=cv2.imread('com/full/ram7.jpg'); H,W=c.shape[:2]; h,w=768,1024; z=(4.42+(np.arange(h)+.5)/h*1.0)[:,None]; x=((np.arange(w)+.5)/w*2-1)[None]*.74
     def look(z): return cv2.remap(c,(.5045*W+x/z*W).astype('f4'),np.repeat((.632*H-1.9/z*W),w,1).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype('f4')
     t=(np.arange(h)+.5)/h; m=np.clip(t/.14,0,1)[:,None,None]; a=look(z)*m+look(z+1.0)*(1-m); a=(a/(1+np.maximum(a.min(-1,keepdims=True)-90,0)/110)).clip(0,255).astype('u1'); a=engrave(a,ink=(70,24,40),sat=1.8,light=1.2,gap=7,lines=.7); cv2.imwrite('out/ceiling.webp',a,[64,76]); print('ceiling',a.shape,os.path.getsize('out/ceiling.webp')//1024)
-for k,x0,x1 in (('doorL',0,.262),('doorR',.735,1)):
-    if need(k): c=cv2.imread('com/full/tha14.jpg'); H,W=c.shape[:2]; c=c[:,int(x0*W):int(x1*W)]; c=cv2.resize(c,None,fx=1.1,fy=1.1); c=engrave(c,ink=(64,22,40),tint=(120,60,120),sat=1.4,light=1.9,lines=.8); m=np.ones(c.shape[:2],'f4'); save(k,rim(c,m),q=74)
 if need('diya'):
     t=[]
     for i in range(4):
