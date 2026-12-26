@@ -58,7 +58,7 @@ export const PLACES = [
     { n: 'p_talipot', z: 22, x: -.86, y: -1.1, h: 1.02, w: .5, pin: FOOT }, { n: 'p_talipot', z: 18, x: .9, y: -1.2, h: 1.1, w: .5, pin: FOOT, flip: true },
     { wave: .42, z: 13, y: -1.02, h: .56, cut: .15, ink: [[0, .13, .17], [.03, .32, .34], [.8, .92, .74]] }, { wave: -.5, z: 9, y: -1.36, h: .62, cut: .3, ink: [[0, .1, .14], [.02, .24, .28], [.74, .9, .74]] },
     { fn: flags, z: 5.6, papers: [[.97, .945, .885], [1, .8, .28], [.97, .945, .885], [.98, .6, .5], [.97, .945, .885], [.62, .86, .78]] },
-    { n: 'boat', z: 4.6, x: .0, y: -1.58, h: .5, w: 1.3, pin: FOOT, tall: { h: .5, w: 1.7, x: 0, y: -1.46 } },
+    { n: 'boat', z: 4.6, x: .0, y: -1.5, h: .5, w: 1.3, pin: FOOT, tall: { h: .5, w: 1.7, x: 0, y: -1.44 } },
     { words: true, z: 3.2, x: 0, y: .7, h: .22, w: .7, gap: .3, ink: '#ffc93c', rim: '#062f2b', tall: { gap: 0, x: 0, y: .8, h: .3, w: .8 } } ] },
   { id: 'rameswaram', name: 'Rameswaram', lat: 9.29, stay: 3, step: 5, dusk: .6, air: [.07, .03, .16], seed: 6, also: ['ceiling', 'pillar', 'diya'], sheets: [
     { back: true, z: 90, ink: [[.07, .03, .16], [.1, .05, .2], [1, 1, 1]] }, { fn: corridor, z: 30 },
@@ -71,7 +71,7 @@ export const PLACES = [
     { n: 'p_talipot', z: 8, x: -1.06, y: -1.15, h: .8, w: .8, pin: FOOT, sway: .006, drive: rush(-1, .15, 1.1), tall: { h: .5, x: -1 } }, { n: 'jungle', z: 7, x: 1.04, y: -1.12, h: .62, w: .5, pin: [1, 0], sway: .004, drive: rush(1, .2, 1.2), tall: { h: .4 } },
     { n: 'p_fan', z: 6.4, x: -1.04, y: -1.24, h: .4, w: .6, pin: FOOT, flip: true, sway: .008, drive: rush(-1, .2, 1.1), tall: { h: .34 } } ] },
   { id: 'kanyakumari', name: 'Kanyakumari', lat: 8.08, hello: 'ta', stay: 1, dusk: .1, air: [.95, .45, .2], seed: 0, also: ['clip:sea'], sheets: [
-    { n: 'sky_kanya', back: true, z: 60, pan: -.8, ink: [[.4, .05, .22], [.96, .42, .14], [1, .88, .46]] }, { clip: 'flock', over: .34, twig: .3, z: 50, ink: [.3, .03, .16] },
+    { n: 'sky_kanya', back: true, z: 60, pan: -.8, ink: [[.4, .05, .22], [.96, .42, .14], [1, .88, .46]] }, { clip: 'flock', over: .34, twig: .3, lid: [.6, .69], z: 50, ink: [.3, .03, .16] },
     { words: true, z: 17, x: -.24, y: .5, h: .34, w: .6, ink: '#fff4d9', rim: '#4a0f3a', tall: { x: 0, y: .74, h: .4, w: .92 } },
     { n: 'statue', z: 13, x: .54, y: -.88, h: .87, w: .6, pin: FOOT, tall: { x: .16, h: .535, w: 1, y: -.7 } },
     { wave: .4, z: 10, y: -1, h: .66, ink: [[.2, .03, .2], [.7, .2, .22], [1, .82, .5]] }, { wave: -.5, z: 7.6, y: -1.2, h: .6, cut: .3, ink: [[.14, .02, .2], [.42, .1, .28], [1, .7, .5]] }, { wave: .55, z: 5.6, y: -1.42, h: .58, cut: .15, ink: [[.08, .02, .16], [.22, .06, .26], [.98, .6, .5]] },
