@@ -59,6 +59,14 @@ if need('road'): # something for the rickshaw to drive on: tar, a painted kerb a
     c=np.empty((H,W,3),'f4'); c[:]=(92,70,66); c+=n(2)[...,None]*4; y=yy+wob; l=np.abs(((y+xx*.02+n(9)*1.2)/7.5)%1-.5)*2; c=np.where(((l>.72+.1*n(14))&(y>62))[...,None],c*.62,c); k=y<44; c=np.where(k[...,None],np.where(((xx+yy*.35)//92%2>0)[...,None],np.float32((44,40,46)),np.float32((206,232,242))),c)
     c=np.where(((y>44)&(y<56))[...,None],np.float32((40,28,34)),c); face=(y>30)&(y<44); c=np.where(face[...,None],c*.72,c); dash=(np.abs(y-150-n(20)*1.2)<9)&(((xx-yy*.5)%300)<170); c=np.where(dash[...,None],np.float32((196,226,238))+n(3)[...,None]*6,c)
     m=((yy>6+n(40)*1.5)).astype('f4'); save('road',rim(c.clip(0,255).astype('u1'),m,r=5),q=80)
+if need('rails'): # a rail on sleepers on a bed of stones, so the engine stands on a track and not on a wall
+    H,W=78,4000; R=np.random.default_rng(4); c=np.full((H,W,3),(48,34,44),'u1'); m=np.zeros((H,W),'f4'); yy,xx=np.mgrid[0:H,0:W]
+    for _ in range(4200): # the stones
+        x,y,s=R.integers(0,W),int(R.uniform(48,H+3)),R.uniform(6,11); a=np.sort(R.uniform(0,6.28,6)); q=np.int32(np.c_[x+np.cos(a)*s*1.25,y+np.sin(a)*s*.8]); t=R.uniform(.72,1.1); cv2.fillPoly(c,[q],tuple(min(255.,v*t) for v in (168,206,224)),cv2.LINE_AA); cv2.polylines(c,[q],True,(48,34,44),2,cv2.LINE_AA)
+    m[yy>46+4*np.sin(xx/37.)+2*np.sin(xx/11.)]=1
+    for x in range(-20,W,96): cv2.rectangle(c,(x,32),(x+58,54),(58,96,168),-1); cv2.rectangle(c,(x,32),(x+58,54),(48,34,44),4); m[30:56,max(0,x-2):x+61]=1
+    c[4:34]=(88,66,72); c[4:13]=(214,234,242); c[13:16]=(48,34,44); c[30:34]=(48,34,44); m[3:34]=1
+    save('rails',rim(c,m,r=3),q=80)
 if need('loco'): # the Nilgiri engine and its first coach, cut off the platform
     c=cv2.imread('cut/loco-c.png'); m=cv2.imread('cut/loco-m.png',0)/255.; H,W=m.shape; m[int(.835*H):]=0; m[:int(.40*H),int(.815*W):]=0; m[:int(.47*H),int(.868*W):int(.885*W)]=0
     yy,xx=np.mgrid[0:H,0:W]; m[(xx>.985*W)&(yy>.46*H)&(yy<.80*H)]=1; was=m.copy(); m=np.clip((cv2.morphologyEx((m*255).astype('u1'),cv2.MORPH_CLOSE,np.ones((25,25),'u1'))/255.-.35)*3.3,0,1).astype('f4')

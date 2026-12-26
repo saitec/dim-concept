@@ -65,7 +65,7 @@ T. C. Jerdon, Illustrations of Indian Ornithology, Madras 1847. Public domain.
 - [Owl](https://commons.wikimedia.org/wiki/File%3AScopsTuniaJerdon.jpg), `b_owl`, drawn by Miller
 - [Paradise flycatcher](https://commons.wikimedia.org/wiki/File%3ATerpsiphoneParadisiJerdon.jpg), `b_flycatcher`
 
-The road in Delhi (`packages/paper/sheets.py`) and the rickshaw on it (`packages/paper/auto.py`) are made in code, no photograph behind them.
+The road in Delhi and the railway track (`packages/paper/sheets.py`) and the rickshaw on it (`packages/paper/auto.py`) are made in code, no photograph behind them.
 
 The houseboat at Alappuzha is drawn in code (`packages/paper/houseboat.py`), no photograph behind it. The boat photo credited above is still in the folder but no longer on screen.
 
