@@ -49,14 +49,14 @@ def billow(im,duo,blue=.5,gap=7.,cut=.42,dark=0.,calm=1.6):
         n,l,st,_=cv2.connectedComponentsWithStats(((cloud>.5) if up else (cloud<=.5)).astype('u1')); s=cv2.dilate(np.isin(l,1+np.where(st[1:,4]<(5000 if up else 2500))[0]).astype('u1'),np.ones((9,9),'u1'))>0; cloud=np.where(s,1.-up,cloud).astype('f4'); fine=np.where(s,cut-1 if up else cut+1,fine).astype('f4') # no crumbs
     d,mi,p=[np.array(x[::-1],'f4') for x in duo]; air=d*.25+mi*.75; hi=np.minimum(1,p*.75+np.array((.9,.97,1.),'f4')*.27); shade=(mi*.6+p*.4)*(.92); deep=mi*.62+d*.38
     x=np.clip((D-.16)/.68,0,1); x=x*x*(3-2*x); stops=[deep,shade*.55+deep*.45,shade,p*.8+shade*.2,p,hi]; at=np.linspace(0,1,len(stops)); st=x+(grain(H,W,300)-.5)*.10 # a spray at the end of each coat
-    k=len(stops)-1; f=np.clip(st*k,0,k-1e-3); i=f.astype(int); u=np.clip((f-i-.5)*2.6+.5,0,1)[...,None]; S=np.stack(stops); c=S[i]*(1-u)+S[i+1]*u
+    k=len(stops)-1; f=np.clip(st*k,0,k-1e-3); i=f.astype(int); u=np.clip((f-i-.5)*6+.5,0,1)[...,None]; S=np.stack(stops); c=S[i]*(1-u)+S[i+1]*u
     a_=air*(1+(D-.5)[...,None]*.22); c=a_*(1-cloud[...,None])+c*cloud[...,None]
     yy,xx=np.mgrid[0:H,0:W].astype('f4'); hand=(cv2.GaussianBlur(grain(H,W,70),(0,0),16)-.5)*3; soft=cv2.GaussianBlur(D,(0,0),5); form=cv2.GaussianBlur(D,(0,0),16)
     def rule(a,w,bend): v=(yy*np.cos(a)+xx*np.sin(a)+hand+bend)/gap; return np.clip((w-np.abs(v%1-.5)*2)*gap*.5+.5,0,1)*(w>.04)
     A=np.maximum(rule(0,np.clip(.62-soft*.5,.08,.6),0),rule(.5,np.clip(.3-soft,0,.4),0))
-    P=np.maximum(rule(-.5,np.clip((.72-soft)*1.15,0,.6),form*95),rule(.75,np.clip((.36-soft)*1.3,0,.5),form*-70))
-    a=(A*(1-cloud)*.55)[...,None]; c=c*(1-a)+(d*.8+mi*.2)*a; a=(P*cloud*.62)[...,None]; c=c*(1-a)+(d*.6+mi*.4)*a
-    e=np.clip((cv2.GaussianBlur(D,(0,0),4.5)-cv2.GaussianBlur(D,(0,0),1.5))*9-.32,0,1); rim=np.clip(1.15-np.abs(fine-cut)/G,0,1); a=np.maximum(e*cloud*.6,rim*.7)[...,None]; c=c*(1-a)+(d*.85+mi*.15)*a
+    P=np.maximum(rule(-.5,np.clip((.86-soft)*1.1,0,.62),form*95),rule(.75,np.clip((.36-soft)*1.3,0,.5),form*-70))
+    a=(A*(1-cloud)*.55)[...,None]; c=c*(1-a)+(d*.8+mi*.2)*a; a=(P*cloud*.8)[...,None]; c=c*(1-a)+(d*.6+mi*.4)*a
+    e=np.clip((cv2.GaussianBlur(D,(0,0),4.5)-cv2.GaussianBlur(D,(0,0),1.2))*13-.3,0,1); rim=np.clip(1.15-np.abs(fine-cut)/G,0,1); a=np.maximum(e*cloud*.6,rim*.7)[...,None]; c=c*(1-a)+(d*.85+mi*.15)*a
     return (c.clip(0,1)*(.965+.07*grain(H,W,60)[...,None])*255).clip(0,255).astype('u1')
 for k,(a,x,y,w,tl,bl,cu,ca) in SKY.items():
     if not need('sky_'+k): continue

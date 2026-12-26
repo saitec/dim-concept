@@ -35,7 +35,7 @@ export const PLACES = [
     { n: 'hyderabad', near: [.1698, .0108, .8296, .4], z: 12, gate: [.5, .1], y: -1.1, h: .96, w: .6, pin: FOOT, tall: { h: .77, w: .82 } },
     { n: 'auto', z: 8, x: -1.5, y: -1, h: .34, w: .55, pin: FOOT, drive: ({ q, w }) => 2.9 * q + w * 2, tall: { h: .24, w: .6 } },
     { n: 'jungle', z: 6.6, x: -1.04, y: -1.12, h: 0.7, w: .5, pin: [1, 0], flip: true, sway: .004, tall: { h: 0.34, w: .5 } }, { n: 'jungle', z: 6.2, x: 1.04, y: -1.12, h: 0.56, w: .5, pin: [1, 0], sway: .004, tall: { h: 0.4, w: .5 } },
-    { n: 'p_hibiscus', z: 5.4, x: 1.02, y: -.98, h: .5, w: .55, sway: .012, tall: { h: .4, w: .8, y: -.9 } }, { n: 'b_parakeet', z: 4.6, x: .62, y: -.36, h: .5, w: .4, sway: .02, tall: { h: .34, x: .94, y: -.02 } } ] },
+    { n: 'p_hibiscus', z: 5.4, x: 1.02, y: -.98, h: .5, w: .55, sway: .012, tall: { h: .4, w: .8, y: -.9 } }, { n: 'b_parakeet', z: 4.6, x: .62, y: -.36, h: .5, w: .4, sway: .02, tall: { h: .27, x: .7, y: -.1 } } ] },
   { id: 'hampi', name: 'Hampi', lat: 15.32, stay: 2.2, air: [.35, .66, .56], seed: 5, sheets: [
     { n: 'sky_hampi', back: true, z: 60, ink: [[.93, .7, .32], [.99, .84, .42], [1, 1, 1]] },
     { n: 'mountain', z: 24, x: -.55, y: -1.1, h: .86, w: 1, pin: FOOT, haze: .1, tall: { h: .5, w: 1.6 } }, { n: 'hills', z: 22, x: .6, y: -1.2, h: .62, w: 1.4, pin: FOOT, flip: true, haze: .1, tall: { h: .36, w: 1.8 } },
@@ -52,7 +52,7 @@ export const PLACES = [
     { n: 'thanjavur', z: 12, y: -1.05, h: 1, w: .7, pin: FOOT, tall: { h: .66, w: .88 } },
     { n: 'p_fan', z: 8, x: -.86, y: -1.08, h: .74, w: .6, pin: FOOT, flip: true, sway: .008, tall: { h: .36 } }, { n: 'p_fan', z: 7, x: 1.02, y: -1.12, h: .66, w: .6, pin: FOOT, sway: .008, tall: { h: .32 } },
     { n: 'doorL', z: 5.4, x: -1, y: 0, h: 1.24, w: .4, pin: [.62, .5], shade: .6, tall: { h: 1.3, w: 2, x: -1.06, pin: [.74, .5] } }, { n: 'doorR', z: 5, x: 1, y: 0, h: 1.24, w: .4, pin: [.38, .5], shade: .6, tall: { h: 1.3, w: 2, x: 1.06, pin: [.26, .5] } },
-    { n: 'b_flycatcher', z: 4, x: .76, y: -.35, h: .8, w: .4, sway: .014, tall: { h: .3, x: .92, y: -.06 } } ] },
+    { n: 'b_flycatcher', z: 4, x: .76, y: -.35, h: .8, w: .4, sway: .014, tall: { h: .26, x: .66, y: -.02 } } ] },
   { id: 'kerala', name: 'Alappuzha', lat: 9.5, stay: 3.6, step: 0, air: [.2, .55, .45], seed: 3, also: ['assets/clients.webp'], sheets: [
     { n: 'sky_kerala', back: true, z: 60, ink: [[.02, .24, .22], [.2, .62, .5], [.97, .94, .72]] },
     { wave: .3, z: 26, y: -.42, h: .4, ink: [[0, .2, .2], [.1, .46, .4], [.9, .95, .72]] }, { wave: -.36, z: 20, y: -.7, h: .44, cut: .3, ink: [[0, .17, .19], [.06, .4, .38], [.86, .93, .72]] },

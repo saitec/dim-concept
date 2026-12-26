@@ -5,6 +5,9 @@ All dates are 2026. Each round followed a round of client feedback.
 ## Round 20, 26 Dec: one hand
 
 - **The Pamban Bridge is the real one**, cut from a photograph by colour, so you see the sea through every gap in the steel. The drawn one is gone.
+- **The bridge is dark steel now**, with paper round the outside only. Before, every strut had a white edge and it turned to mush.
+- **The dog in the tuxedo is up sooner** at Hampi, with the play button off its nose.
+- **The dots on the right sit on a paper strip**, so leaves don't swallow them. On phones the birds are whole.
 - **The viaduct has real stone on it.** Built block by block in 3D, faced with scanned stone, lit from the left.
 - **The two gates you walk through have a close-up plate.** Before, the Charminar was blown up four times and its lines turned to worms. Now a finer cut of just the archway takes over as you walk in.
 - **Sound is a speaker** now. The crossed-out word looked like a mistake.
