@@ -4,13 +4,11 @@ import cv2,numpy as np,subprocess,sys,struct
 C=dict( # source, from, to (seconds), frames, crop centre for phones
  birds=('4457022',0,2.6,40,.5), flock=('4457089',2,14,44,.5), sea=('3571264',2,12,30,.5,.7,44))
 # where in the clip we are at 0, .25 ... of the scroll: the hedge goes by faster
-PACE=dict(train=((0,0),(.42,.27),(.6,.52),(1,1)))
+PACE={}
 # these are backdrops: every frame is cut by the same engraver as the monuments. The ruled shade is added on the page, so it stays still while the picture moves
 # kind: source, from, to, frames, width of a frame, quality, how light it is, colours, phones: (crop centre at the start, at the end), zoom, how far down
 PLATE=dict(
- train=('4027449',.2,17,26,1200,12,1.35,dict(ink=(41,26,5),paper=(200,240,255),sat=1.9),(.42,.8),1.,.5),
  river=('6203545',6.6,13,24,1440,22,1.5,dict(ink=(38,40,3),paper=(200,240,255),sat=2.,tint=(120,150,40)),(.5,.5),1.,.5),
- bridge=('16591303',13.4,25,28,1440,20,1.35,dict(ink=(61,26,5),paper=(200,240,255),sat=2.,tint=(190,150,40)),(.5,.5),1.25,.72),
  sunrise=('4731823',0,9,24,1360,22,2.1,dict(ink=(60,14,92),paper=(120,225,255),sat=1.5,tint=(20,110,250)),(.36,.36),1.,.5))
 def plate(k):
     import print as P
@@ -24,7 +22,7 @@ def plate(k):
             w,h=W,W*9//16
             if tall: h=int(h0/zoom); w=int(h*.72); x=int((w0-w)*(cx[0]+(cx[1]-cx[0])*i/(n-1))); y=int((h0-h)*cy); f=f[y:y+h,x:x+w]; w,h=720,1000
             f=cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA); f=cv2.bilateralFilter(f,7,22,4); P.rng=np.random.default_rng(7)
-            e=P.engrave(f,light=light,gap=6,hatch=0,span=span,**o); out.append(cv2.imencode('.webp',cv2.GaussianBlur(e,(0,0),.55),[cv2.IMWRITE_WEBP_QUALITY,q])[1].tobytes())
+            e=P.engrave(f,light=light,gap=6,hatch=0,span=span,steps=.12,**o); out.append(cv2.imencode('.webp',cv2.GaussianBlur(e,(0,0),.55),[cv2.IMWRITE_WEBP_QUALITY,q])[1].tobytes())
         p=f"out/clips/{k}{'-tall' if tall else ''}.bin"; open(p,'wb').write(struct.pack(f'<{len(out)+1}I',len(out),*map(len,out))+b''.join(out)); print(p,len(out),sum(map(len,out))//1024,'KB',flush=True)
 for k in sys.argv[1:]:
     if k in PLATE: plate(k); continue

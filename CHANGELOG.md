@@ -2,6 +2,16 @@
 
 All dates are 2026. Each round followed a round of client feedback.
 
+## Round 15, 26 Dec: cut and layered, no filters
+
+- **The train is a real one.** A Nilgiri steam engine rolls onto a Ghats bridge, cut out of paper and driven by your scroll.
+- **The Pamban Bridge** stands over rows of paper sea. Both used to be filtered video.
+- **Torn edges** look torn. Cards, holes and flags too.
+- **River and sunrise** went through the engraver again, without the blocky patches.
+- **Botanical cut-outs** lost the white bits between the leaves.
+- **Thanjavur's sky** is brick, not red.
+- **Out:** the train and road bridge clips.
+
 ## Round 14, 26 Dec: painted skies
 
 - **Skies, hills and jungle** now come out of old paintings from the Cleveland Museum of Art, printed in each city's colours. The flat sun rays and egg clouds are gone.

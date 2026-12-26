@@ -14,6 +14,9 @@ From Wikimedia Commons. Changed versions of BY-SA photographs stay under the sam
 | [Big Temple, Thanjavur](https://commons.wikimedia.org/wiki/File%3A%22A_Royal_View_of_The_Big_Temple%22.JPG) | Thamizhpparithi Maari | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Kerala boat](https://commons.wikimedia.org/wiki/File%3AKerala_backwaters%2C_Canal%2C_India.jpg) | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Rameswaram corridor](https://commons.wikimedia.org/wiki/File%3AGrand_corridor%2Crameshwaram_temple%2Ctamilnadu_-_panoramio.jpg) | rajaraman sundaram | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Nilgiri steam engine](https://commons.wikimedia.org/wiki/File:Loco_37391X_NMR_Kalar_Jul25_A7CR_06064.jpg) | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Railway bridge, Western Ghats](https://commons.wikimedia.org/wiki/File:GOA_Dudhsagar_Water_Falls_-_panoramio.jpg) | Tanya Dedyukhina | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Pamban Bridge](https://commons.wikimedia.org/wiki/File:Pamban_bridge_of_Tamilnadu.jpg) | Thamizhpparithi Maari | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Kanyakumari statue and rock](https://commons.wikimedia.org/wiki/File%3AKanyakumari_Sunrise.jpg) | Gopinath Sivanesan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
 The two door pillars in Thanjavur come from the Thanjavur photograph.
@@ -39,10 +42,8 @@ From Pexels, under the Pexels licence.
 |---|---|
 | [Birds over Delhi](https://www.pexels.com/video/flock-of-birds-flying-4457022/) | Nitesh Kamboj |
 | [Sea](https://www.pexels.com/video/drone-view-of-big-waves-rushing-to-the-shore-3571264/) | Enrique |
-| [Train](https://www.pexels.com/video/a-view-from-the-moving-train-4027449/) | Sanjeeth Nayak |
 | [Birds over Thanjavur](https://www.pexels.com/video/birds-flying-in-slow-motion-4457089/) | name not found, check the page |
 | [Kerala river](https://www.pexels.com/video/6203545/) | LAMRATH CA |
-| [Bridge near Kanyakumari](https://www.pexels.com/video/drone-footage-of-manakudy-bridge-in-kanyakumari-india-16591303/) | Aeronaut Pilot |
 | [Sunrise](https://www.pexels.com/video/4731823/) | Anna Zacharewicz |
 | [Auto rickshaw](https://www.pexels.com/video/india-gate-from-across-the-road-in-new-delhi-india-20794146/) | In Old News LLC |
 | [Lamp](https://www.pexels.com/video/close-up-shot-of-a-lighted-diya-3903611/) | Jyoti Pur |
